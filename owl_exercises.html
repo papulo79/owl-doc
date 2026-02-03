@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios Prácticos de OWL</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #714B67;
+            border-bottom: 3px solid #714B67;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #5D4037;
+            margin-top: 40px;
+            border-left: 4px solid #5D4037;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #455A64;
+            margin-top: 25px;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: inherit;
+        }
+        .exercise-card {
+            background-color: #E8F5E9;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 5px solid #4CAF50;
+        }
+        .solution-box {
+            background-color: #FFF3E0;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #FF9800;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #714B67;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .keyword { color: #ff79c6; }
+        .string { color: #f1fa8c; }
+        .comment { color: #6272a4; font-style: italic; }
+        .function { color: #50fa7b; }
+        .class { color: #8be9fd; }
+        .property { color: #ffb86c; }
+        .step {
+            counter-increment: step-counter;
+            margin: 10px 0 10px 0;
+            padding: 10px 0 10px 30px;
+            position: relative;
+        }
+        .step::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 10px;
+            background-color: #714B67;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 0.8em;
+            line-height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Volver al Índice</a>
+
+    <div class="container">
+        <h1>✏️ Ejercicios Prácticos de OWL</h1>
+        <p style="font-size: 1.1em; color: #666;">
+            Ejercicios paso a paso del tutorial oficial de Odoo para aprender OWL de forma práctica. 
+            Cada ejercicio incluye el enunciado, pasos detallados y la solución completa.
+        </p>
+
+        <div class="exercise-card">
+            <h3 style="margin-top: 0; color: #2E7D32;">📌 Cómo Usar Estos Ejercicios</h3>
+            <p>Estos ejercicios están basados en el <strong>Capítulo 1: Owl Components</strong> del tutorial oficial de Odoo. 
+            Para realizarlos, necesitarás:</p>
+            <ul>
+                <li>Un servidor Odoo en ejecución (versión 16+)</li>
+                <li>Un módulo de prueba con assets de OWL</li>
+                <li>Modo debug activo: añade <code>?debug=assets</code> a la URL</li>
+                <li>Un editor de código (VS Code recomendado)</li>
+            </ul>
+        </div>
+
+        <h2>🎯 Ejercicio 1: Mostrar un Contador</h2>
+
+        <div class="exercise-card">
+            <h3>🎯 Objetivo</h3>
+            <p>Crear un componente simple que muestre un contador con valor inicial de 0.</p>
+
+            <h3>📋 Pasos</h3>
+            <div class="step">Crea un nuevo archivo <code>static/src/js/counter.js</code></div>
+            <div class="step">Importa <code>Component</code> y <code>useState</code> desde <code>@odoo/owl</code></div>
+            <div class="step">Crea una clase <code>Counter</code> que extienda de <code>Component</code></div>
+            <div class="step">Define el template como <code>"exercises.counter_template"</code></div>
+            <div class="step">En el <code>setup()</code>, crea un estado reactivo con <code>useState({ value: 0 })</code></div>
+            <div class="step">Crea el template XML que muestre el valor del contador</div>
+            <div class="step">Registra el componente en el registry si es necesario</div>
+            <div class="step">Prueba el componente en una vista o página web</div>
+        </div>
+
+        <div class="solution-box">
+            <h3>✅ Solución Completa</h3>
+            
+            <p><strong>Archivo: static/src/js/counter.js</strong></p>
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+<span class="keyword">import</span> { <span class="function">registry</span> } <span class="keyword">from</span> <span class="string">"@web/core/registry"</span>;
+
+<span class="keyword">export class</span> <span class="class">Counter</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"exercises.counter_template"</span>;
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.state = <span class="function">useState</span>({ value: <span class="property">0</span> });
+    }
+}
+
+<span class="function">registry</span>.category(<span class="string">"exercises"</span>).add(<span class="string">"Counter"</span>, <span class="class">Counter</span>);</code></pre>
+
+            <p><strong>Archivo: static/src/xml/counter.xml</strong></p>
+            <pre><code><span class="tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="tag">&lt;templates xml:space="preserve"&gt;</span>
+    <span class="tag">&lt;t t-name="exercises.counter_template"&gt;</span>
+        <span class="tag">&lt;div class="counter"&gt;</span>
+            <span class="tag">&lt;h2&gt;Contador: &lt;t t-esc="state.value"/&gt;&lt;/h2&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+<span class="tag">&lt;/templates&gt;</span></code></pre>
+
+            <p><strong>💡 Conceptos Aprendidos:</strong></p>
+            <ul>
+                <li>Crear un componente OWL básico</li>
+                <li>Usar <code>useState</code> para crear estado reactivo</li>
+                <li>Definir un template XML</li>
+                <li>Mostrar valores con <code>t-esc</code></li>
+            </ul>
+        </div>
+
+        <h2>🎯 Ejercicio 2: Extraer el Contador en un Subcomponente</h2>
+
+        <div class="exercise-card">
+            <h3>🎯 Objetivo</h3>
+            <p>Extraer la lógica del contador en un componente reutilizable que pueda recibir el valor como prop.</p>
+
+            <h3>📋 Pasos</h3>
+            <div class="step">Crea un nuevo componente <code>CounterWidget</code></div>
+            <div class="step">Define props para recibir el valor inicial</div>
+            <div class="step">Crea un componente padre que contiene múltiples contadores</div>
+            <div class="step">Renderiza múltiples instancias del <code>CounterWidget</code></div>
+            <div class="step">Prueba que cada contador puede tener su propio valor</div>
+        </div>
+
+        <div class="solution-box">
+            <h3>✅ Solución Completa</h3>
+            
+            <p><strong>Archivo: static/src/js/counter_widget.js</strong></p>
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">CounterWidget</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"exercises.counter_widget_template"</span>;
+
+    <span class="keyword">static</span> props = {
+        title: <span class="class">String</span>,
+        value: { type: <span class="class">Number</span>, optional: <span class="keyword">true</span> },
+    };
+}</code></pre>
+
+            <p><strong>Archivo: static/src/xml/counter_widget.xml</strong></p>
+            <pre><code><span class="tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="tag">&lt;templates xml:space="preserve"&gt;</span>
+    <span class="tag">&lt;t t-name="exercises.counter_widget_template"&gt;</span>
+        <span class="tag">&lt;div class="counter-widget"&gt;</span>
+            <span class="tag">&lt;h3&gt;&lt;t t-esc="props.title"/&gt;&lt;/h3&gt;</span>
+            <span class="tag">&lt;p&gt;Valor: &lt;t t-esc="props.value or 0"/&gt;&lt;/p&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+<span class="tag">&lt;/templates&gt;</span></code></pre>
+
+            <p><strong>Archivo: static/src/js/multi_counter.js</strong></p>
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+<span class="keyword">import</span> { <span class="class">CounterWidget</span> } <span class="keyword">from</span> <span class="string">"./counter_widget"</span>;
+
+<span class="keyword">export class</span> <span class="class">MultiCounter</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"exercises.multi_counter_template"</span>;
+    <span class="keyword">static</span> components = { <span class="class">CounterWidget</span> };
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            counter1: <span class="property">0</span>,
+            counter2: <span class="property">0</span>,
+            counter3: <span class="property">0</span>,
+        });
+    }
+}</code></pre>
+
+            <p><strong>💡 Conceptos Aprendidos:</strong></p>
+            <ul>
+                <li>Crear componentes reutilizables con props</li>
+                <li>Usar <code>static props</code> para validar propiedades</li>
+                <li>Componer componentes complejos desde componentes simples</li>
+                <li>Declarar subcomponentes con <code>static components</code></li>
+            </ul>
+        </div>
+
+        <h2>🎯 Ejercicio 3: Card Simple</h2>
+
+        <div class="exercise-card">
+            <h3>🎯 Objetivo</h3>
+            <p>Crear un componente Card reutilizable que muestre título, subtítulo y contenido.</p>
+
+            <h3>📋 Pasos</h3>
+            <div class="step">Define el componente <code>Card</code> con props para título y subtítulo</div>
+            <div class="step">Crea un template que muestre el card con estilos CSS</div>
+            <div class="step">Haz que el subtítulo sea opcional</div>
+            <div class="step">Usa renderizado condicional para mostrar el subtítulo solo si existe</div>
+            <div class="step">Prueba el card con diferentes valores de props</div>
+        </div>
+
+        <div class="solution-box">
+            <h3>✅ Solución Completa</h3>
+            
+            <p><strong>Archivo: static/src/js/card.js</strong></p>
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">Card</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"exercises.card_template"</span>;
+
+    <span class="keyword">static</span> props = {
+        title: <span class="class">String</span>,
+        subtitle: { type: <span class="class">String</span>, optional: <span class="keyword">true</span> },
+        content: <span class="class">String</span>,
+    };
+}</code></pre>
+
+            <p><strong>Archivo: static/src/xml/card.xml</strong></p>
+            <pre><code><span class="tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="tag">&lt;templates xml:space="preserve"&gt;</span>
+    <span class="tag">&lt;t t-name="exercises.card_template"&gt;</span>
+        <span class="tag">&lt;div class="card" style="border: 1px solid #ddd; padding: 20px; margin: 10px; border-radius: 8px;"&gt;</span>
+            <span class="tag">&lt;h2&gt;&lt;t t-esc="props.title"/&gt;&lt;/h2&gt;</span>
+            <span class="tag">&lt;p t-if="props.subtitle" class="subtitle" style="color: #666; margin-bottom: 10px;"&gt;</span>
+                <span class="tag">&lt;t t-esc="props.subtitle"/&gt;</span>
+            <span class="tag">&lt;/p&gt;</span>
+            <span class="tag">&lt;p class="content"&gt;&lt;t t-esc="props.content"/&gt;&lt;/p&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+<span class="tag">&lt;/templates&gt;</span></code></pre>
+
+            <p><strong>💡 Conceptos Aprendidos:</strong></p>
+            <ul>
+                <li>Crear componentes con props opcionales</li>
+                <li>Usar <code>t-if</code> para renderizado condicional</li>
+                <li>Aplicar estilos inline en templates</li>
+                <li>Diseñar componentes flexibles y reutilizables</li>
+            </ul>
+        </div>
+
+        <h2>🎯 Ejercicio 4: Mostrar HTML Seguro</h2>
+
+        <div class="exercise-card">
+            <h3>🎯 Objetivo</h3>
+            <p>Aprender la diferencia entre <code>t-esc</code> y <code>t-out</code> para mostrar contenido de forma segura.</p>
+
+            <h3>📋 Pasos</h3>
+            <div class="step">Crea un componente que reciba HTML como prop</div>
+            <div class="step">Muestra el contenido con <code>t-esc</code> y observa que las etiquetas se escapan</div>
+            <div class="step">Cambia a <code>t-out</code> y observa que el HTML se renderiza</div>
+            <div class="step">Entiende cuándo usar cada uno: <code>t-esc</code> para texto, <code>t-out</code> para HTML</div>
+            <div class="step">Prueba con HTML que contiene scripts para entender los riesgos</div>
+        </div>
+
+        <div class="solution-box">
+            <h3>✅ Solución Completa</h3>
+            
+            <p><strong>Archivo: static/src/js/html_display.js</strong></p>
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">HtmlDisplay</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"exercises.html_display_template"</span>;
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            safeContent: <span class="string">'&lt;b&gt;Texto en negrita&lt;/b&gt; usando t-esc'</span>,
+            htmlContent: <span class="string">'&lt;b&gt;Texto en negrita&lt;/b&gt; usando t-out'</span>,
+            dangerousContent: <span class="string">'&lt;script&gt;alert("Hack!")&lt;/script&gt; usando t-out'</span>,
+        });
+    }
+}</code></pre>
+
+            <p><strong>Archivo: static/src/xml/html_display.xml</strong></p>
+            <pre><code><span class="tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="tag">&lt;templates xml:space="preserve"&gt;</span>
+    <span class="tag">&lt;t t-name="exercises.html_display_template"&gt;</span>
+        <span class="tag">&lt;div class="html-demo"&gt;</span>
+            <span class="tag">&lt;h2&gt;Demo de HTML Seguro&lt;/h2&gt;</span>
+            
+            <span class="tag">&lt;div class="demo-section"&gt;</span>
+                <span class="tag">&lt;h3&gt;Usando t-esc (seguro)&lt;/h3&gt;</span>
+                <span class="tag">&lt;p&gt;&lt;t t-esc="state.safeContent"/&gt;&lt;/p&gt;</span>
+                <span class="tag">&lt;p style="color: #666; font-size: 0.9em;"&gt;</span>
+                    El HTML se muestra como texto plano. Etiquetas son escapadas.
+                <span class="tag">&lt;/p&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;div class="demo-section"&gt;</span>
+                <span class="tag">&lt;h3&gt;Usando t-out (HTML)&lt;/h3&gt;</span>
+                <span class="tag">&lt;p&gt;&lt;t t-out="state.htmlContent"/&gt;&lt;/p&gt;</span>
+                <span class="tag">&lt;p style="color: #666; font-size: 0.9em;"&gt;</span>
+                    El HTML se renderiza correctamente. Útil para contenido pre-formateado.
+                <span class="tag">&lt;/p&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;div class="demo-section" style="background-color: #fff3cd; padding: 10px; border-left: 3px solid #ffc107;"&gt;</span>
+                <span class="tag">&lt;h3 style="color: #856404;"&gt;⚠️ Usar con cuidado&lt;/h3&gt;</span>
+                <span class="tag">&lt;p&gt;Ejemplo peligroso (no ejecutar):&lt;/p&gt;</span>
+                <span class="tag">&lt;code style="background: #f8f9fa; padding: 5px;"&gt;&lt;t t-esc="state.dangerousContent"/&gt;&lt;/code&gt;</span>
+                <span class="tag">&lt;p style="color: #666; font-size: 0.9em;"&gt;</span>
+                    t-out puede ejecutar scripts. ¡Nunca usar con contenido no confiable!
+                <span class="tag">&lt;/p&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+<span class="tag">&lt;/templates&gt;</span></code></pre>
+
+            <p><strong>💡 Conceptos Aprendidos:</strong></p>
+            <ul>
+                <li><code>t-esc</code>: Escapa HTML (seguro por defecto)</li>
+                <li><code>t-out</code>: Renderiza HTML crudo (útil con contenido confiable)</li>
+                <li>Riesgos de seguridad al usar <code>t-out</code> con contenido externo</li>
+                <li>Cuándo usar cada directiva</li>
+            </ul>
+        </div>
+
+        <h2>🎯 Ejercicio 5: Validación de Props</h2>
+
+        <div class="exercise-card">
+            <h3>🎯 Objetivo</h3>
+            <p>Aprender a validar las props que recibe un componente para detectar errores temprano.</p>
+
+            <h3>📋 Pasos</h3>
+            <div class="step">Crea un componente que requiere varias props con tipos específicos</div>
+            <div class="step">Define <code>static props</code> con tipos: String, Number, Boolean, Array, Object</div>
+            <div class="step">Haz algunas props opcionales</div>
+            <div class="step">Prueba pasando valores correctos e incorrectos</div>
+            <div class="step">Observa los mensajes de error en la consola</div>
+        </div>
+
+        <div class="solution-box">
+            <h3>✅ Solución Completa</h3>
+            
+            <p><strong>Archivo: static/src/js/props_validation.js</strong></p>
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">PropsValidation</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"exercises.props_validation_template"</span>;
+
+    <span class="keyword">static</span> props = {
+        <span class="comment">// Propiedades requeridas</span>
+        nombre: <span class="class">String</span>,
+        edad: <span class="class">Number</span>,
+        activo: <span class="class">Boolean</span>,
+        
+        <span class="comment">// Propiedades opcionales</span>
+        descripcion: { type: <span class="class">String</span>, optional: <span class="keyword">true</span> },
+        hobbies: { type: <span class="class">Array</span>, optional: <span class="keyword">true</span> },
+        direccion: { type: <span class="class">Object</span>, optional: <span class="keyword">true</span> },
+        
+        <span class="comment">// Callbacks</span>
+        onSave: { type: <span class="class">Function</span>, optional: <span class="keyword">true</span> },
+    };
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.localState = <span class="function">useState</span>({
+            mensaje: <span class="string">'Props válidas!'</span>
+        });
+    }
+
+    <span class="function">handleSave</span>() {
+        <span class="keyword">if</span> (<span class="property">this</span>.props.onSave) {
+            <span class="property">this</span>.props.onSave({
+                nombre: <span class="property">this</span>.props.nombre,
+                edad: <span class="property">this</span>.props.edad,
+            });
+        }
+    }
+}</code></pre>
+
+            <p><strong>Archivo: static/src/xml/props_validation.xml</strong></p>
+            <pre><code><span class="tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="tag">&lt;templates xml:space="preserve"&gt;</span>
+    <span class="tag">&lt;t t-name="exercises.props_validation_template"&gt;</span>
+        <span class="tag">&lt;div class="props-validation" style="padding: 20px; border: 2px solid #4CAF50; border-radius: 8px;"&gt;</span>
+            <span class="tag">&lt;h2&gt;Validación de Props&lt;/h2&gt;</span>
+            
+            <span class="tag">&lt;div class="prop-display"&gt;</span>
+                <span class="tag">&lt;p&gt;&lt;strong&gt;Nombre (String):&lt;/strong&gt; &lt;t t-esc="props.nombre"/&gt;&lt;/p&gt;</span>
+                <span class="tag">&lt;p&gt;&lt;strong&gt;Edad (Number):&lt;/strong&gt; &lt;t t-esc="props.edad"/&gt;&lt;/p&gt;</span>
+                <span class="tag">&lt;p&gt;&lt;strong&gt;Activo (Boolean):&lt;/strong&gt; &lt;t t-esc="props.activo"/&gt;&lt;/p&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;div t-if="props.descripcion" class="prop-optional"&gt;</span>
+                <span class="tag">&lt;p&gt;&lt;strong&gt;Descripción (opcional):&lt;/strong&gt; &lt;t t-esc="props.descripcion"/&gt;&lt;/p&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;div t-if="props.hobbies" class="prop-optional"&gt;</span>
+                <span class="tag">&lt;p&gt;&lt;strong&gt;Hobbies (opcional Array):&lt;/strong&gt;&lt;/p&gt;</span>
+                <span class="tag">&lt;ul&gt;</span>
+                    <span class="tag">&lt;t t-foreach="props.hobbies" t-as="hobby" t-key="hobby"&gt;</span>
+                        <span class="tag">&lt;li&gt;&lt;t t-esc="hobby"/&gt;&lt;/li&gt;</span>
+                    <span class="tag">&lt;/t&gt;</span>
+                <span class="tag">&lt;/ul&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;div t-if="props.direccion" class="prop-optional"&gt;</span>
+                <span class="tag">&lt;p&gt;&lt;strong&gt;Dirección (opcional Object):&lt;/strong&gt;&lt;/p&gt;</span>
+                <span class="tag">&lt;p&gt;Calle: &lt;t t-esc="props.direccion.calle"/&gt;, Nº: &lt;t t-esc="props.direccion.numero"/&gt;&lt;/p&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;button t-if="props.onSave" t-on-click="handleSave" style="padding: 10px 20px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer;"&gt;</span>
+                Guardar
+            <span class="tag">&lt;/button&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+<span class="tag">&lt;/templates&gt;</span></code></pre>
+
+            <p><strong>💡 Conceptos Aprendidos:</strong></p>
+            <ul>
+                <li>Definir tipos de props: <code>String</code>, <code>Number</code>, <code>Boolean</code>, <code>Array</code>, <code>Object</code>, <code>Function</code></li>
+                <li>Marcar props como opcionales con <code>optional: true</code></li>
+                <li>Detectar errores de tipos en desarrollo</li>
+                <li>Usar <code>t-if</code> para renderizar props opcionales</li>
+                <li>Llamar callbacks pasados como props</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 50px; padding: 30px; background-color: #E1F5FE; border-radius: 8px;">
+            <h3 style="color: #1565C0; margin-top: 0;">📊 Progreso del Capítulo 1</h3>
+            <div style="background-color: white; padding: 20px; border-radius: 4px;">
+                <p><strong>Ejercicios completados:</strong> 5/14</p>
+                <div style="background-color: #e0e0e0; border-radius: 10px; height: 20px; margin-top: 10px;">
+                    <div style="background-color: #4CAF50; width: 35%; height: 100%; border-radius: 10px;"></div>
+                </div>
+                <p style="margin-top: 10px; color: #666;">
+                    Próximos ejercicios: Suma de dos contadores, Todo List, Atributos dinámicos...
+                </p>
+            </div>
+        </div>
+
+        <h2>🎯 Ejercicio 6: Suma de Dos Contadores (Comunicación Hijo-Padre)</h2>
+
+        <div class="exercise-card">
+            <h3>🎯 Objetivo</h3>
+            <p>Crear dos contadores independientes y mostrar la suma de ambos en el componente padre.</p>
+
+            <h3>📋 Pasos</h3>
+            <div class="step">Usa el componente <code>CounterWidget</code> del ejercicio 2</div>
+            <div class="step">Crea un componente padre que tiene estado para ambos contadores</div>
+            <div class="step">Pasa los valores como props a cada contador</div>
+            <div class="step">Crea una función <code>increment</code> en el padre</div>
+            <div class="step">Pasa la función <code>increment</code> como prop (callback) a cada contador</div>
+            <div class="step">Agrega botones en los contadores que llamen al callback</div>
+            <div class="step">Muestra la suma de ambos contadores en el padre</div>
+        </div>
+
+        <div class="solution-box">
+            <h3>✅ Solución Completa</h3>
+            
+            <p><strong>Archivo: static/src/js/counter.js (actualizado)</strong></p>
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">Counter</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"exercises.counter_with_buttons_template"</span>;
+
+    <span class="keyword">static</span> props = {
+        value: <span class="class">Number</span>,
+        label: <span class="class">String</span>,
+        onIncrement: { type: <span class="class">Function</span>, optional: <span class="keyword">true</span> },
+        onDecrement: { type: <span class="class">Function</span>, optional: <span class="keyword">true</span> },
+    };
+
+    <span class="function">setup</span>() {
+        <span class="comment">// Estado local para mostrar cambios inmediatos</span>
+        <span class="property">this</span>.localState = <span class="function">useState</span>({
+            displayValue: <span class="property">this</span>.props.value,
+        });
+    }
+
+    <span class="function">increment</span>() {
+        <span class="keyword">if</span> (<span class="property">this</span>.props.onIncrement) {
+            <span class="property">this</span>.props.onIncrement();
+        }
+    }
+
+    <span class="function">decrement</span>() {
+        <span class="keyword">if</span> (<span class="property">this</span>.props.onDecrement) {
+            <span class="property">this</span>.props.onDecrement();
+        }
+    }
+}</code></pre>
+
+            <p><strong>Archivo: static/src/xml/counter_with_buttons.xml</strong></p>
+            <pre><code><span class="tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="tag">&lt;templates xml:space="preserve"&gt;</span>
+    <span class="tag">&lt;t t-name="exercises.counter_with_buttons_template"&gt;</span>
+        <span class="tag">&lt;div class="counter" style="border: 1px solid #ddd; padding: 15px; margin: 10px; border-radius: 8px; display: inline-block;"&gt;</span>
+            <span class="tag">&lt;h3&gt;&lt;t t-esc="props.label"/&gt;&lt;/h3&gt;</span>
+            <span class="tag">&lt;p style="font-size: 1.5em; margin: 10px 0;"&gt;&lt;t t-esc="props.value"/&gt;&lt;/p&gt;</span>
+            <span class="tag">&lt;div&gt;</span>
+                <span class="tag">&lt;button t-on-click="decrement" style="padding: 5px 10px; margin: 0 5px;"&gt;-&lt;/button&gt;</span>
+                <span class="tag">&lt;button t-on-click="increment" style="padding: 5px 10px; margin: 0 5px;"&gt;+&lt;/button&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+<span class="tag">&lt;/templates&gt;</span></code></pre>
+
+            <p><strong>Archivo: static/src/js/two_counters_sum.js</strong></p>
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+<span class="keyword">import</span> { <span class="class">Counter</span> } <span class="keyword">from</span> <span class="string">"./counter"</span>;
+
+<span class="keyword">export class</span> <span class="class">TwoCountersSum</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"exercises.two_counters_sum_template"</span>;
+    <span class="keyword">static</span> components = { <span class="class">Counter</span> };
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            counter1: <span class="property">0</span>,
+            counter2: <span class="property">0</span>,
+        });
+    }
+
+    <span class="keyword">get</span> total() {
+        <span class="keyword">return</span> <span class="property">this</span>.state.counter1 + <span class="property">this</span>.state.counter2;
+    }
+
+    <span class="function">incrementCounter1</span>() {
+        <span class="property">this</span>.state.counter1++;
+    }
+
+    <span class="function">decrementCounter1</span>() {
+        <span class="property">this</span>.state.counter1--;
+    }
+
+    <span class="function">incrementCounter2</span>() {
+        <span class="property">this</span>.state.counter2++;
+    }
+
+    <span class="function">decrementCounter2</span>() {
+        <span class="property">this</span>.state.counter2--;
+    }
+}</code></pre>
+
+            <p><strong>Archivo: static/src/xml/two_counters_sum.xml</strong></p>
+            <pre><code><span class="tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="tag">&lt;templates xml:space="preserve"&gt;</span>
+    <span class="tag">&lt;t t-name="exercises.two_counters_sum_template"&gt;</span>
+        <span class="tag">&lt;div class="two-counters" style="text-align: center; padding: 30px;"&gt;</span>
+            <span class="tag">&lt;h2&gt;Suma de Dos Contadores&lt;/h2&gt;</span>
+            
+            <span class="tag">&lt;div style="display: flex; justify-content: center; gap: 20px; margin: 20px 0;"&gt;</span>
+                <span class="tag">&lt;Counter </span>
+                    <span class="tag">value="state.counter1"</span>
+                    <span class="tag">label="Contador 1"</span>
+                    <span class="tag">onIncrement="incrementCounter1"</span>
+                    <span class="tag">onDecrement="decrementCounter1"</span>
+                <span class="tag">/&gt;</span>
+                
+                <span class="tag">&lt;Counter </span>
+                    <span class="tag">value="state.counter2"</span>
+                    <span class="tag">label="Contador 2"</span>
+                    <span class="tag">onIncrement="incrementCounter2"</span>
+                    <span class="tag">onDecrement="decrementCounter2"</span>
+                <span class="tag">/&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;div style="background-color: #4CAF50; color: white; padding: 20px; border-radius: 8px; margin-top: 20px;"&gt;</span>
+                <span class="tag">&lt;h3&gt;Total: &lt;t t-esc="total"/&gt;&lt;/h3&gt;</span>
+                <span class="tag">&lt;p&gt;La suma de ambos contadores es &lt;t t-esc="total"/&gt;&lt;/p&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+<span class="tag">&lt;/templates&gt;</span></code></pre>
+
+            <p><strong>💡 Conceptos Aprendidos:</strong></p>
+            <ul>
+                <li>Comunicación de hijo a padre usando callbacks</li>
+                <li>Pasar funciones como props con tipo <code>Function</code></li>
+                <li>Mantener estado en el componente padre</li>
+                <li>Usar computed getters para derivar valores</li>
+                <li>Renderizar múltiples instancias del mismo componente</li>
+            </ul>
+        </div>
+
+        <h2>🎯 Ejercicio 7: Todo List (Lista de Tareas)</h2>
+
+        <div class="exercise-card">
+            <h3>🎯 Objetivo</h3>
+            <p>Crear una lista de tareas básica que permita agregar tareas y mostrarlas.</p>
+
+            <h3>📋 Pasos</h3>
+            <div class="step">Crea estado reactivo con un array de tareas</div>
+            <div class="step">Crea un input para agregar nuevas tareas</div>
+            <div class="step">Agrega un evento para capturar Enter y agregar tarea</div>
+            <div class="step">Usa <code>t-foreach</code> para renderizar las tareas</div>
+            <div class="step">No olvides <code>t-key</code> para el rendimiento</div>
+            <div class="step">Agrega un botón para eliminar tareas</div>
+        </div>
+
+        <div class="solution-box">
+            <h3>✅ Solución Completa</h3>
+            
+            <p><strong>Archivo: static/src/js/todo_list.js</strong></p>
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">TodoList</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"exercises.todo_list_template"</span>;
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            todos: [
+                { id: <span class="property">1</span>, text: <span class="string">'Aprender OWL'</span>, completed: <span class="keyword">false</span> },
+                { id: <span class="property">2</span>, text: <span class="string">'Practicar ejercicios'</span>, completed: <span class="keyword">false</span> },
+            ],
+            nextId: <span class="property">3</span>,
+            newTodo: <span class="string">''</span>,
+        });
+    }
+
+    <span class="function">addTodo</span>(ev) {
+        <span class="keyword">if</span> (ev.keyCode === <span class="property">13</span> && <span class="property">this</span>.state.newTodo.trim()) {
+            <span class="property">this</span>.state.todos.push({
+                id: <span class="property">this</span>.state.nextId++,
+                text: <span class="property">this</span>.state.newTodo.trim(),
+                completed: <span class="keyword">false</span>,
+            });
+            <span class="property">this</span>.state.newTodo = <span class="string">''</span>;
+        }
+    }
+
+    <span class="function">removeTodo</span>(id) {
+        <span class="keyword">const</span> index = <span class="property">this</span>.state.todos.findIndex(t => t.id === id);
+        <span class="keyword">if</span> (index >= <span class="property">0</span>) {
+            <span class="property">this</span>.state.todos.splice(index, <span class="property">1</span>);
+        }
+    }
+
+    <span class="function">toggleTodo</span>(id) {
+        <span class="keyword">const</span> todo = <span class="property">this</span>.state.todos.find(t => t.id === id);
+        <span class="keyword">if</span> (todo) {
+            todo.completed = !todo.completed;
+        }
+    }
+}</code></pre>
+
+            <p><strong>Archivo: static/src/xml/todo_list.xml</strong></p>
+            <pre><code><span class="tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="tag">&lt;templates xml:space="preserve"&gt;</span>
+    <span class="tag">&lt;t t-name="exercises.todo_list_template"&gt;</span>
+        <span class="tag">&lt;div class="todo-list" style="max-width: 500px; margin: 0 auto; padding: 20px;"&gt;</span>
+            <span class="tag">&lt;h2&gt;📝 Lista de Tareas&lt;/h2&gt;</span>
+            
+            <span class="tag">&lt;div style="margin-bottom: 20px;"&gt;</span>
+                <span class="tag">&lt;input </span>
+                    <span class="tag">type="text"</span>
+                    <span class="tag">placeholder="Nueva tarea (presiona Enter)"</span>
+                    <span class="tag">t-model="state.newTodo"</span>
+                    <span class="tag">t-on-keydown="addTodo"</span>
+                    <span class="tag">style="width: 70%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;"</span>
+                <span class="tag">/&gt;</span>
+                <span class="tag">&lt;span style="margin-left: 10px; color: #666;"&gt;</span>
+                    <span class="tag">&lt;t t-esc="state.todos.filter(t => !t.completed).length"/&gt;</span> pendientes
+                <span class="tag">&lt;/span&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;ul style="list-style: none; padding: 0;"&gt;</span>
+                <span class="tag">&lt;t t-foreach="state.todos" t-as="todo" t-key="todo.id"&gt;</span>
+                    <span class="tag">&lt;li t-att-style="'display: flex; justify-content: space-between; align-items: center; padding: 10px; margin: 5px 0; background-color: ' + (todo.completed ? '#e0e0e0' : 'white') + '; border: 1px solid #ddd; border-radius: 4px;'"&gt;</span>
+                        <span class="tag">&lt;span&gt;</span>
+                            <span class="tag">&lt;input type="checkbox" t-att-checked="todo.completed" t-on-click="() => this.toggleTodo(todo.id)" /&gt;</span>
+                            <span class="tag">&lt;span t-att-style="'margin-left: 10px; ' + (todo.completed ? 'text-decoration: line-through; color: #999;' : '')"&gt;</span>
+                                <span class="tag">&lt;t t-esc="todo.text"/&gt;</span>
+                            <span class="tag">&lt;/span&gt;</span>
+                        <span class="tag">&lt;/span&gt;</span>
+                        <span class="tag">&lt;button t-on-click="() => this.removeTodo(todo.id)" style="background: #f44336; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;"&gt;✕&lt;/button&gt;</span>
+                    <span class="tag">&lt;/li&gt;</span>
+                <span class="tag">&lt;/t&gt;</span>
+            <span class="tag">&lt;/ul&gt;</span>
+
+            <span class="tag">&lt;t t-if="state.todos.length === 0"&gt;</span>
+                <span class="tag">&lt;p style="text-align: center; color: #999; padding: 20px;"&gt;</span>
+                    ¡No hay tareas! Agrega una arriba.
+                <span class="tag">&lt;/p&gt;</span>
+            <span class="tag">&lt;/t&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+<span class="tag">&lt;/templates&gt;</span></code></pre>
+
+            <p><strong>💡 Conceptos Aprendidos:</strong></p>
+            <ul>
+                <li>Usar <code>t-foreach</code> para iterar arrays</li>
+                <li>Usar <code>t-key</code> para optimización de renderizado</li>
+                <li>Eventos de teclado (<code>t-on-keydown</code>)</li>
+                <li>Binding de input con <code>t-model</code></li>
+                <li>Atributos dinámicos con <code>t-att-*</code></li>
+                <li>Renderizado condicional con <code>t-if</code></li>
+            </ul>
+        </div>
+
+        <h2>🎯 Ejercicio 8: Atributos Dinámicos</h2>
+
+        <div class="exercise-card">
+            <h3>🎯 Objetivo</h3>
+            <p>Aprender a usar atributos HTML dinámicos basados en el estado del componente.</p>
+
+            <h3>📋 Pasos</h3>
+            <div class="step">Crea un componente con estado de colores y tamaños</div>
+            <div class="step">Usa <code>t-att-class</code> para clases dinámicas</div>
+            <div class="step">Usa <code>t-att-style</code> para estilos dinámicos</div>
+            <div class="step">Usa <code>t-att-href</code> para enlaces dinámicos</div>
+            <div class="step">Usa <code>t-att-disabled</code> para atributos booleanos</div>
+            <div class="step">Crea controles para modificar estos valores</div>
+        </div>
+
+        <div class="solution-box">
+            <h3>✅ Solución Completa</h3>
+            
+            <p><strong>Archivo: static/src/js/dynamic_attributes.js</strong></p>
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">DynamicAttributes</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"exercises.dynamic_attributes_template"</span>;
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            isActive: <span class="keyword">false</span>,
+            isError: <span class="keyword">false</span>,
+            fontSize: <span class="property">16</span>,
+            bgColor: <span class="string">'#ffffff'</span>,
+            link: <span class="string">'https://odoo.com'</span>,
+            disabled: <span class="keyword">false</span>,
+        });
+    }
+
+    <span class="function">toggleActive</span>() {
+        <span class="property">this</span>.state.isActive = !<span class="property">this</span>.state.isActive;
+    }
+
+    <span class="function">toggleError</span>() {
+        <span class="property">this</span>.state.isError = !<span class="property">this</span>.state.isError;
+    }
+
+    <span class="function">increaseFontSize</span>() {
+        <span class="property">this</span>.state.fontSize += <span class="property">2</span>;
+    }
+
+    <span class="function">decreaseFontSize</span>() {
+        <span class="keyword">if</span> (<span class="property">this</span>.state.fontSize > <span class="property">12</span>) {
+            <span class="property">this</span>.state.fontSize -= <span class="property">2</span>;
+        }
+    }
+
+    <span class="function">toggleDisabled</span>() {
+        <span class="property">this</span>.state.disabled = !<span class="property">this</span>.state.disabled;
+    }
+}</code></pre>
+
+            <p><strong>Archivo: static/src/xml/dynamic_attributes.xml</strong></p>
+            <pre><code><span class="tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="tag">&lt;templates xml:space="preserve"&gt;</span>
+    <span class="tag">&lt;t t-name="exercises.dynamic_attributes_template"&gt;</span>
+        <span class="tag">&lt;div class="dynamic-attributes" style="padding: 20px; font-family: sans-serif;"&gt;</span>
+            <span class="tag">&lt;h2&gt;Atributos Dinámicos&lt;/h2&gt;</span>
+
+            <span class="tag">&lt;!-- Clases dinámicas --&gt;</span>
+            <span class="tag">&lt;div style="margin: 20px 0;"&gt;</span>
+                <span class="tag">&lt;h3&gt;Clases Dinámicas (t-att-class)&lt;/h3&gt;</span>
+                <span class="tag">&lt;div </span>
+                    <span class="tag">t-att-class="{'active': state.isActive, 'error': state.isError}"</span>
+                    <span class="tag">style="padding: 15px; border: 2px solid #ddd; border-radius: 8px;"</span>
+                <span class="tag">&gt;</span>
+                    <span class="tag">&lt;p&gt;Este div tiene clases dinámicas&lt;/p&gt;</span>
+                    <span class="tag">&lt;p&gt;Active: &lt;strong&gt;&lt;t t-esc="state.isActive"/&gt;&lt;/strong&gt;&lt;/p&gt;</span>
+                    <span class="tag">&lt;p&gt;Error: &lt;strong&gt;&lt;t t-esc="state.isError"/&gt;&lt;/strong&gt;&lt;/p&gt;</span>
+                <span class="tag">&lt;/div&gt;</span>
+                
+                <span class="tag">&lt;button t-on-click="toggleActive" style="margin-right: 10px; padding: 8px 15px;"&gt;Toggle Active&lt;/button&gt;</span>
+                <span class="tag">&lt;button t-on-click="toggleError" style="padding: 8px 15px;"&gt;Toggle Error&lt;/button&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;!-- Estilos dinámicos --&gt;</span>
+            <span class="tag">&lt;div style="margin: 20px 0;"&gt;</span>
+                <span class="tag">&lt;h3&gt;Estilos Dinámicos (t-att-style)&lt;/h3&gt;</span>
+                <span class="tag">&lt;p </span>
+                    <span class="tag">t-att-style="'font-size: ' + state.fontSize + 'px; background-color: ' + state.bgColor + '; padding: 15px; border-radius: 8px;'"</span>
+                <span class="tag">&gt;</span>
+                    Texto con tamaño y color dinámicos
+                <span class="tag">&lt;/p&gt;</span>
+                
+                <span class="tag">&lt;button t-on-click="increaseFontSize" style="margin-right: 10px; padding: 8px 15px;"&gt;+ Aumentar&lt;/button&gt;</span>
+                <span class="tag">&lt;button t-on-click="decreaseFontSize" style="padding: 8px 15px;"&gt;- Disminuir&lt;/button&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;!-- Atributos de enlace --&gt;</span>
+            <span class="tag">&lt;div style="margin: 20px 0;"&gt;</span>
+                <span class="tag">&lt;h3&gt;Enlace Dinámico (t-att-href)&lt;/h3&gt;</span>
+                <span class="tag">&lt;a t-att-href="state.link" style="color: #1565C0; text-decoration: none; padding: 10px; border: 1px solid #1565C0; border-radius: 4px; display: inline-block;"&gt;</span>
+                    Visitar &lt;t t-esc="state.link"/&gt;
+                <span class="tag">&lt;/a&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;!-- Atributos booleanos --&gt;</span>
+            <span class="tag">&lt;div style="margin: 20px 0;"&gt;</span>
+                <span class="tag">&lt;h3&gt;Atributo Booleano (t-att-disabled)&lt;/h3&gt;</span>
+                <span class="tag">&lt;input </span>
+                    <span class="tag">type="text"</span>
+                    <span class="tag">placeholder="Este input puede deshabilitarse"</span>
+                    <span class="tag">t-att-disabled="state.disabled"</span>
+                    <span class="tag">style="padding: 10px; width: 300px; border: 1px solid #ddd; border-radius: 4px;"</span>
+                <span class="tag">/&gt;</span>
+                <span class="tag">&lt;br/&gt;</span>
+                <span class="tag">&lt;br/&gt;</span>
+                <span class="tag">&lt;button t-on-click="toggleDisabled" style="padding: 8px 15px;"&gt;Toggle Disabled&lt;/button&gt;</span>
+                <span class="tag">&lt;p style="margin-top: 10px; color: #666;"&gt;</span>
+                    Estado: &lt;t t-esc="state.disabled ? 'Deshabilitado' : 'Habilitado'"/&gt;
+                <span class="tag">&lt;/p&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+<span class="tag">&lt;/templates&gt;</span></code></pre>
+
+            <p><strong>💡 Conceptos Aprendidos:</strong></p>
+            <ul>
+                <li><code>t-att-class</code>: Clases CSS dinámicas con objetos</li>
+                <li><code>t-att-style</code>: Estilos inline dinámicos</li>
+                <li><code>t-att-href</code>: Enlaces dinámicos</li>
+                <li><code>t-att-disabled</code>: Atributos booleanos dinámicos</li>
+                <li>Combinar múltiples atributos dinámicos</li>
+            </ul>
+        </div>
+
+        <h2>🎯 Ejercicio 9: Agregar Tarea (Focus en Input)</h2>
+
+        <div class="exercise-card">
+            <h3>🎯 Objetivo</h3>
+            <p>Mejorar el Todo List haciendo que el input reciba foco automáticamente al montarse.</p>
+
+            <h3>📋 Pasos</h3>
+            <div class="step">Usa <code>useRef</code> para crear una referencia al input</div>
+            <div class="step">Agrega <code>t-ref</code> al input en el template</div>
+            <div class="step">Usa <code>onMounted</code> para hacer focus automáticamente</div>
+            <div class="step">Agrega un botón para hacer focus manualmente</div>
+            <div class="step">Prueba que el focus funciona correctamente</div>
+        </div>
+
+        <div class="solution-box">
+            <h3>✅ Solución Completa</h3>
+            
+            <p><strong>Archivo: static/src/js/todo_list_with_focus.js</strong></p>
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span>, <span class="function">onMounted</span>, <span class="function">useRef</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">TodoListWithFocus</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"exercises.todo_list_with_focus_template"</span>;
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            todos: [
+                { id: <span class="property">1</span>, text: <span class="string">'Aprender OWL'</span>, completed: <span class="keyword">false</span> },
+            ],
+            nextId: <span class="property">2</span>,
+            newTodo: <span class="string">''</span>,
+        });
+
+        <span class="comment">// Crear referencia al input</span>
+        <span class="property">this</span>.inputRef = <span class="function">useRef</span>(<span class="string">'newTodoInput'</span>);
+
+        <span class="comment">// Hacer focus automáticamente al montar</span>
+        <span class="function">onMounted</span>(() => {
+            <span class="keyword">if</span> (<span class="property">this</span>.inputRef.el) {
+                <span class="property">this</span>.inputRef.el.focus();
+            }
+        });
+    }
+
+    <span class="function">addTodo</span>(ev) {
+        <span class="keyword">if</span> (ev.keyCode === <span class="property">13</span> && <span class="property">this</span>.state.newTodo.trim()) {
+            <span class="property">this</span>.state.todos.push({
+                id: <span class="property">this</span>.state.nextId++,
+                text: <span class="property">this</span>.state.newTodo.trim(),
+                completed: <span class="keyword">false</span>,
+            });
+            <span class="property">this</span>.state.newTodo = <span class="string">''</span>;
+            <span class="comment">// Hacer focus nuevamente después de agregar</span>
+            <span class="keyword">if</span> (<span class="property">this</span>.inputRef.el) {
+                <span class="property">this</span>.inputRef.el.focus();
+            }
+        }
+    }
+
+    <span class="function">removeTodo</span>(id) {
+        <span class="keyword">const</span> index = <span class="property">this</span>.state.todos.findIndex(t => t.id === id);
+        <span class="keyword">if</span> (index >= <span class="property">0</span>) {
+            <span class="property">this</span>.state.todos.splice(index, <span class="property">1</span>);
+        }
+    }
+
+    <span class="function">toggleTodo</span>(id) {
+        <span class="keyword">const</span> todo = <span class="property">this</span>.state.todos.find(t => t.id === id);
+        <span class="keyword">if</span> (todo) {
+            todo.completed = !todo.completed;
+        }
+    }
+
+    <span class="function">focusInput</span>() {
+        <span class="keyword">if</span> (<span class="property">this</span>.inputRef.el) {
+            <span class="property">this</span>.inputRef.el.focus();
+        }
+    }
+}</code></pre>
+
+            <p><strong>Archivo: static/src/xml/todo_list_with_focus.xml</strong></p>
+            <pre><code><span class="tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="tag">&lt;templates xml:space="preserve"&gt;</span>
+    <span class="tag">&lt;t t-name="exercises.todo_list_with_focus_template"&gt;</span>
+        <span class="tag">&lt;div class="todo-list-with-focus" style="max-width: 500px; margin: 0 auto; padding: 20px;"&gt;</span>
+            <span class="tag">&lt;h2&gt;📝 Todo List con Focus Automático&lt;/h2&gt;</span>
+            
+            <span class="tag">&lt;div style="margin-bottom: 20px;"&gt;</span>
+                <span class="tag">&lt;input </span>
+                    <span class="tag">type="text"</span>
+                    <span class="tag">t-ref="newTodoInput"</span>
+                    <span class="tag">placeholder="Nueva tarea (presiona Enter)"</span>
+                    <span class="tag">t-model="state.newTodo"</span>
+                    <span class="tag">t-on-keydown="addTodo"</span>
+                    <span class="tag">style="width: 70%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;"</span>
+                <span class="tag">/&gt;</span>
+                <span class="tag">&lt;button t-on-click="focusInput" style="margin-left: 10px; padding: 10px 15px; background: #2196F3; color: white; border: none; border-radius: 4px; cursor: pointer;"&gt;</span>
+                    Focus
+                <span class="tag">&lt;/button&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;ul style="list-style: none; padding: 0;"&gt;</span>
+                <span class="tag">&lt;t t-foreach="state.todos" t-as="todo" t-key="todo.id"&gt;</span>
+                    <span class="tag">&lt;li t-att-style="'display: flex; justify-content: space-between; align-items: center; padding: 10px; margin: 5px 0; background-color: ' + (todo.completed ? '#e0e0e0' : 'white') + '; border: 1px solid #ddd; border-radius: 4px;'"&gt;</span>
+                        <span class="tag">&lt;span&gt;</span>
+                            <span class="tag">&lt;input type="checkbox" t-att-checked="todo.completed" t-on-click="() => this.toggleTodo(todo.id)" /&gt;</span>
+                            <span class="tag">&lt;span t-att-style="'margin-left: 10px; ' + (todo.completed ? 'text-decoration: line-through; color: #999;' : '')"&gt;</span>
+                                <span class="tag">&lt;t t-esc="todo.text"/&gt;</span>
+                            <span class="tag">&lt;/span&gt;</span>
+                        <span class="tag">&lt;/span&gt;</span>
+                        <span class="tag">&lt;button t-on-click="() => this.removeTodo(todo.id)" style="background: #f44336; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;"&gt;✕&lt;/button&gt;</span>
+                    <span class="tag">&lt;/li&gt;</span>
+                <span class="tag">&lt;/t&gt;</span>
+            <span class="tag">&lt;/ul&gt;</span>
+
+            <span class="tag">&lt;div style="margin-top: 20px; padding: 15px; background-color: #e3f2fd; border-left: 4px solid #2196F3; border-radius: 4px;"&gt;</span>
+                <span class="tag">&lt;p style="margin: 0; color: #1976D2;"&gt;</span>
+                    💡 <span class="tag">&lt;strong&gt;Nota:&lt;/strong&gt;</span> El input recibe focus automáticamente al cargar la página.
+                    También puedes hacer click en el botón "Focus" para activarlo manualmente.
+                <span class="tag">&lt;/p&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+<span class="tag">&lt;/templates&gt;</span></code></pre>
+
+            <p><strong>💡 Conceptos Aprendidos:</strong></p>
+            <ul>
+                <li>Usar <code>useRef</code> para crear referencias DOM</li>
+                <li>Usar <code>t-ref</code> en templates para vincular elementos</li>
+                <li>Usar <code>onMounted</code> para ejecutar código al montar</li>
+                <li>Manipular elementos DOM directamente a través de refs</li>
+                <li>Mejorar la experiencia de usuario con focus automático</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 50px; padding: 30px; background-color: #E1F5FE; border-radius: 8px;">
+            <h3 style="color: #1565C0; margin-top: 0;">📊 Progreso del Capítulo 1</h3>
+            <div style="background-color: white; padding: 20px; border-radius: 4px;">
+                <p><strong>Ejercicios completados:</strong> 9/14</p>
+                <div style="background-color: #e0e0e0; border-radius: 10px; height: 20px; margin-top: 10px;">
+                    <div style="background-color: #4CAF50; width: 64%; height: 100%; border-radius: 10px;"></div>
+                </div>
+                <p style="margin-top: 10px; color: #666;">
+                    ¡Casi terminas el Capítulo 1! Próximos: Toggle tareas, Eliminar tareas, Slots, Renderizado condicional...
+                </p>
+            </div>
+        </div>
+
+        <h2>🎯 Ejercicio 10: Toggle de Tareas</h2>
+
+        <div class="exercise-card">
+            <h3>🎯 Objetivo</h3>
+            <p>Permitir marcar/desmarcar tareas como completadas.</p>
+
+            <h3>📋 Pasos</h3>
+            <div class="step">Agrega un checkbox para cada tarea</div>
+            <div class="step">Crea un método para alternar el estado <code>completed</code></div>
+            <div class="step">Usa <code>t-att-checked</code> para vincular el checkbox</div>
+            <div class="step">Agrega estilos visuales para tareas completadas</div>
+            <div class="step">Mostrar contador de tareas pendientes</div>
+        </div>
+
+        <div class="solution-box">
+            <h3>✅ Solución Completa</h3>
+            
+            <p><strong>Conceptos clave ya cubiertos en ejercicios anteriores:</strong></p>
+            <ul>
+                <li>El checkbox y toggle ya están implementados en el Todo List</li>
+                <li>Usar <code>t-att-checked</code> para checkbox dinámico</li>
+                <li>Estilos de tachado para tareas completadas</li>
+                <li>Contador de tareas pendientes con computed getter</li>
+            </ul>
+
+            <p><strong>Ejemplo de getter para contador:</strong></p>
+            <pre><code><span class="keyword">get</span> pendingCount() {
+    <span class="keyword">return</span> <span class="property">this</span>.state.todos.filter(t => !t.completed).length;
+}
+
+<span class="keyword">get</span> completedCount() {
+    <span class="keyword">return</span> <span class="property">this</span>.state.todos.filter(t => t.completed).length;
+}</code></pre>
+
+            <p><strong>💡 Conceptos Aprendidos:</strong></p>
+            <ul>
+                <li>Checkboxes como toggles booleanos</li>
+                <li>Computed getters para métricas</li>
+                <li>Estilos condicionales basados en estado</li>
+            </ul>
+        </div>
+
+        <h2>🎯 Ejercicio 11: Eliminar Tareas</h2>
+
+        <div class="exercise-card">
+            <h3>🎯 Objetivo</h3>
+            <p>Agregar la funcionalidad de eliminar tareas de la lista.</p>
+
+            <h3>📋 Pasos</h3>
+            <div class="step">Agrega un botón de eliminar para cada tarea</div>
+            <div class="step">Crea un método para eliminar tarea por ID</div>
+            <div class="step">Usa <code>splice</code> o <code>filter</code> para eliminar del array</div>
+            <div class="step">Agrega una confirmación antes de eliminar (opcional)</div>
+            <div class="step">Prueba que la UI se actualiza correctamente</div>
+        </div>
+
+        <div class="solution-box">
+            <h3>✅ Solución Completa</h3>
+            
+            <p><strong>Método para eliminar tarea:</strong></p>
+            <pre><code><span class="function">removeTodo</span>(id) {
+    <span class="keyword">const</span> index = <span class="property">this</span>.state.todos.findIndex(t => t.id === id);
+    <span class="keyword">if</span> (index >= <span class="property">0</span>) {
+        <span class="property">this</span>.state.todos.splice(index, <span class="property">1</span>);
+    }
+}
+
+<span class="comment">// Alternativa usando filter (crea nuevo array):</span>
+<span class="function">removeTodo</span>(id) {
+    <span class="property">this</span>.state.todos = <span class="property">this</span>.state.todos.filter(t => t.id !== id);
+}</code></pre>
+
+            <p><strong>Botón en el template:</strong></p>
+            <pre><code><span class="tag">&lt;button </span>
+    <span class="tag">t-on-click="() => this.removeTodo(todo.id)"</span>
+    <span class="tag">style="background: #f44336; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;"</span>
+<span class="tag">&gt;</span>
+    ✕
+<span class="tag">&lt;/button&gt;</span></code></pre>
+
+            <p><strong>💡 Conceptos Aprendidos:</strong></p>
+            <ul>
+                <li>Eliminar elementos de arrays reactivos</li>
+                <li><code>findIndex</code> y <code>splice</code> para mutación</li>
+                <li><code>filter</code> para inmutabilidad</li>
+                <li>Arrow functions en handlers de eventos</li>
+            </ul>
+        </div>
+
+        <h2>🎯 Ejercicio 12: Generic Card con Slots</h2>
+
+        <div class="exercise-card">
+            <h3>🎯 Objetivo</h3>
+            <p>Crear un componente Card flexible que acepte contenido personalizado vía slots.</p>
+
+            <h3>📋 Pasos</h3>
+            <div class="step">Define slots en el template del Card</div>
+            <div class="step">Crea slots para header, body y footer</div>
+            <div class="step">Hace el contenido de los slots opcional</div>
+            <div class="step">Usa <code>t-set-slot</code> al consumir el componente</div>
+            <div class="step">Prueba con diferentes contenidos</div>
+        </div>
+
+        <div class="solution-box">
+            <h3>✅ Solución Completa</h3>
+            
+            <p><strong>Archivo: static/src/js/generic_card.js</strong></p>
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">GenericCard</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"exercises.generic_card_template"</span>;
+
+    <span class="keyword">static</span> props = {
+        title: { type: <span class="class">String</span>, optional: <span class="keyword">true</span> },
+        color: { type: <span class="class">String</span>, optional: <span class="keyword">true</span> },
+    };
+}</code></pre>
+
+            <p><strong>Archivo: static/src/xml/generic_card.xml</strong></p>
+            <pre><code><span class="tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="tag">&lt;templates xml:space="preserve"&gt;</span>
+    <span class="tag">&lt;t t-name="exercises.generic_card_template"&gt;</span>
+        <span class="tag">&lt;div t-att-class="'card' + (props.color ? ' card-' + props.color : '')" style="border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin: 10px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1);"</span>
+            <span class="tag">&lt;!-- Slot para el header --&gt;</span>
+            <span class="tag">&lt;t t-if="hasSlot('header')" t-slot="header"&gt;</span>
+                <span class="tag">&lt;h3 t-if="props.title"&gt;&lt;t t-esc="props.title"/&gt;&lt;/h3&gt;</span>
+            <span class="tag">&lt;/t&gt;</span>
+            
+            <span class="tag">&lt;!-- Slot para el cuerpo --&gt;</span>
+            <span class="tag">&lt;t t-slot="default"&gt;</span>
+                <span class="tag">&lt;p&gt;Contenido por defecto de la tarjeta.&lt;/p&gt;</span>
+            <span class="tag">&lt;/t&gt;</span>
+            
+            <span class="tag">&lt;!-- Slot para el footer --&gt;</span>
+            <span class="tag">&lt;t t-if="hasSlot('footer')" t-slot="footer"&gt;</span>
+            <span class="tag">&lt;/t&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+<span class="tag">&lt;/templates&gt;</span></code></pre>
+
+            <p><strong>Archivo: static/src/js/card_demo.js</strong></p>
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+<span class="keyword">import</span> { <span class="class">GenericCard</span> } <span class="keyword">from</span> <span class="string">"./generic_card"</span>;
+
+<span class="keyword">export class</span> <span class="class">CardDemo</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"exercises.card_demo_template"</span>;
+    <span class="keyword">static</span> components = { <span class="class">GenericCard</span> };
+}</code></pre>
+
+            <p><strong>Archivo: static/src/xml/card_demo.xml</strong></p>
+            <pre><code><span class="tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="tag">&lt;templates xml:space="preserve"&gt;</span>
+    <span class="tag">&lt;t t-name="exercises.card_demo_template"&gt;</span>
+        <span class="tag">&lt;div class="card-demo" style="padding: 20px;"&gt;</span>
+            <span class="tag">&lt;h2&gt;📦 Cards con Slots&lt;/h2&gt;</span>
+
+            <span class="tag">&lt;!-- Card simple --&gt;</span>
+            <span class="tag">&lt;GenericCard title="Card Simple"&gt;</span>
+                <span class="tag">&lt;t t-set-slot="default"&gt;</span>
+                    <span class="tag">&lt;p&gt;Este es el contenido principal de la tarjeta.&lt;/p&gt;</span>
+                <span class="tag">&lt;/t&gt;</span>
+            <span class="tag">&lt;/GenericCard&gt;</span>
+
+            <span class="tag">&lt;!-- Card con header personalizado --&gt;</span>
+            <span class="tag">&lt;GenericCard title="Card con Header"&gt;</span>
+                <span class="tag">&lt;t t-set-slot="header"&gt;</span>
+                    <span class="tag">&lt;h3 style="color: #2196F3; margin: 0;"&gt;</span>
+                        🎨 Header Personalizado
+                    <span class="tag">&lt;/h3&gt;</span>
+                    <span class="tag">&lt;button style="float: right; padding: 5px 10px; background: #2196F3; color: white; border: none; border-radius: 4px;"&gt;Acción&lt;/button&gt;</span>
+                <span class="tag">&lt;/t&gt;</span>
+                <span class="tag">&lt;t t-set-slot="default"&gt;</span>
+                    <span class="tag">&lt;p&gt;Este card tiene un header completamente personalizado con botón.&lt;/p&gt;</span>
+                <span class="tag">&lt;/t&gt;</span>
+            <span class="tag">&lt;/GenericCard&gt;</span>
+
+            <span class="tag">&lt;!-- Card con footer --&gt;</span>
+            <span class="tag">&lt;GenericCard title="Card con Footer"&gt;</span>
+                <span class="tag">&lt;t t-set-slot="default"&gt;</span>
+                    <span class="tag">&lt;p&gt;Este card tiene contenido principal y un footer con acciones.&lt;/p&gt;</span>
+                <span class="tag">&lt;/t&gt;</span>
+                <span class="tag">&lt;t t-set-slot="footer"&gt;</span>
+                    <span class="tag">&lt;div style="margin-top: 15px; padding-top: 10px; border-top: 1px solid #ddd; display: flex; gap: 10px;"&gt;</span>
+                        <span class="tag">&lt;button style="padding: 8px 15px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer;"&gt;Aceptar&lt;/button&gt;</span>
+                        <span class="tag">&lt;button style="padding: 8px 15px; background: #f44336; color: white; border: none; border-radius: 4px; cursor: pointer;"&gt;Cancelar&lt;/button&gt;</span>
+                    <span class="tag">&lt;/div&gt;</span>
+                <span class="tag">&lt;/t&gt;</span>
+            <span class="tag">&lt;/GenericCard&gt;</span>
+
+            <span class="tag">&lt;!-- Card completo --&gt;</span>
+            <span class="tag">&lt;GenericCard color="blue"&gt;</span>
+                <span class="tag">&lt;t t-set-slot="header"&gt;</span>
+                    <span class="tag">&lt;h3 style="margin: 0; display: flex; align-items: center; gap: 10px;"&gt;</span>
+                        <span class="tag">&lt;span&gt;🌟&lt;/span&gt;</span>
+                        <span class="tag">&lt;span&gt;Card Completo&lt;/span&gt;</span>
+                    <span class="tag">&lt;/h3&gt;</span>
+                <span class="tag">&lt;/t&gt;</span>
+                <span class="tag">&lt;t t-set-slot="default"&gt;</span>
+                    <span class="tag">&lt;p&gt;Este card tiene header, body y footer personalizados.&lt;/p&gt;</span>
+                    <span class="tag">&lt;ul&gt;</span>
+                        <span class="tag">&lt;li&gt;Característica 1&lt;/li&gt;</span>
+                        <span class="tag">&lt;li&gt;Característica 2&lt;/li&gt;</span>
+                        <span class="tag">&lt;li&gt;Característica 3&lt;/li&gt;</span>
+                    <span class="tag">&lt;/ul&gt;</span>
+                <span class="tag">&lt;/t&gt;</span>
+                <span class="tag">&lt;t t-set-slot="footer"&gt;</span>
+                    <span class="tag">&lt;div style="margin-top: 15px; padding-top: 10px; border-top: 1px solid #ddd; text-align: center;"&gt;</span>
+                        <span class="tag">&lt;button style="padding: 8px 20px; background: #2196F3; color: white; border: none; border-radius: 4px; cursor: pointer;"&gt;Ver Detalles&lt;/button&gt;</span>
+                    <span class="tag">&lt;/div&gt;</span>
+                <span class="tag">&lt;/t&gt;</span>
+            <span class="tag">&lt;/GenericCard&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+<span class="tag">&lt;/templates&gt;</span></code></pre>
+
+            <p><strong>💡 Conceptos Aprendidos:</strong></p>
+            <ul>
+                <li>Crear componentes flexibles con slots</li>
+                <li>Usar <code>t-slot</code> para definir puntos de inserción</li>
+                <li>Usar <code>t-set-slot</code> para inyectar contenido</li>
+                <li>Detectar si un slot tiene contenido con <code>hasSlot()</code></li>
+                <li>Componentes altamente reutilizables</li>
+            </ul>
+        </div>
+
+        <h2>🎯 Ejercicio 13: Renderizado Condicional</h2>
+
+        <div class="exercise-card">
+            <h3>🎯 Objetivo</h3>
+            <p>Crear un Card que pueda minimizar/maximizar su contenido usando renderizado condicional.</p>
+
+            <h3>📋 Pasos</h3>
+            <div class="step">Agrega estado para controlar si el contenido está visible</div>
+            <div class="step">Crea un botón para toggle del estado</div>
+            <div class="step">Usa <code>t-if</code> para mostrar/ocultar contenido</div>
+            <div class="step">Agrega animación o transición (opcional)</div>
+            <div class="step">Mantén el header siempre visible</div>
+        </div>
+
+        <div class="solution-box">
+            <h3>✅ Solución Completa</h3>
+            
+            <p><strong>Archivo: static/src/js/collapsible_card.js</strong></p>
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">CollapsibleCard</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"exercises.collapsible_card_template"</span>;
+
+    <span class="keyword">static</span> props = {
+        title: <span class="class">String</span>,
+        content: <span class="class">String</span>,
+        defaultOpen: { type: <span class="class">Boolean</span>, optional: <span class="keyword">true</span> },
+    };
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            isOpen: <span class="property">this</span>.props.defaultOpen || <span class="keyword">false</span>,
+        });
+    }
+
+    <span class="function">toggle</span>() {
+        <span class="property">this</span>.state.isOpen = !<span class="property">this</span>.state.isOpen;
+    }
+
+    <span class="function">open</span>() {
+        <span class="property">this</span>.state.isOpen = <span class="keyword">true</span>;
+    }
+
+    <span class="function">close</span>() {
+        <span class="property">this</span>.state.isOpen = <span class="keyword">false</span>;
+    }
+
+    <span class="keyword">get</span> icon() {
+        <span class="keyword">return</span> <span class="property">this</span>.state.isOpen ? <span class="string">'▼'</span> : <span class="string">'▶'</span>;
+    }
+}</code></pre>
+
+            <p><strong>Archivo: static/src/xml/collapsible_card.xml</strong></p>
+            <pre><code><span class="tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="tag">&lt;templates xml:space="preserve"&gt;</span>
+    <span class="tag">&lt;t t-name="exercises.collapsible_card_template"&gt;</span>
+        <span class="tag">&lt;div class="collapsible-card" style="border: 1px solid #ddd; border-radius: 8px; margin: 10px 0; overflow: hidden;"&gt;</span>
+            <span class="tag">&lt;!-- Header siempre visible --&gt;</span>
+            <span class="tag">&lt;div </span>
+                <span class="tag">t-on-click="toggle"</span>
+                <span class="tag">style="padding: 15px; background-color: #f5f5f5; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none;"</span>
+            <span class="tag">&gt;</span>
+                <span class="tag">&lt;h3 style="margin: 0; font-size: 1.1em;"&gt;&lt;t t-esc="props.title"/&gt;&lt;/h3&gt;</span>
+                <span class="tag">&lt;span style="font-size: 0.8em; color: #666;"&gt;&lt;t t-esc="icon"/&gt;&lt;/span&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;!-- Contenido condicional --&gt;</span>
+            <span class="tag">&lt;div t-if="state.isOpen" style="padding: 15px; border-top: 1px solid #ddd;"&gt;</span>
+                <span class="tag">&lt;p style="margin: 0;"&gt;&lt;t t-esc="props.content"/&gt;&lt;/p&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;!-- Mensaje cuando está cerrado --&gt;</span>
+            <span class="tag">&lt;div t-if="!state.isOpen" style="padding: 10px 15px; background-color: #e3f2fd; border-top: 1px solid #2196F3; font-size: 0.9em; color: #1976D2;"&gt;</span>
+                Click en el header para expandir
+            <span class="tag">&lt;/div&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+<span class="tag">&lt;/templates&gt;</span></code></pre>
+
+            <p><strong>Archivo: static/src/js/collapsible_demo.js</strong></p>
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+<span class="keyword">import</span> { <span class="class">CollapsibleCard</span> } <span class="keyword">from</span> <span class="string">./collapsible_card"</span>;
+
+<span class="keyword">export class</span> <span class="class">CollapsibleDemo</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"exercises.collapsible_demo_template"</span>;
+    <span class="keyword">static</span> components = { <span class="class">CollapsibleCard</span> };
+}</code></pre>
+
+            <p><strong>Archivo: static/src/xml/collapsible_demo.xml</strong></p>
+            <pre><code><span class="tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="tag">&lt;templates xml:space="preserve"&gt;</span>
+    <span class="tag">&lt;t t-name="exercises.collapsible_demo_template"&gt;</span>
+        <span class="tag">&lt;div class="collapsible-demo" style="padding: 20px;"&gt;</span>
+            <span class="tag">&lt;h2&gt;🔄 Cards Colapsables&lt;/h2&gt;</span>
+            <span class="tag">&lt;p style="color: #666; margin-bottom: 20px;"&gt;Click en el header para expandir/colapsar&lt;/p&gt;</span>
+
+            <span class="tag">&lt;CollapsibleCard </span>
+                <span class="tag">title="¿Qué es OWL?"</span>
+                <span class="tag">content="OWL (Odoo Web Library) es el framework de frontend oficial de Odoo, diseñado para crear interfaces reactivas y modulares de forma eficiente."</span>
+                <span class="tag">defaultOpen="false"</span>
+            <span class="tag">/&gt;</span>
+
+            <span class="tag">&lt;CollapsibleCard </span>
+                <span class="tag">title="Características Principales"</span>
+                <span class="tag">content="OWL es component-based, reactive, ligero (~20kb), escrito en TypeScript y está profundamente integrado con el ecosistema de Odoo."</span>
+                <span class="tag">defaultOpen="false"</span>
+            <span class="tag">/&gt;</span>
+
+            <span class="tag">&lt;CollapsibleCard </span>
+                <span class="tag">title="Ventajas de OWL"</span>
+                <span class="tag">content="Usa OWL para crear componentes reutilizables, aplicaciones reactivas con estado gestionado, y una experiencia de usuario moderna y fluida en Odoo."</span>
+                <span class="tag">defaultOpen="false"</span>
+            <span class="tag">/&gt;</span>
+
+            <span class="tag">&lt;CollapsibleCard </span>
+                <span class="tag">title="Este Card está abierto por defecto"</span>
+                <span class="tag">content="Puedes controlar el estado inicial con la prop defaultOpen. Este card empezará expandido."</span>
+                <span class="tag">defaultOpen="true"</span>
+            <span class="tag">/&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+<span class="tag">&lt;/templates&gt;</span></code></pre>
+
+            <p><strong>💡 Conceptos Aprendidos:</strong></p>
+            <ul>
+                <li>Usar <code>t-if</code> para renderizado condicional</li>
+                <li>Toggle de estado con eventos</li>
+                <li>Computed getters para valores derivados</li>
+                <li>UI interactiva con feedback visual</li>
+                <li>Componentes configurables con props</li>
+            </ul>
+        </div>
+
+        <h2>🎯 Ejercicio 14: Proyecto Final - Todo List Completa</h2>
+
+        <div class="exercise-card">
+            <h3>🎯 Objetivo</h3>
+            <p>Integrar todos los conceptos aprendidos en una Todo List completa y funcional.</p>
+
+            <h3>📋 Requisitos</h3>
+            <div class="step">Agregar tareas con Enter</div>
+            <div class="step">Toggle de completado/pendiente</div>
+            <div class="step">Eliminar tareas</div>
+            <div class="step">Filter por todas/activas/completadas</div>
+            <div class="step">Focus automático en el input</div>
+            <div class="step">Persistencia en localStorage</div>
+            <div class="step">Contador de tareas pendientes</div>
+            <div class="step">Limpiar tareas completadas</div>
+        </div>
+
+        <div class="solution-box">
+            <h3>✅ Solución Completa</h3>
+            
+            <p><strong>Archivo: static/src/js/complete_todo.js</strong></p>
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span>, <span class="function">onMounted</span>, <span class="function">useRef</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">CompleteTodo</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"exercises.complete_todo_template"</span>;
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            todos: [],
+            nextId: <span class="property">1</span>,
+            filter: <span class="string">'all'</span>,
+            newTodo: <span class="string">''</span>,
+        });
+
+        <span class="property">this</span>.inputRef = <span class="function">useRef</span>(<span class="string">'newTodoInput'</span>);
+
+        <span class="function">onMounted</span>(() => {
+            <span class="property">this</span>.loadFromStorage();
+            <span class="keyword">if</span> (<span class="property">this</span>.inputRef.el) {
+                <span class="property">this</span>.inputRef.el.focus();
+            }
+        });
+    }
+
+    <span class="keyword">get</span> filteredTodos() {
+        <span class="keyword">if</span> (<span class="property">this</span>.state.filter === <span class="string">'active'</span>) {
+            <span class="keyword">return</span> <span class="property">this</span>.state.todos.filter(t => !t.completed);
+        } <span class="keyword">else if</span> (<span class="property">this</span>.state.filter === <span class="string">'completed'</span>) {
+            <span class="keyword">return</span> <span class="property">this</span>.state.todos.filter(t => t.completed);
+        }
+        <span class="keyword">return</span> <span class="property">this</span>.state.todos;
+    }
+
+    <span class="keyword">get</span> activeCount() {
+        <span class="keyword">return</span> <span class="property">this</span>.state.todos.filter(t => !t.completed).length;
+    }
+
+    <span class="keyword">get</span> completedCount() {
+        <span class="keyword">return</span> <span class="property">this</span>.state.todos.filter(t => t.completed).length;
+    }
+
+    <span class="keyword">get</span> totalCount() {
+        <span class="keyword">return</span> <span class="property">this</span>.state.todos.length;
+    }
+
+    <span class="function">addTodo</span>(ev) {
+        <span class="keyword">if</span> (ev.keyCode === <span class="property">13</span> && <span class="property">this</span>.state.newTodo.trim()) {
+            <span class="property">this</span>.state.todos.push({
+                id: <span class="property">this</span>.state.nextId++,
+                text: <span class="property">this</span>.state.newTodo.trim(),
+                completed: <span class="keyword">false</span>,
+                createdAt: <span class="keyword">new</span> <span class="class">Date</span>().toISOString(),
+            });
+            <span class="property">this</span>.state.newTodo = <span class="string">''</span>;
+            <span class="property">this</span>.saveToStorage();
+            <span class="keyword">if</span> (<span class="property">this</span>.inputRef.el) {
+                <span class="property">this</span>.inputRef.el.focus();
+            }
+        }
+    }
+
+    <span class="function">toggleTodo</span>(id) {
+        <span class="keyword">const</span> todo = <span class="property">this</span>.state.todos.find(t => t.id === id);
+        <span class="keyword">if</span> (todo) {
+            todo.completed = !todo.completed;
+            <span class="property">this</span>.saveToStorage();
+        }
+    }
+
+    <span class="function">removeTodo</span>(id) {
+        <span class="keyword">const</span> index = <span class="property">this</span>.state.todos.findIndex(t => t.id === id);
+        <span class="keyword">if</span> (index >= <span class="property">0</span>) {
+            <span class="property">this</span>.state.todos.splice(index, <span class="property">1</span>);
+            <span class="property">this</span>.saveToStorage();
+        }
+    }
+
+    <span class="function">setFilter</span>(filter) {
+        <span class="property">this</span>.state.filter = filter;
+    }
+
+    <span class="function">clearCompleted</span>() {
+        <span class="property">this</span>.state.todos = <span class="property">this</span>.state.todos.filter(t => !t.completed);
+        <span class="property">this</span>.saveToStorage();
+    }
+
+    <span class="function">saveToStorage</span>() {
+        <span class="function">localStorage</span>.setItem(<span class="string">'owl_complete_todos'</span>, <span class="function">JSON</span>.stringify(<span class="property">this</span>.state.todos));
+    }
+
+    <span class="function">loadFromStorage</span>() {
+        <span class="keyword">const</span> saved = <span class="function">localStorage</span>.getItem(<span class="string">'owl_complete_todos'</span>);
+        <span class="keyword">if</span> (saved) {
+            <span class="keyword">const</span> todos = <span class="function">JSON</span>.parse(saved);
+            <span class="property">this</span>.state.todos = todos;
+            <span class="property">this</span>.state.nextId = <span class="function">Math</span>.max(...todos.map(t => t.id), <span class="property">0</span>) + <span class="property">1</span>;
+        }
+    }
+}</code></pre>
+
+            <p><strong>Archivo: static/src/xml/complete_todo.xml</strong></p>
+            <pre><code><span class="tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="tag">&lt;templates xml:space="preserve"&gt;</span>
+    <span class="tag">&lt;t t-name="exercises.complete_todo_template"&gt;</span>
+        <span class="tag">&lt;div class="complete-todo" style="max-width: 600px; margin: 0 auto; padding: 20px; font-family: sans-serif;"&gt;</span>
+            <span class="tag">&lt;h1 style="text-align: center; color: #714B67; margin-bottom: 20px;"&gt;</span>
+                📝 Todo List Completa
+            <span class="tag">&lt;/h1&gt;</span>
+
+            <span class="tag">&lt;!-- Input para agregar --&gt;</span>
+            <span class="tag">&lt;div style="margin-bottom: 20px;"&gt;</span>
+                <span class="tag">&lt;input </span>
+                    <span class="tag">type="text"</span>
+                    <span class="tag">t-ref="newTodoInput"</span>
+                    <span class="tag">placeholder="¿Qué necesitas hacer? (Enter para agregar)"</span>
+                    <span class="tag">t-model="state.newTodo"</span>
+                    <span class="tag">t-on-keydown="addTodo"</span>
+                    <span class="tag">style="width: 100%; padding: 15px; font-size: 16px; border: 2px solid #ddd; border-radius: 8px; box-sizing: border-box;"</span>
+                <span class="tag">/&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;!-- Filtros --&gt;</span>
+            <span class="tag">&lt;div style="display: flex; gap: 10px; margin-bottom: 20px; justify-content: center;"&gt;</span>
+                <span class="tag">&lt;button </span>
+                    <span class="tag">t-on-click="() => this.setFilter('all')"</span>
+                    <span class="tag">t-att-style="'padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; background-color: ' + (state.filter === 'all' ? '#714B67' : '#e0e0e0') + '; color: ' + (state.filter === 'all' ? 'white' : '#333') + ';'"</span>
+                <span class="tag">&gt;</span>
+                    Todas (&lt;t t-esc="totalCount"/&gt;)
+                <span class="tag">&lt;/button&gt;</span>
+                <span class="tag">&lt;button </span>
+                    <span class="tag">t-on-click="() => this.setFilter('active')"</span>
+                    <span class="tag">t-att-style="'padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; background-color: ' + (state.filter === 'active' ? '#714B67' : '#e0e0e0') + '; color: ' + (state.filter === 'active' ? 'white' : '#333') + ';'"</span>
+                <span class="tag">&gt;</span>
+                    Activas (&lt;t t-esc="activeCount"/&gt;)
+                <span class="tag">&lt;/button&gt;</span>
+                <span class="tag">&lt;button </span>
+                    <span class="tag">t-on-click="() => this.setFilter('completed')"</span>
+                    <span class="tag">t-att-style="'padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; background-color: ' + (state.filter === 'completed' ? '#714B67' : '#e0e0e0') + '; color: ' + (state.filter === 'completed' ? 'white' : '#333') + ';'"</span>
+                <span class="tag">&gt;</span>
+                    Completadas (&lt;t t-esc="completedCount"/&gt;)
+                <span class="tag">&lt;/button&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;!-- Lista de tareas --&gt;</span>
+            <span class="tag">&lt;ul style="list-style: none; padding: 0;"&gt;</span>
+                <span class="tag">&lt;t t-foreach="filteredTodos" t-as="todo" t-key="todo.id"&gt;</span>
+                    <span class="tag">&lt;li t-att-style="'display: flex; justify-content: space-between; align-items: center; padding: 15px; margin: 10px 0; background-color: ' + (todo.completed ? '#f5f5f5' : 'white') + '; border: 2px solid #ddd; border-radius: 8px; transition: all 0.2s;'"</span>
+                        <span class="tag">&gt;</span>
+                        <span class="tag">&lt;span style="display: flex; align-items: center; flex: 1;"&gt;</span>
+                            <span class="tag">&lt;input </span>
+                                <span class="tag">type="checkbox"</span>
+                                <span class="tag">t-att-checked="todo.completed"</span>
+                                <span class="tag">t-on-click="() => this.toggleTodo(todo.id)"</span>
+                                <span class="tag">style="width: 20px; height: 20px; margin-right: 15px; cursor: pointer;"</span>
+                            <span class="tag">/&gt;</span>
+                            <span class="tag">&lt;span </span>
+                                <span class="tag">t-att-style="'flex: 1; ' + (todo.completed ? 'text-decoration: line-through; color: #999;' : 'color: #333;')"</span>
+                            <span class="tag">&gt;</span>
+                                <span class="tag">&lt;t t-esc="todo.text"/&gt;</span>
+                            <span class="tag">&lt;/span&gt;</span>
+                        <span class="tag">&lt;/span&gt;</span>
+                        <span class="tag">&lt;button </span>
+                            <span class="tag">t-on-click="() => this.removeTodo(todo.id)"</span>
+                            <span class="tag">style="background: #f44336; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; font-size: 16px; margin-left: 10px;"</span>
+                        <span class="tag">&gt;</span>
+                            ✕
+                        <span class="tag">&lt;/button&gt;</span>
+                    <span class="tag">&lt;/li&gt;</span>
+                <span class="tag">&lt;/t&gt;</span>
+            <span class="tag">&lt;/ul&gt;</span>
+
+            <span class="tag">&lt;!-- Estado vacío --&gt;</span>
+            <span class="tag">&lt;div t-if="filteredTodos.length === 0" style="text-align: center; padding: 40px; color: #999;"&gt;</span>
+                <span class="tag">&lt;div style="font-size: 48px; margin-bottom: 10px;"&gt;📋&lt;/div&gt;</span>
+                <span class="tag">&lt;p style="font-size: 18px; margin: 0;"&gt;No hay tareas para mostrar&lt;/p&gt;</span>
+                <span class="tag">&lt;p style="font-size: 14px; margin: 10px 0 0 0;"&gt;</span>
+                    <span class="tag">&lt;t t-if="state.filter === 'all'"&gt;Agrega una nueva tarea arriba&lt;/t&gt;</span>
+                    <span class="tag">&lt;t t-if="state.filter === 'active'"&gt;¡Todas completadas! 🎉&lt;/t&gt;</span>
+                    <span class="tag">&lt;t t-if="state.filter === 'completed'"&gt;No hay tareas completadas&lt;/t&gt;</span>
+                <span class="tag">&lt;/p&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;!-- Footer --&gt;</span>
+            <span class="tag">&lt;div t-if="totalCount > 0" style="margin-top: 20px; padding: 15px; background-color: #f5f5f5; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;"&gt;</span>
+                <span class="tag">&lt;span style="color: #666;"&gt;</span>
+                    <span class="tag">&lt;strong&gt;&lt;t t-esc="activeCount"/&gt;&lt;/strong&gt; tareas pendientes
+                <span class="tag">&lt;/span&gt;</span>
+                <span class="tag">&lt;button </span>
+                    <span class="tag">t-on-click="clearCompleted"</span>
+                    <span class="tag">t-if="completedCount > 0"</span>
+                    <span class="tag">style="padding: 8px 16px; background: #f44336; color: white; border: none; border-radius: 4px; cursor: pointer;"</span>
+                <span class="tag">&gt;</span>
+                    Limpiar completadas
+                <span class="tag">&lt;/button&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;!-- Info de persistencia --&gt;</span>
+            <span class="tag">&lt;div style="margin-top: 20px; padding: 15px; background-color: #e3f2fd; border-left: 4px solid #2196F3; border-radius: 4px; color: #1976D2;"&gt;</span>
+                <span class="tag">&lt;p style="margin: 0; font-size: 14px;"&gt;</span>
+                    💡 <span class="tag">&lt;strong&gt;Guardado automático:&lt;/strong&gt;</span> Tus tareas se guardan automáticamente en localStorage. Si cierras el navegador y vuelves, tus tareas seguirán ahí.
+                <span class="tag">&lt;/p&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+<span class="tag">&lt;/templates&gt;</span></code></pre>
+
+            <p><strong>💡 Conceptos Integrados:</strong></p>
+            <ul>
+                <li>✅ Estado reactivo con <code>useState</code></li>
+                <li>✅ Hooks: <code>onMounted</code>, <code>useRef</code></li>
+                <li>✅ Eventos: <code>t-on-click</code>, <code>t-on-keydown</code></li>
+                <li>✅ Binding: <code>t-model</code>, <code>t-att-checked</code>, <code>t-att-style</code></li>
+                <li>✅ Renderizado: <code>t-foreach</code>, <code>t-if</code>, <code>t-esc</code></li>
+                <li>✅ Computed getters para filtrado y contadores</li>
+                <li>✅ Persistencia con localStorage</li>
+                <li>✅ Manipulación de arrays (push, splice, filter)</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 50px; padding: 30px; background-color: #4CAF50; color: white; border-radius: 8px; text-align: center;">
+            <h2 style="margin: 0; color: white;">🎉 ¡Felicidades! Has Completado el Capítulo 1</h2>
+            <p style="margin: 20px 0 0 0; font-size: 1.1em; opacity: 0.9;">
+                Has aprendido los fundamentos de OWL: componentes, estado, eventos, templates, props, slots, y más.
+            </p>
+            <div style="margin-top: 30px; padding: 20px; background-color: rgba(255,255,255,0.2); border-radius: 8px;">
+                <h3 style="margin: 0 0 15px 0;">📊 Tu Progreso</h3>
+                <div style="background-color: rgba(255,255,255,0.3); border-radius: 10px; height: 30px; margin-bottom: 15px;">
+                    <div style="background-color: white; width: 100%; height: 100%; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #4CAF50;">
+                        14/14 Ejercicios Completados
+                    </div>
+                </div>
+                <p style="margin: 0;">¡100% del Capítulo 1 completado! 🏆</p>
+            </div>
+            <div style="margin-top: 30px;">
+                <p style="margin-bottom: 15px;">🚀 <strong>Próximos pasos:</strong></p>
+                <ul style="text-align: left; display: inline-block;">
+                    <li><a href="owl_hooks.html" style="color: white; text-decoration: underline;">Capítulo 2: Reactivity and Input Binding</a></li>
+                    <li><a href="owl_web_views.html" style="color: white; text-decoration: underline;">Integrar componentes en Odoo</a></li>
+                    <li><a href="owl_patterns.html" style="color: white; text-decoration: underline;">Aprender patrones avanzados</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <footer style="margin-top: 50px; text-align: center; color: #888; padding-top: 20px; border-top: 1px solid #ddd;">
+            <a href="index.html" style="color: #714B67;">← Volver al Índice</a>
+        </footer>
+    </div>
+</body>
+</html>

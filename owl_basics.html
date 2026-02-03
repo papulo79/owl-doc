@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conceptos Fundamentales de OWL</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #714B67;
+            border-bottom: 3px solid #714B67;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #5D4037;
+            margin-top: 40px;
+            border-left: 4px solid #5D4037;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #455A64;
+            margin-top: 30px;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: inherit;
+        }
+        .concept-box {
+            background-color: #E3F2FD;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 5px solid #1976D2;
+        }
+        .warning-box {
+            background-color: #FFF3E0;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 5px solid #FF9800;
+        }
+        .info-box {
+            background-color: #E8F5E9;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 5px solid #4CAF50;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #714B67;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        ul {
+            margin: 10px 0;
+        }
+        li {
+            margin: 8px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #714B67;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .keyword { color: #ff79c6; }
+        .string { color: #f1fa8c; }
+        .comment { color: #6272a4; font-style: italic; }
+        .function { color: #50fa7b; }
+        .class { color: #8be9fd; }
+        .property { color: #ffb86c; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Volver al Índice</a>
+
+    <div class="container">
+        <h1>🏗️ Conceptos Fundamentales de OWL</h1>
+        <p style="font-size: 1.1em; color: #666;">
+            Fundamentos esenciales para comprender cómo funciona OWL y comenzar a desarrollar componentes.
+        </p>
+
+        <div class="concept-box">
+            <h3 style="margin-top: 0; color: #1976D2;">📌 ¿Qué es OWL?</h3>
+            <p><strong>OWL (Odoo Web Library)</strong> es el framework de frontend oficial de Odoo, diseñado específicamente para construir interfaces reactivas y modulares.</p>
+            <ul>
+                <li><strong>Component-based:</strong> Todo es un componente reutilizable</li>
+                <li><strong>Reactive:</strong> UI se actualiza automáticamente cuando el estado cambia</li>
+                <li><strong>Lightweight:</strong> ~20kb gzipped</li>
+                <li><strong>Typescript:</strong> Escrito en TypeScript</li>
+                <li><strong>Odoo-native:</strong> Integrado profundamente con servicios de Odoo</li>
+            </ul>
+        </div>
+
+        <h2>🎯 Arquitectura Básica de un Componente OWL</h2>
+
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <pre><code><span class="comment">// Estructura básica de un componente OWL</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">MiComponente</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="comment">// 1. Definir template (requerido)</span>
+    <span class="keyword">static</span> template = <span class="string">"mi_modulo.MiComponente"</span>;
+
+    <span class="comment">// 2. Definir props (opcional pero recomendado)</span>
+    <span class="keyword">static</span> props = {
+        titulo: <span class="class">String</span>,
+        valor: { type: <span class="class">Number</span>, optional: <span class="keyword">true</span> },
+    };
+
+    <span class="comment">// 3. Inicializar componente (setup)</span>
+    <span class="function">setup</span>() {
+        <span class="comment">// Hooks se llaman aquí</span>
+        <span class="property">this</span>.state = <span class="function">useState</span>({ contador: <span class="property">0</span> });
+    }
+
+    <span class="comment">// 4. Métodos del componente</span>
+    <span class="function">incrementar</span>() {
+        <span class="property">this</span>.state.contador++;
+    }
+}</code></pre>
+        </div>
+
+        <h2>📊 Ciclo de Vida de un Componente</h2>
+
+        <div class="info-box">
+            <h3 style="margin-top: 0;">Las 6 Fases del Ciclo de Vida</h3>
+            <ol style="line-height: 2;">
+                <li><strong>Instantiated (Instanciado)</strong> - Se crea la instancia del componente</li>
+                <li><strong>Rendered (Renderizado)</strong> - Se genera el HTML inicial</li>
+                <li><strong>Mounted (Montado)</strong> - Se inserta en el DOM (<code>onMounted</code>)</li>
+                <li><strong>Updated (Actualizado)</strong> - Se actualiza cuando cambia el estado/props (puede ocurrir múltiples veces)</li>
+                <li><strong>Detached (Desmontado)</strong> - Se elimina del DOM pero puede ser reinsertado</li>
+                <li><strong>Destroyed (Destruido)</strong> - Se destruye completamente (<code>onWillUnmount</code>)</li>
+            </ol>
+        </div>
+
+        <h2>🔑 Conceptos Clave</h2>
+
+        <h3>1. Componentes</h3>
+        <p>Los componentes son la unidad fundamental de OWL. Son clases ES6 que extienden de <code>Component</code>.</p>
+
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <pre><code><span class="keyword">import</span> { <span class="class">Component</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">Tarjeta</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"mi_modulo.Tarjeta"</span>;
+
+    <span class="keyword">static</span> props = {
+        titulo: <span class="class">String</span>,
+        contenido: <span class="class">String</span>,
+    };
+}</code></pre>
+        </div>
+
+        <h3>2. Templates (QWeb)</h3>
+        <p>Las plantillas definen la estructura UI en formato XML. Se separan del lógica JavaScript.</p>
+
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <pre><code><span class="tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="tag">&lt;templates xml:space="preserve"&gt;</span>
+    <span class="tag">&lt;t t-name="mi_modulo.Tarjeta"&gt;</span>
+        <span class="tag">&lt;div class="card"&gt;</span>
+            <span class="tag">&lt;h3&gt;&lt;t t-esc="props.titulo"/&gt;&lt;/h3&gt;</span>
+            <span class="tag">&lt;p&gt;&lt;t t-out="props.contenido"/&gt;&lt;/p&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+<span class="tag">&lt;/templates&gt;</span></code></pre>
+        </div>
+
+        <h3>3. Props (Propiedades)</h3>
+        <p>Las props son datos pasados del componente padre al hijo. Se definen estáticamente para validación.</p>
+
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <pre><code><span class="keyword">static</span> props = {
+    <span class="comment">// Tipos básicos</span>
+    nombre: <span class="class">String</span>,
+    edad: <span class="class">Number</span>,
+    activo: <span class="class">Boolean</span>,
+
+    <span class="comment">// Con opciones</span>
+    descripcion: { type: <span class="class">String</span>, optional: <span class="keyword">true</span> },
+
+    <span class="comment">// Arrays y objetos</span>
+    items: <span class="class">Array</span>,
+    configuracion: <span class="class">Object</span>,
+
+    <span class="comment">// Callbacks (funciones)</span>
+    onAction: { type: <span class="class">Function</span>, optional: <span class="keyword">true</span> },
+};</code></pre>
+        </div>
+
+        <h3>4. State (Estado Reactivo)</h3>
+        <p>El estado es datos internos del componente que, al cambiar, provocan un re-renderizado.</p>
+
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <pre><code><span class="keyword">import</span> { <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="function">setup</span>() {
+    <span class="comment">// Estado reactivo simple</span>
+    <span class="property">this</span>.state = <span class="function">useState</span>({ contador: <span class="property">0</span> });
+
+    <span class="comment">// Múltiples valores de estado</span>
+    <span class="property">this</span>.state = <span class="function">useState</span>({
+        contador: <span class="property">0</span>,
+        usuario: <span class="keyword">null</span>,
+        cargando: <span class="keyword">false</span>,
+    });
+}</code></pre>
+        </div>
+
+        <div class="warning-box">
+            <h3 style="margin-top: 0; color: #FF9800;">⚠️ Importante: Reactividad</h3>
+            <ul>
+                <li>Solo las propiedades envueltas en <code>useState()</code> son reactivas</li>
+                <li>Cambiar el estado directamente <code>this.state.value = 5</code> funciona porque useState crea un proxy</li>
+                <li>NUNCA reasignes <code>this.state</code> entero: <code>this.state = nuevoEstado</code> ❌</li>
+                <li>Solo modifica propiedades existentes: <code>this.state.contador++</code> ✓</li>
+            </ul>
+        </div>
+
+        <h3>5. Hooks</h3>
+        <p>Los hooks son funciones especiales que se conectan al ciclo de vida del componente.</p>
+
+        <table>
+            <tr>
+                <th>Hook</th>
+                <th>Propósito</th>
+                <th>Cuándo llamar</th>
+            </tr>
+            <tr>
+                <td><code>useState</code></td>
+                <td>Estado reactivo</td>
+                <td>En <code>setup()</code></td>
+            </tr>
+            <tr>
+                <td><code>useRef</code></td>
+                <td>Referencias DOM</td>
+                <td>En <code>setup()</code></td>
+            </tr>
+            <tr>
+                <td><code>onMounted</code></td>
+                <td>Al montar en DOM</td>
+                <td>En <code>setup()</code></td>
+            </tr>
+            <tr>
+                <td><code>onRendered</code></td>
+                <td>Tras cada render</td>
+                <td>En <code>setup()</code></td>
+            </tr>
+            <tr>
+                <td><code>onWillUnmount</code></td>
+                <td>Antes de destruir</td>
+                <td>En <code>setup()</code></td>
+            </tr>
+            <tr>
+                <td><code>useService</code></td>
+                <td>Obtener servicio Odoo</td>
+                <td>En <code>setup()</code></td>
+            </tr>
+        </table>
+
+        <h2>📝 Directivas QWeb Principales</h2>
+
+        <div class="info-box">
+            <h3 style="margin-top: 0;">Directivas para Manipular Templates</h3>
+        </div>
+
+        <h3>1. t-esc - Texto Escapado</h3>
+        <p>Muestra texto escapando caracteres HTML (seguro y rápido).</p>
+        <pre><code><span class="tag">&lt;p&gt;&lt;t t-esc="state.nombre"/&gt;&lt;/p&gt;</span></code></pre>
+
+        <h3>2. t-out - HTML Sin Escapar</h3>
+        <p>Muestra HTML crudo (útil cuando el contenido ya tiene etiquetas).</p>
+        <pre><code><span class="tag">&lt;div&gt;&lt;t t-out="state.descripcionHTML"/&gt;&lt;/div&gt;</span></code></pre>
+
+        <h3>3. t-if / t-else - Condicionales</h3>
+        <p>Renderizado condicional.</p>
+        <pre><code><span class="tag">&lt;div t-if="state.activo"&gt;</span>
+    Activo
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="tag">&lt;div t-else=""&gt;</span>
+    Inactivo
+<span class="tag">&lt;/div&gt;</span></code></pre>
+
+        <h3>4. t-foreach - Iteración</h3>
+        <p>Itera sobre arrays. Requiere <code>t-key</code> para performance.</p>
+        <pre><code><span class="tag">&lt;t t-foreach="state.items" t-as="item" t-key="item.id"&gt;</span>
+    <span class="tag">&lt;p&gt;&lt;t t-esc="item.nombre"/&gt;&lt;/p&gt;</span>
+<span class="tag">&lt;/t&gt;</span></code></pre>
+
+        <h3>5. t-on-* - Eventos</h3>
+        <p>Manejadores de eventos.</p>
+        <pre><code><span class="tag">&lt;button t-on-click="miMetodo"&gt;</span>
+    Click
+<span class="tag">&lt;/button&gt;</span>
+
+<span class="tag">&lt;input t-on-change="handleChange" /&gt;</span></code></pre>
+
+        <h3>6. t-att-* - Atributos Dinámicos</h3>
+        <p>Atributos HTML dinámicos.</p>
+        <pre><code><span class="tag">&lt;div t-att-class="{'active': state.esActivo}"&gt;</span>
+    <span class="tag">&lt;a t-att-href="item.url"&gt;&lt;t t-esc="item.nombre"/&gt;&lt;/a&gt;</span>
+<span class="tag">&lt;/div&gt;</span></code></pre>
+
+        <h3>7. t-ref - Referencias DOM</h3>
+        <p>Crea una referencia a un elemento DOM.</p>
+        <pre><code><span class="tag">&lt;input t-ref="miInput" type="text" /&gt;</span>
+
+<span class="comment">// En el componente:</span>
+<span class="function">setup</span>() {
+    <span class="property">this</span>.inputRef = <span class="function">useRef</span>(<span class="string">'miInput'</span>);
+}
+
+<span class="function">miMetodo</span>() {
+    <span class="keyword">const</span> elemento = <span class="property">this</span>.inputRef.el;
+    elemento.focus();
+}</code></pre>
+
+        <h2>🎨 Computed Properties (Getters)</h3>
+
+        <p>Los getters en las clases ES6 permiten crear propiedades computadas que se recalculan automáticamente cuando cambia el estado.</p>
+
+        <pre><code><span class="keyword">export class</span> <span class="class">ListaDeTareas</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            tareas: [
+                { id: <span class="property">1</span>, texto: <span class="string">"Comprar leche"</span>, completada: <span class="keyword">true</span> },
+                { id: <span class="property">2</span>, texto: <span class="string">"Llamar a Juan"</span>, completada: <span class="keyword">false</span> },
+            ],
+            filtro: <span class="string">'todas'</span>,
+        });
+    }
+
+    <span class="comment">// Getter computado - se recalcula cuando cambia state.tareas o state.filtro</span>
+    <span class="keyword">get</span> tareasFiltradas() {
+        <span class="keyword">if</span> (<span class="property">this</span>.state.filtro === <span class="string">'completadas'</span>) {
+            <span class="keyword">return</span> <span class="property">this</span>.state.tareas.filter(t => t.completada);
+        } <span class="keyword">else if</span> (<span class="property">this</span>.state.filtro === <span class="string">'pendientes'</span>) {
+            <span class="keyword">return</span> <span class="property">this</span>.state.tareas.filter(t => !t.completada);
+        }
+        <span class="keyword">return</span> <span class="property">this</span>.state.tareas;
+    }
+
+    <span class="comment">// Getter computado - cuenta tareas pendientes</span>
+    <span class="keyword">get</span> cuentaPendientes() {
+        <span class="keyword">return</span> <span class="property">this</span>.state.tareas.filter(t => !t.completada).length;
+    }
+
+    <span class="keyword">get</span> cuentaCompletadas() {
+        <span class="keyword">return</span> <span class="property">this</span>.state.tareas.filter(t => t.completada).length;
+    }
+}</code></pre>
+
+        <div class="concept-box">
+            <h3 style="margin-top: 0; color: #1976D2;">✅ Buenas Prácticas</h3>
+            <ul>
+                <li><strong>Sempre llama a hooks en setup():</strong> Nunca en otros métodos</li>
+                <li><strong>Usa computed getters:</strong> Para derivar datos del estado</li>
+                <li><strong>Valida props:</strong> Define tipos para detectar errores temprano</li>
+                <li><strong>Componentes pequeños:</strong> Mejor muchos componentes pequeños que uno gigante</li>
+                <li><strong>Separar concerns:</strong> Lógica en JS, presentación en XML</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h3 style="margin-top: 0; color: #FF9800;">❌ Errores Comunes</h3>
+            <ul>
+                <li><strong>Olvidar t-key en t-foreach:</strong> Causa problemas de rendimiento</li>
+                <li><strong>No envolver estado en useState:</strong> El componente no se re-renderiza</li>
+                <li><strong>Modificar state directamente sin useState:</strong> No se actualiza la UI</li>
+                <li><strong>Usar arrow functions en métodos:</strong> Pierde el contexto de <code>this</code></li>
+                <li><strong>Falta de t-name en templates:</strong> El componente no encuentra su plantilla</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 40px; padding: 30px; background-color: #E1F5FE; border-radius: 8px;">
+            <h3 style="color: #1565C0; margin-top: 0;">🚀 Próximos Pasos</h3>
+            <p>Ahora que comprendes los conceptos básicos, puedes:</p>
+            <ul>
+                <li><a href="owl_hooks.html" style="color: #1565C0;">Explorar todos los Hooks de OWL en detalle</a></li>
+                <li><a href="owl_examples.html" style="color: #1565C0;">Ver ejemplos prácticos de código</a></li>
+                <li><a href="owl_web_views.html" style="color: #1565C0;">Aprender a crear vistas web personalizadas</a></li>
+            </ul>
+        </div>
+
+        <footer style="margin-top: 50px; text-align: center; color: #888; padding-top: 20px; border-top: 1px solid #ddd;">
+            <a href="index.html" style="color: #714B67;">← Volver al Índice</a>
+        </footer>
+    </div>
+</body>
+</html>

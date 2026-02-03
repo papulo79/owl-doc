@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios Avanzados de OWL</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #714B67;
+            border-bottom: 3px solid #714B67;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #5D4037;
+            margin-top: 40px;
+            border-left: 4px solid #5D4037;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #455A64;
+            margin-top: 25px;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: inherit;
+        }
+        .exercise-card {
+            background-color: #E8F5E9;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 5px solid #4CAF50;
+        }
+        .solution-box {
+            background-color: #FFF3E0;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #FF9800;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #714B67;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .keyword { color: #ff79c6; }
+        .string { color: #f1fa8c; }
+        .comment { color: #6272a4; font-style: italic; }
+        .function { color: #50fa7b; }
+        .class { color: #8be9fd; }
+        .property { color: #ffb86c; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Volver al Índice</a>
+
+    <div class="container">
+        <h1>🚀 Ejercicios Avanzados de OWL</h1>
+        <p style="font-size: 1.1em; color: #666;">
+            Ejercicios de los Capítulos 2 y 3 del tutorial oficial: Reactivity, Input Binding e Integración con Servicios de Odoo.
+        </p>
+
+        <div class="exercise-card">
+            <h3 style="margin-top: 0; color: #2E7D32;">📌 Prerrequisitos</h3>
+            <p>Antes de estos ejercicios, asegúrate de haber completado:</p>
+            <ul>
+                <li><a href="owl_exercises.html">Capítulo 1: Owl Components (14 ejercicios)</a></li>
+                <li>Conocimiento básico de OWL</li>
+                <li>Servidor Odoo en ejecución</li>
+                <li>Modo debug activo (?debug=assets)</li>
+            </ul>
+        </div>
+
+        <h2>📚 Capítulo 2: Reactivity and Input Binding</h2>
+
+        <h3>🎯 Ejercicio 1: Two-Way Binding con Formularios</h3>
+
+        <div class="exercise-card">
+            <h3>🎯 Objetivo</h3>
+            <p>Crear un formulario con múltiples inputs que estén sincronizados bidireccionalmente con el estado.</p>
+
+            <h3>📋 Pasos</h3>
+            <div class="step">Crear estado con campos: nombre, email, edad, activo</div>
+            <div class="step">Usar <code>t-model</code> para cada input</div>
+            <div class="step">Mostrar el estado en tiempo real</div>
+            <div class="step">Validar email simple</div>
+            <div class="step">Resetear formulario con botón</div>
+        </div>
+
+        <div class="solution-box">
+            <h3>✅ Solución Completa</h3>
+            
+            <p><strong>Archivo: static/src/js/form_binding.js</strong></p>
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">FormBinding</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"exercises.form_binding_template"</span>;
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            formData: {
+                nombre: <span class="string">''</span>,
+                email: <span class="string">''</span>,
+                edad: <span class="string">''</span>,
+                activo: <span class="keyword">false</span>,
+                genero: <span class="string">''</span>,
+                descripcion: <span class="string">''</span>,
+            },
+            errors: {},
+        });
+    }
+
+    <span class="function">resetForm</span>() {
+        <span class="property">this</span>.state.formData = {
+            nombre: <span class="string">''</span>,
+            email: <span class="string">''</span>,
+            edad: <span class="string">''</span>,
+            activo: <span class="keyword">false</span>,
+            genero: <span class="string">''</span>,
+            descripcion: <span class="string">''</span>,
+        };
+        <span class="property">this</span>.state.errors = {};
+    }
+
+    <span class="keyword">get</span> isValidEmail() {
+        <span class="keyword">const</span> emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        <span class="keyword">return</span> emailRegex.test(<span class="property">this</span>.state.formData.email);
+    }
+
+    <span class="function">handleSubmit</span>() {
+        <span class="property">this</span>.state.errors = {};
+        
+        <span class="keyword">if</span> (!<span class="property">this</span>.state.formData.nombre.trim()) {
+            <span class="property">this</span>.state.errors.nombre = <span class="string">'El nombre es requerido'</span>;
+        }
+        
+        <span class="keyword">if</span> (!<span class="property">this</span>.state.formData.email) {
+            <span class="property">this</span>.state.errors.email = <span class="string">'El email es requerido'</span>;
+        } <span class="keyword">else if</span> (!<span class="property">this</span>.isValidEmail) {
+            <span class="property">this</span>.state.errors.email = <span class="string">'Email inválido'</span>;
+        }
+        
+        <span class="keyword">if</span> (<span class="property">this</span>.state.formData.edad && (<span class="property">this</span>.state.formData.edad < <span class="property">18</span> || <span class="property">this</span>.state.formData.edad > <span class="property">120</span>)) {
+            <span class="property">this</span>.state.errors.edad = <span class="string">'Edad debe estar entre 18 y 120'</span>;
+        }
+
+        <span class="keyword">if</span> (<span class="function">Object</span>.keys(<span class="property">this</span>.state.errors).length === <span class="property">0</span>) {
+            alert(<span class="string">'Formulario válido: '</span> + <span class="function">JSON</span>.stringify(<span class="property">this</span>.state.formData, <span class="keyword">null</span>, <span class="property">2</span>));
+        }
+    }
+}</code></pre>
+
+            <p><strong>Archivo: static/src/xml/form_binding.xml</strong></p>
+            <pre><code><span class="tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="tag">&lt;templates xml:space="preserve"&gt;</span>
+    <span class="tag">&lt;t t-name="exercises.form_binding_template"&gt;</span>
+        <span class="tag">&lt;div class="form-binding" style="max-width: 600px; margin: 0 auto; padding: 30px;"&gt;</span>
+            <span class="tag">&lt;h2&gt;📝 Formulario con Two-Way Binding&lt;/h2&gt;</span>
+
+            <span class="tag">&lt;div style="background-color: #f5f5f5; padding: 20px; border-radius: 8px; margin: 20px 0;"&gt;</span>
+                <span class="tag">&lt;h3 style="margin-top: 0;"&gt;Estado en tiempo real:&lt;/h3&gt;</span>
+                <span class="tag">&lt;pre style="background: white; padding: 15px; border-radius: 4px; overflow-x: auto;"&gt;&lt;t t-esc="JSON.stringify(state.formData, null, 2)"/&gt;&lt;/pre&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;form style="display: flex; flex-direction: column; gap: 15px;"&gt;</span>
+                <span class="tag">&lt;div&gt;</span>
+                    <span class="tag">&lt;label style="display: block; margin-bottom: 5px; font-weight: bold;"&gt;Nombre:&lt;/label&gt;</span>
+                    <span class="tag">&lt;input </span>
+                        <span class="tag">type="text"</span>
+                        <span class="tag">t-model="state.formData.nombre"</span>
+                        <span class="tag">placeholder="Tu nombre completo"</span>
+                        <span class="tag">style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;"</span>
+                    <span class="tag">/&gt;</span>
+                    <span class="tag">&lt;t t-if="state.errors.nombre" style="color: #f44336; font-size: 0.9em; margin-top: 5px;"&gt;&lt;t t-esc="state.errors.nombre"/&gt;&lt;/t&gt;</span>
+                <span class="tag">&lt;/div&gt;</span>
+
+                <span class="tag">&lt;div&gt;</span>
+                    <span class="tag">&lt;label style="display: block; margin-bottom: 5px; font-weight: bold;"&gt;Email:&lt;/label&gt;</span>
+                    <span class="tag">&lt;input </span>
+                        <span class="tag">type="email"</span>
+                        <span class="tag">t-model="state.formData.email"</span>
+                        <span class="tag">placeholder="tu@email.com"</span>
+                        <span class="tag">t-att-style="'width: 100%; padding: 10px; border: ' + (state.errors.email ? '2px solid #f44336' : '1px solid #ddd') + '; border-radius: 4px; box-sizing: border-box;'"</span>
+                    <span class="tag">/&gt;</span>
+                    <span class="tag">&lt;t t-if="state.errors.email" style="color: #f44336; font-size: 0.9em; margin-top: 5px;"&gt;&lt;t t-esc="state.errors.email"/&gt;&lt;/t&gt;</span>
+                    <span class="tag">&lt;t t-elif="state.formData.email && !isValidEmail" style="color: #ff9800; font-size: 0.9em; margin-top: 5px;"&gt;⚠️ Email parece inválido&lt;/t&gt;</span>
+                <span class="tag">&lt;/div&gt;</span>
+
+                <span class="tag">&lt;div&gt;</span>
+                    <span class="tag">&lt;label style="display: block; margin-bottom: 5px; font-weight: bold;"&gt;Edad:&lt;/label&gt;</span>
+                    <span class="tag">&lt;input </span>
+                        <span class="tag">type="number"</span>
+                        <span class="tag">t-model="state.formData.edad"</span>
+                        <span class="tag">placeholder="18-120"</span>
+                        <span class="tag">min="18"</span>
+                        <span class="tag">max="120"</span>
+                        <span class="tag">style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;"</span>
+                    <span class="tag">/&gt;</span>
+                    <span class="tag">&lt;t t-if="state.errors.edad" style="color: #f44336; font-size: 0.9em; margin-top: 5px;"&gt;&lt;t t-esc="state.errors.edad"/&gt;&lt;/t&gt;</span>
+                <span class="tag">&lt;/div&gt;</span>
+
+                <span class="tag">&lt;div&gt;</span>
+                    <span class="tag">&lt;label style="display: block; margin-bottom: 5px; font-weight: bold;"&gt;Género:&lt;/label&gt;</span>
+                    <span class="tag">&lt;select t-model="state.formData.genero" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;"&gt;</span>
+                        <span class="tag">&lt;option value=""&gt;Seleccionar...&lt;/option&gt;</span>
+                        <span class="tag">&lt;option value="masculino"&gt;Masculino&lt;/option&gt;</span>
+                        <span class="tag">&lt;option value="femenino"&gt;Femenino&lt;/option&gt;</span>
+                        <span class="tag">&lt;option value="otro"&gt;Otro&lt;/option&gt;</span>
+                    <span class="tag">&lt;/select&gt;</span>
+                <span class="tag">&lt;/div&gt;</span>
+
+                <span class="tag">&lt;div&gt;</span>
+                    <span class="tag">&lt;label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"&gt;</span>
+                        <span class="tag">&lt;input </span>
+                            <span class="tag">type="checkbox"</span>
+                            <span class="tag">t-model="state.formData.activo"</span>
+                        <span class="tag">/&gt;</span>
+                        <span class="tag">&lt;span&gt;Cuenta activa&lt;/span&gt;</span>
+                    <span class="tag">&lt;/label&gt;</span>
+                <span class="tag">&lt;/div&gt;</span>
+
+                <span class="tag">&lt;div&gt;</span>
+                    <span class="tag">&lt;label style="display: block; margin-bottom: 5px; font-weight: bold;"&gt;Descripción:&lt;/label&gt;</span>
+                    <span class="tag">&lt;textarea </span>
+                        <span class="tag">t-model="state.formData.descripcion"</span>
+                        <span class="tag">rows="4"</span>
+                        <span class="tag">placeholder="Describe algo..."</span>
+                        <span class="tag">style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; resize: vertical;"</span>
+                    <span class="tag">&gt;&lt;/textarea&gt;</span>
+                <span class="tag">&lt;/div&gt;</span>
+
+                <span class="tag">&lt;div style="display: flex; gap: 10px; margin-top: 10px;"&gt;</span>
+                    <span class="tag">&lt;button </span>
+                        <span class="tag">type="button"</span>
+                        <span class="tag">t-on-click="handleSubmit"</span>
+                        <span class="tag">style="flex: 1; padding: 12px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px;"</span>
+                    <span class="tag">&gt;</span>
+                        Guardar
+                    <span class="tag">&lt;/button&gt;</span>
+                    <span class="tag">&lt;button </span>
+                        <span class="tag">type="button"</span>
+                        <span class="tag">t-on-click="resetForm"</span>
+                        <span class="tag">style="flex: 1; padding: 12px; background: #f44336; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px;"</span>
+                    <span class="tag">&gt;</span>
+                        Resetear
+                    <span class="tag">&lt;/button&gt;</span>
+                <span class="tag">&lt;/div&gt;</span>
+            <span class="tag">&lt;/form&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+<span class="tag">&lt;/templates&gt;</span></code></pre>
+
+            <p><strong>💡 Conceptos Aprendidos:</strong></p>
+            <ul>
+                <li>Two-way binding con <code>t-model</code></li>
+                <li>Diferentes tipos de inputs: text, email, number, checkbox, select, textarea</li>
+                <li>Validación de formularios</li>
+                <li>Computed getters para validación</li>
+                <li>Resetear estado</li>
+            </ul>
+        </div>
+
+        <h2>🔌 Capítulo 3: Service Integration</h2>
+
+        <h3>🎯 Ejercicio 2: Integrar con Servicio ORM</h3>
+
+        <div class="exercise-card">
+            <h3>🎯 Objetivo</h3>
+            <p>Crear un componente que cargue datos de Odoo usando el servicio ORM.</p>
+
+            <h3>📋 Pasos</h3>
+            <div class="step">Usar <code>useService("orm")</code> en el setup</div>
+            <div class="step">Crear método async para cargar registros</div>
+            <div class="step">Usar <code>orm.searchRead</code> para obtener datos</div>
+            <div class="step">Manejar loading, error y success states</div>
+            <div class="step">Mostrar datos en una lista</div>
+        </div>
+
+        <div class="solution-box">
+            <h3>✅ Solución Completa</h3>
+            
+            <p><strong>Archivo: static/src/js/orm_integration.js</strong></p>
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span>, <span class="function">onMounted</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+<span class="keyword">import</span> { <span class="function">useService</span> } <span class="keyword">from</span> <span class="string">"@web/core/utils/hooks"</span>;
+
+<span class="keyword">export class</span> <span class="class">OrmIntegration</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"exercises.orm_integration_template"</span>;
+
+    <span class="function">setup</span>() {
+        <span class="comment">// Obtener servicio ORM</span>
+        <span class="property">this</span>.orm = <span class="function">useService</span>(<span class="string">"orm"</span>);
+        <span class="property">this</span>.notification = <span class="function">useService</span>(<span class="string">"notification"</span>);
+
+        <span class="comment">// Estado del componente</span>
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            records: [],
+            loading: <span class="keyword">false</span>,
+            error: <span class="keyword">null</span>,
+            selectedModel: <span class="string">'res.users'</span>,
+            selectedFields: [<span class="string">'name'</span>, <span class="string">'email'</span>, <span class="string">'active'</span>],
+        });
+
+        <span class="comment">// Cargar datos al montar</span>
+        <span class="function">onMounted</span>(() => {
+            <span class="property">this</span>.loadRecords();
+        });
+    }
+
+    <span class="keyword">async</span> <span class="function">loadRecords</span>() {
+        <span class="property">this</span>.state.loading = <span class="keyword">true</span>;
+        <span class="property">this</span>.state.error = <span class="keyword">null</span>;
+
+        <span class="keyword">try</span> {
+            <span class="keyword">const</span> records = <span class="keyword">await</span> <span class="property">this</span>.orm.searchRead(
+                <span class="property">this</span>.state.selectedModel,
+                [[<span class="string">'active'</span>, <span class="string">'='</span>, <span class="keyword">true</span>]],  <span class="comment">// domain</span>
+                <span class="property">this</span>.state.selectedFields,
+                { limit: <span class="property">10</span> }  <span class="comment">// options</span>
+            );
+            <span class="property">this</span>.state.records = records;
+            <span class="property">this</span>.notification.add(<span class="string">`Cargados ${records.length} registros`</span>, { type: <span class="string">'success'</span> });
+        } <span class="keyword">catch</span> (error) {
+            <span class="property">this</span>.state.error = error.message;
+            <span class="property">this</span>.notification.add(<span class="string">'Error al cargar registros'</span>, { type: <span class="string">'danger'</span> });
+            <span class="function">console</span>.error(<span class="string">'Error loading records:'</span>, error);
+        } <span class="keyword">finally</span> {
+            <span class="property">this</span>.state.loading = <span class="keyword">false</span>;
+        }
+    }
+
+    <span class="function">handleModelChange</span>(ev) {
+        <span class="property">this</span>.state.selectedModel = ev.target.value;
+        <span class="property">this</span>.loadRecords();
+    }
+
+    <span class="keyword">get</span> displayedFields() {
+        <span class="comment">// Campos visibles excluyendo id</span>
+        <span class="keyword">return</span> <span class="property">this</span>.state.selectedFields.filter(f => f !== <span class="string">'id'</span>);
+    }
+}</code></pre>
+
+            <p><strong>Archivo: static/src/xml/orm_integration.xml</strong></p>
+            <pre><code><span class="tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="tag">&lt;templates xml:space="preserve"&gt;</span>
+    <span class="tag">&lt;t t-name="exercises.orm_integration_template"&gt;</span>
+        <span class="tag">&lt;div class="orm-integration" style="padding: 30px;"&gt;</span>
+            <span class="tag">&lt;h2&gt;🔌 Integración con Servicio ORM&lt;/h2&gt;</span>
+
+            <span class="tag">&lt;!-- Selector de modelo --&gt;</span>
+            <span class="tag">&lt;div style="margin-bottom: 20px;"&gt;</span>
+                <span class="tag">&lt;label style="margin-right: 10px;"&gt;Modelo:&lt;/label&gt;</span>
+                <span class="tag">&lt;select t-model="state.selectedModel" t-on-change="handleModelChange" style="padding: 8px; border-radius: 4px; border: 1px solid #ddd;"&gt;</span>
+                    <span class="tag">&lt;option value="res.users"&gt;Usuarios (res.users)&lt;/option&gt;</span>
+                    <span class="tag">&lt;option value="res.partner"&gt;Partners (res.partner)&lt;/option&gt;</span>
+                    <span class="tag">&lt;option value="mail.channel"&gt;Canales (mail.channel)&lt;/option&gt;</span>
+                <span class="tag">&lt;/select&gt;</span>
+                <span class="tag">&lt;button t-on-click="loadRecords" style="margin-left: 10px; padding: 8px 15px; background: #2196F3; color: white; border: none; border-radius: 4px; cursor: pointer;"&gt;</span>
+                    🔄 Recargar
+                <span class="tag">&lt;/button&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;!-- Loading --&gt;</span>
+            <span class="tag">&lt;div t-if="state.loading" style="text-align: center; padding: 40px; background: #f5f5f5; border-radius: 8px;"&gt;</span>
+                <span class="tag">&lt;div style="font-size: 24px; margin-bottom: 10px;"&gt;⏳&lt;/div&gt;</span>
+                <span class="tag">&lt;p&gt;Cargando registros...&lt;/p&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;!-- Error --&gt;</span>
+            <span class="tag">&lt;div t-if="state.error" style="padding: 20px; background: #ffebee; border-left: 4px solid #f44336; border-radius: 4px; margin: 20px 0;"&gt;</span>
+                <span class="tag">&lt;h3 style="margin-top: 0; color: #c62828;"&gt;❌ Error&lt;/h3&gt;</span>
+                <span class="tag">&lt;p&gt;&lt;t t-esc="state.error"/&gt;&lt;/p&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+
+            <span class="tag">&lt;!-- Tabla de datos --&gt;</span>
+            <span class="tag">&lt;div t-if="!state.loading && !state.error"&gt;</span>
+                <span class="tag">&lt;p style="color: #666; margin-bottom: 15px;"&gt;</span>
+                    Mostrando &lt;strong&gt;&lt;t t-esc="state.records.length"/&gt;&lt;/strong&gt; registros de &lt;code&gt;&lt;t t-esc="state.selectedModel"/&gt;&lt;/code&gt;
+                <span class="tag">&lt;/p&gt;</span>
+
+                <span class="tag">&lt;table style="width: 100%; border-collapse: collapse; margin-top: 20px;"&gt;</span>
+                    <span class="tag">&lt;thead&gt;</span>
+                        <span class="tag">&lt;tr style="background: #714B67; color: white;"&gt;</span>
+                            <span class="tag">&lt;th style="padding: 12px; text-align: left; border: 1px solid #ddd;"&gt;ID&lt;/th&gt;</span>
+                            <span class="tag">&lt;t t-foreach="displayedFields" t-as="field" t-key="field"&gt;</span>
+                                <span class="tag">&lt;th style="padding: 12px; text-align: left; border: 1px solid #ddd;"&gt;&lt;t t-esc="field"/&gt;&lt;/th&gt;</span>
+                            <span class="tag">&lt;/t&gt;</span>
+                        <span class="tag">&lt;/tr&gt;</span>
+                    <span class="tag">&lt;/thead&gt;</span>
+                    <span class="tag">&lt;tbody&gt;</span>
+                        <span class="tag">&lt;t t-foreach="state.records" t-as="record" t-key="record.id"&gt;</span>
+                            <span class="tag">&lt;tr style="background: &lt;t t-esc="(record.id % 2 === 0) ? '#f9f9f9' : 'white'"/&gt;;"&gt;</span>
+                                <span class="tag">&lt;td style="padding: 12px; border: 1px solid #ddd;"&gt;&lt;t t-esc="record.id"/&gt;&lt;/td&gt;</span>
+                                <span class="tag">&lt;t t-foreach="displayedFields" t-as="field" t-key="field"&gt;</span>
+                                    <span class="tag">&lt;td style="padding: 12px; border: 1px solid #ddd;"&gt;</span>
+                                        <span class="tag">&lt;t t-esc="record[field] or '-'"/&gt;</span>
+                                    <span class="tag">&lt;/td&gt;</span>
+                                <span class="tag">&lt;/t&gt;</span>
+                            <span class="tag">&lt;/tr&gt;</span>
+                        <span class="tag">&lt;/t&gt;</span>
+                    <span class="tag">&lt;/tbody&gt;</span>
+                <span class="tag">&lt;/table&gt;</span>
+
+                <span class="tag">&lt;!-- Estado vacío --&gt;</span>
+                <span class="tag">&lt;div t-if="state.records.length === 0" style="text-align: center; padding: 40px; background: #f5f5f5; border-radius: 8px; margin-top: 20px;"&gt;</span>
+                    <span class="tag">&lt;div style="font-size: 48px; margin-bottom: 10px;"&gt;📭&lt;/div&gt;</span>
+                    <span class="tag">&lt;p&gt;No hay registros para mostrar&lt;/p&gt;</span>
+                <span class="tag">&lt;/div&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+<span class="tag">&lt;/templates&gt;</span></code></pre>
+
+            <p><strong>💡 Conceptos Aprendidos:</strong></p>
+            <ul>
+                <li>Usar <code>useService</code> para obtener servicios Odoo</li>
+                <li>Servicio ORM: <code>searchRead</code>, <code>search</code>, <code>read</code></li>
+                <li>Manejo de estados: loading, error, success</li>
+                <li>Servicio Notification para feedback</li>
+                <li>Async/await para operaciones asíncronas</li>
+                <li>Domain y opciones de consulta</li>
+            </ul>
+        </div>
+
+        <h3>🎯 Ejercicio 3: Widget de Dashboard con Servicios</h3>
+
+        <div class="exercise-card">
+            <h3>🎯 Objetivo</h3>
+            <p>Crear un widget de dashboard que use múltiples servicios (ORM, Action, Dialog).</p>
+
+            <h3>📋 Pasos</h3>
+            <div class="step">Obtener servicios ORM y Action</div>
+            <div class="step">Crear métricas: total, activos, inactivos</div>
+            <div class="step">Agregar acción al hacer click en una tarjeta</div>
+            <div class="step">Usar Dialog para mostrar detalles</div>
+            <div class="step">Agregado gráfico simple con barras</div>
+        </div>
+
+        <div class="solution-box">
+            <h3>✅ Solución Completa</h3>
+            
+            <p><strong>Archivo: static/src/js/dashboard_widget.js</strong></p>
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span>, <span class="function">onMounted</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+<span class="keyword">import</span> { <span class="function">useService</span> } <span class="keyword">from</span> <span class="string">"@web/core/utils/hooks"</span>;
+<span class="keyword">import</span> { <span class="class">Dialog</span> } <span class="keyword">from</span> <span class="string">"@web/core/dialog/dialog"</span>;
+
+<span class="keyword">export class</span> <span class="class">DashboardWidget</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"exercises.dashboard_widget_template"</span>;
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.orm = <span class="function">useService</span>(<span class="string">"orm"</span>);
+        <span class="property">this</span>.action = <span class="function">useService</span>(<span class="string">"action"</span>);
+        <span class="property">this</span>.dialog = <span class="function">useService</span>(<span class="string">"dialog"</span>);
+
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            loading: <span class="keyword">false</span>,
+            stats: {
+                total: <span class="property">0</span>,
+                active: <span class="property">0</span>,
+                inactive: <span class="property">0</span>,
+            },
+            recentRecords: [],
+            model: <span class="string">'res.partner'</span>,
+        });
+
+        <span class="function">onMounted</span>(() => {
+            <span class="property">this</span>.loadStats();
+        });
+    }
+
+    <span class="keyword">async</span> <span class="function">loadStats</span>() {
+        <span class="property">this</span>.state.loading = <span class="keyword">true</span>;
+
+        <span class="keyword">try</span> {
+            <span class="comment">// Cargar estadísticas usando read_group</span>
+            <span class="keyword">const</span> groups = <span class="keyword">await</span> <span class="property">this</span>.orm.readGroup(
+                <span class="property">this</span>.state.model,
+                [],
+                [<span class="string">'active'</span>],  <span class="comment">// groupby</span>
+                [<span class="string">'active:count'</span>],  <span class="comment">// aggregates</span>
+            );
+
+            <span class="keyword">const</span> stats = { total: <span class="property">0</span>, active: <span class="property">0</span>, inactive: <span class="property">0</span> };
+            
+            groups.forEach(group => {
+                stats.total += group.active_count;
+                <span class="keyword">if</span> (group.active) {
+                    stats.active = group.active_count;
+                } <span class="keyword">else</span> {
+                    stats.inactive = group.active_count;
+                }
+            });
+
+            <span class="property">this</span>.state.stats = stats;
+
+            <span class="comment">// Cargar registros recientes</span>
+            <span class="keyword">const</span> recent = <span class="keyword">await</span> <span class="property">this</span>.orm.search(
+                <span class="property">this</span>.state.model,
+                [],
+                { limit: <span class="property">5</span>, order: <span class="string">'create_date DESC'</span> }
+            );
+            <span class="property">this</span>.state.recentRecords = recent;
+
+        } <span class="keyword">catch</span> (error) {
+            <span class="function">console</span>.error(<span class="string">'Error loading stats:'</span>, error);
+        } <span class="keyword">finally</span> {
+            <span class="property">this</span>.state.loading = <span class="keyword">false</span>;
+        }
+    }
+
+    <span class="function">handleCardClick</span>(type) {
+        <span class="keyword">const</span> domains = {
+            total: [],
+            active: [[<span class="string">'active'</span>, <span class="string">'='</span>, <span class="keyword">true</span>]],
+            inactive: [[<span class="string">'active'</span>, <span class="string">'='</span>, <span class="keyword">false</span>]],
+        };
+
+        <span class="property">this</span>.action.doAction({
+            type: <span class="string">'ir.actions.act_window'</span>,
+            res_model: <span class="property">this</span>.state.model,
+            name: <span class="string">`Partners ${type}`</span>,
+            domain: domains[type],
+            views: [[<span class="keyword">false</span>, <span class="string">'list'</span>], [<span class="keyword">false</span>, <span class="string">'form'</span>]],
+            target: <span class="string">'current'</span>,
+        });
+    }
+
+    <span class="function">showDetails</span>(recordId) {
+        <span class="keyword">const</span> record = <span class="property">this</span>.state.recentRecords.find(r => r.id === recordId);
+        
+        <span class="property">this</span>.dialog.add(<span class="class">Dialog</span>, {
+            title: <span class="string">`Detalles de Partner #${recordId}`</span>,
+            size: <span class="string">'medium'</span>,
+            body: <span class="string">`&lt;div&gt;
+                &lt;p&gt;&lt;strong&gt;Nombre:&lt;/strong&gt; ${record.name}&lt;/p&gt;
+                &lt;p&gt;&lt;strong&gt;Email:&lt;/strong&gt; ${record.email || 'N/A'}&lt;/p&gt;
+                &lt;p&gt;&lt;strong&gt;Activo:&lt;/strong&gt; ${record.active ? 'Sí' : 'No'}&lt;/p&gt;
+            &lt;/div&gt;`</span>,
+            buttons: [
+                {
+                    text: <span class="string">"Cerrar"</span>,
+                    close: <span class="keyword">true</span>,
+                    primary: <span class="keyword">true</span>,
+                },
+            ],
+        });
+    }
+
+    <span class="keyword">get</span> maxCount() {
+        <span class="keyword">return</span> <span class="function">Math</span>.max(<span class="property">this</span>.state.stats.active, <span class="property">this</span>.state.stats.inactive, <span class="property">1</span>);
+    }
+
+    <span class="keyword">get</span> activePercentage() {
+        <span class="keyword">return</span> <span class="property">this</span>.state.stats.total > <span class="property">0</span> 
+            ? (<span class="property">this</span>.state.stats.active / <span class="property">this</span>.state.stats.total * <span class="property">100</span>).toFixed(<span class="property">1</span>)
+            : <span class="property">0</span>;
+    }
+}</code></pre>
+
+            <p><strong>💡 Conceptos Aprendidos:</strong></p>
+            <ul>
+                <li>Usar <code>readGroup</code> para estadísticas</li>
+                <li>Servicio Action para abrir vistas</li>
+                <li>Servicio Dialog para mostrar popups</li>
+                <li>Computed getters para métricas derivadas</li>
+                <li>Dashboard interactivo</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 50px; padding: 30px; background-color: #E1F5FE; border-radius: 8px;">
+            <h3 style="color: #1565C0; margin-top: 0;">📊 Progreso General</h3>
+            <div style="background-color: white; padding: 20px; border-radius: 4px;">
+                <p><strong>Capítulo 1 (Fundamentos):</strong> ✅ 14/14 ejercicios completados</p>
+                <div style="background-color: #e0e0e0; border-radius: 10px; height: 20px; margin-top: 10px;">
+                    <div style="background-color: #4CAF50; width: 100%; height: 100%; border-radius: 10px;"></div>
+                </div>
+
+                <p style="margin-top: 20px;"><strong>Capítulo 2 (Reactividad):</strong> ✅ 1/1 ejercicios completados</p>
+                <div style="background-color: #e0e0e0; border-radius: 10px; height: 20px; margin-top: 10px;">
+                    <div style="background-color: #4CAF50; width: 100%; height: 100%; border-radius: 10px;"></div>
+                </div>
+
+                <p style="margin-top: 20px;"><strong>Capítulo 3 (Servicios):</strong> ✅ 2/2 ejercicios completados</p>
+                <div style="background-color: #e0e0e0; border-radius: 10px; height: 20px; margin-top: 10px;">
+                    <div style="background-color: #4CAF50; width: 100%; height: 100%; border-radius: 10px;"></div>
+                </div>
+
+                <div style="margin-top: 30px; padding: 20px; background-color: #4CAF50; color: white; border-radius: 8px; text-align: center;">
+                    <h3 style="margin: 0;">🎉 ¡Felicidades!</h3>
+                    <p style="margin: 10px 0 0 0;">Has completado 17/17 ejercicios</p>
+                    <p style="margin: 5px 0 0 0; font-size: 0.9em; opacity: 0.9;">Estás listo para crear componentes OWL en Odoo</p>
+                </div>
+            </div>
+        </div>
+
+        <footer style="margin-top: 50px; text-align: center; color: #888; padding-top: 20px; border-top: 1px solid #ddd;">
+            <a href="index.html" style="color: #714B67;">← Volver al Índice</a>
+        </footer>
+    </div>
+</body>
+</html>

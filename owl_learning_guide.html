@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Aprendizaje OWL</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #714B67;
+            border-bottom: 3px solid #714B67;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #5D4037;
+            margin-top: 40px;
+            border-left: 4px solid #5D4037;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #455A64;
+            margin-top: 25px;
+        }
+        .chapter {
+            background-color: #E3F2FD;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 5px solid #1976D2;
+        }
+        .exercise-list {
+            list-style: none;
+            padding: 0;
+        }
+        .exercise-list li {
+            padding: 10px;
+            margin: 5px 0;
+            background-color: white;
+            border-radius: 4px;
+            border-left: 3px solid #4CAF50;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #714B67;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .progress-bar {
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            height: 25px;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            background-color: #4CAF50;
+            height: 100%;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #714B67;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Volver al Índice</a>
+
+    <div class="container">
+        <h1>📚 Guía de Aprendizaje OWL Completa</h1>
+        <p style="font-size: 1.1em; color: #666;">
+            Ruta estructurada para aprender OWL (Odoo Web Library) desde cero hasta niveles avanzados, 
+            con ejercicios prácticos y proyectos reales.
+        </p>
+
+        <div class="chapter">
+            <h3 style="margin-top: 0; color: #1976D2;">🎯 Objetivo de Esta Guía</h3>
+            <p>Aprender OWL de manera estructurada y práctica, cubriendo:</p>
+            <ul>
+                <li>✅ Fundamentos de OWL (componentes, estado, eventos)</li>
+                <li>✅ Reactividad y Two-Way Binding</li>
+                <li>✅ Integración con servicios Odoo (ORM, Action, Dialog)</li>
+                <li>✅ Patrones avanzados y mejores prácticas</li>
+                <li>✅ Creación de vistas web y backend personalizadas</li>
+                <li>✅ Estructura de proyectos OWL en Odoo</li>
+            </ul>
+        </div>
+
+        <h2>📊 Progreso General</h2>
+        <table>
+            <tr>
+                <th>Capítulo</th>
+                <th>Tema</th>
+                <th>Ejercicios</th>
+                <th>Estado</th>
+                <th>Enlace</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>OWL Components</td>
+                <td>14</td>
+                <td>✅ Completo</td>
+                <td><a href="owl_exercises.html">Ver ejercicios</a></td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Reactivity & Input Binding</td>
+                <td>1</td>
+                <td>✅ Completo</td>
+                <td><a href="owl_exercises_advanced.html">Ver ejercicios</a></td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Service Integration</td>
+                <td>2</td>
+                <td>✅ Completo</td>
+                <td><a href="owl_exercises_advanced.html">Ver ejercicios</a></td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Component Communication</td>
+                <td>Proximamente</td>
+                <td>📝 En desarrollo</td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Dynamic Sub Components</td>
+                <td>Proximamente</td>
+                <td>📝 En desarrollo</td>
+                <td>-</td>
+            </tr>
+        </table>
+
+        <div style="margin-top: 30px; padding: 20px; background-color: #E8F5E9; border-left: 5px solid #4CAF50; border-radius: 8px;">
+            <h3 style="margin-top: 0; color: #2E7D32;">🏆 Estadísticas Totales</h3>
+            <p><strong>17 ejercicios completados</strong> de 17 disponibles (100%)</p>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 100%;">100%</div>
+            </div>
+            <p style="margin-top: 15px; color: #666;">
+                ¡Estás listo para crear componentes OWL en Odoo! 🚀
+            </p>
+        </div>
+
+        <h2>📖 Ruta de Aprendizaje Detallada</h2>
+
+        <div class="chapter">
+            <h3>🏗️ Capítulo 1: OWL Components</h3>
+            <p><strong>Temas cubiertos:</strong></p>
+            <ul class="exercise-list">
+                <li>📍 Contador básico con useState</li>
+                <li>📍 Props y subcomponentes</li>
+                <li>📍 Componente Card reutilizable</li>
+                <li>📍 HTML seguro (t-esc vs t-out)</li>
+                <li>📍 Validación de props</li>
+                <li>📍 Comunicación hijo-padre con callbacks</li>
+                <li>📍 Todo List completa</li>
+                <li>📍 Atributos dinámicos (t-att-*)</li>
+                <li>📍 DOM refs con useRef</li>
+                <li>📍 Toggle de tareas</li>
+                <li>📍 Eliminar tareas</li>
+                <li>📍 Slots para contenido flexible</li>
+                <li>📍 Renderizado condicional</li>
+                <li>📍 Proyecto final: Todo List completa</li>
+            </ul>
+            <p><strong>Duración estimada:</strong> 2-3 semanas</p>
+            <p><strong>Dificultad:</strong> ⭐⭐☆☆☆</p>
+            <p><a href="owl_exercises.html" style="color: #1976D2; text-decoration: underline;">Ver ejercicios completos →</a></p>
+        </div>
+
+        <div class="chapter" style="background-color: #FFF3E0; border-left-color: #FF9800;">
+            <h3 style="margin-top: 0; color: #E65100;">🔄 Capítulo 2: Reactivity and Input Binding</h3>
+            <p><strong>Temas cubiertos:</strong></p>
+            <ul class="exercise-list">
+                <li>📍 Two-way binding con t-model</li>
+                <li>📍 Formularios con múltiples inputs</li>
+                <li>📍 Validación de formularios</li>
+                <li>📍 Reset de estado</li>
+                <li>📍 Tipos de inputs (text, email, number, checkbox, select, textarea)</li>
+            </ul>
+            <p><strong>Duración estimada:</strong> 1 semana</p>
+            <p><strong>Dificultad:</strong> ⭐⭐⭐☆☆</p>
+            <p><a href="owl_exercises_advanced.html" style="color: #E65100; text-decoration: underline;">Ver ejercicios completos →</a></p>
+        </div>
+
+        <div class="chapter" style="background-color: #F3E5F5; border-left-color: #9C27B0;">
+            <h3 style="margin-top: 0; color: #6A1B9A;">🔌 Capítulo 3: Service Integration</h3>
+            <p><strong>Temas cubiertos:</strong></p>
+            <ul class="exercise-list">
+                <li>📍 useService para obtener servicios Odoo</li>
+                <li>📍 ORM: search, searchRead, readGroup</li>
+                <li>📍 Servicio Action para abrir vistas</li>
+                <li>📍 Servicio Dialog para popups</li>
+                <li>📍 Servicio Notification para feedback</li>
+                <li>📍 Async/await para operaciones asíncronas</li>
+                <li>📍 Widgets de dashboard interactivos</li>
+            </ul>
+            <p><strong>Duración estimada:</strong> 2 semanas</p>
+            <p><strong>Dificultad:</strong> ⭐⭐⭐☆☆</p>
+            <p><a href="owl_exercises_advanced.html" style="color: #6A1B9A; text-decoration: underline;">Ver ejercicios completos →</a></p>
+        </div>
+
+        <h2>📚 Recursos Adicionales</h2>
+
+        <div class="chapter">
+            <h3 style="margin-top: 0; color: #1976D2;">📖 Documentación Conceptual</h3>
+            <table>
+                <tr>
+                    <th>Recurso</th>
+                    <th>Descripción</th>
+                    <th>Enlace</th>
+                </tr>
+                <tr>
+                    <td>Conceptos Fundamentales</td>
+                    <td>Arquitectura, componentes, ciclo de vida</td>
+                    <td><a href="owl_basics.html">Leer ahora</a></td>
+                </tr>
+                <tr>
+                    <td>Hooks de OWL</td>
+                    <td>Todos los hooks explicados</td>
+                    <td><a href="owl_hooks.html">Leer ahora</a></td>
+                </tr>
+                <tr>
+                    <td>Patrones Comunes</td>
+                    <td>Patrones reutilizables</td>
+                    <td><a href="owl_patterns.html">Leer ahora</a></td>
+                </tr>
+                <tr>
+                    <td>Ejemplos de Código</td>
+                    <td>Componentes funcionales</td>
+                    <td><a href="owl_examples.html">Ver ejemplos</a></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="chapter" style="background-color: #E8F5E9; border-left-color: #4CAF50;">
+            <h3 style="margin-top: 0; color: #2E7D32;">🌐 Vistas en Odoo</h3>
+            <table>
+                <tr>
+                    <th>Tipo</th>
+                    <th>Descripción</th>
+                    <th>Enlace</th>
+                </tr>
+                <tr>
+                    <td>Vistas Web (Frontend)</td>
+                    <td>Widgets web, forms personalizados</td>
+                    <td><a href="owl_web_views.html">Ver guía</a></td>
+                </tr>
+                <tr>
+                    <td>Vistas Backend (Admin)</td>
+                    <td>Custom views, field widgets</td>
+                    <td><a href="owl_backend_views.html">Ver guía</a></td>
+                </tr>
+                <tr>
+                    <td>Estructura de Proyecto</td>
+                    <td>Cómo organizar un módulo OWL</td>
+                    <td><a href="owl_project_structure.html">Ver guía</a></td>
+                </tr>
+            </table>
+        </div>
+
+        <h2>🛠️ Herramientas y Configuración</h2>
+
+        <div class="chapter">
+            <h3 style="margin-top: 0; color: #1976D2;">⚙️ Configuración Requerida</h3>
+            <ol>
+                <li><strong>Instalar Odoo:</strong> Versión 16+ recomendada</li>
+                <li><strong>Activar Debug Mode:</strong> Añadir <code>?debug=assets</code> a la URL</li>
+                <li><strong>Instalar Owl Devtools:</strong> Chrome/Firefox Extension</li>
+                <li><strong>Editor de Código:</strong> VS Code con extensiones ESLint y Prettier</li>
+                <li><strong>Navegador:</strong> Chrome, Firefox o Edge (para Devtools)</li>
+            </ol>
+        </div>
+
+        <h2>🎯 Sugerencias para el Aprendizaje</h2>
+
+        <div class="chapter">
+            <h3 style="margin-top: 0; color: #1976D2;">💡 Consejos</h3>
+            <ul>
+                <li>✅ <strong>Practica cada ejercicio:</strong> No solo leas el código, ejecútalo</li>
+                <li>✅ <strong>Experimenta:</strong> Modifica el código para entenderlo mejor</li>
+                <li>✅ <strong>Usa el debugger:</strong> Aprende a depurar con Owl Devtools</li>
+                <li>✅ <strong>Lee la documentación oficial:</strong> Complementa con docs de Odoo</li>
+                <li>✅ <strong>Crea tus propios componentes:</strong> Aplica lo aprendido en proyectos pequeños</li>
+                <li>✅ <strong>Participa en la comunidad:</strong> Haz preguntas en foros y comparte conocimiento</li>
+            </ul>
+        </div>
+
+        <h2>🚀 Próximos Pasos</h2>
+
+        <div class="chapter" style="background-color: #4CAF50; color: white;">
+            <h3 style="margin-top: 0; color: white;">¡Felicidades por completar los ejercicios!</h3>
+            <p>Ahora estás listo para:</p>
+            <ol style="margin-top: 15px;">
+                <li><strong>Crear componentes OWL en módulos Odoo</strong></li>
+                <li><strong>Desarrollar vistas personalizadas</strong></li>
+                <li><strong>Integrar servicios de Odoo</strong></li>
+                <li><strong>Aplicar patrones avanzados</strong></li>
+            </ol>
+            <p style="margin-top: 20px;">
+                <strong>Próximos recursos recomendados:</strong>
+            </p>
+            <ul style="margin-top: 10px;">
+                <li>📖 <a href="owl_web_views.html" style="color: white; text-decoration: underline;">Crear Vistas Web Personalizadas</a></li>
+                <li>🖥️ <a href="owl_backend_views.html" style="color: white; text-decoration: underline;">Crear Vistas Backend Personalizadas</a></li>
+                <li>📦 <a href="owl_project_structure.html" style="color: white; text-decoration: underline;">Estructura de Proyecto OWL</a></li>
+                <li>🔗 <a href="resources.html" style="color: white; text-decoration: underline;">Recursos y Referencias</a></li>
+            </ul>
+        </div>
+
+        <footer style="margin-top: 50px; text-align: center; color: #888; padding-top: 20px; border-top: 1px solid #ddd;">
+            <a href="index.html" style="color: #714B67;">← Volver al Índice</a>
+        </footer>
+    </div>
+</body>
+</html>

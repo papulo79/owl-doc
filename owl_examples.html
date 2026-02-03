@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplos de Código OWL</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #714B67;
+            border-bottom: 3px solid #714B67;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #5D4037;
+            margin-top: 40px;
+            border-left: 4px solid #5D4037;
+            padding-left: 15px;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: inherit;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #714B67;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .example-card {
+            background-color: #E8F5E9;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 5px solid #4CAF50;
+        }
+        .keyword { color: #ff79c6; }
+        .string { color: #f1fa8c; }
+        .comment { color: #6272a4; font-style: italic; }
+        .function { color: #50fa7b; }
+        .class { color: #8be9fd; }
+        .property { color: #ffb86c; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Volver al Índice</a>
+
+    <div class="container">
+        <h1>📝 Ejemplos de Código OWL</h1>
+        <p style="font-size: 1.1em; color: #666;">
+            Ejemplos funcionales listos para copiar y adaptar. Cubre desde componentes simples hasta aplicaciones completas.
+        </p>
+
+        <h2>1️⃣ Contador Básico</h2>
+        <div class="example-card">
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">Counter</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"examples.counter_template"</span>;
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.state = <span class="function">useState</span>({ value: <span class="property">0</span> });
+    }
+
+    <span class="function">increment</span>() {
+        <span class="property">this</span>.state.value++;
+    }
+
+    <span class="function">decrement</span>() {
+        <span class="property">this</span>.state.value--;
+    }
+
+    <span class="function">reset</span>() {
+        <span class="property">this</span>.state.value = <span class="property">0</span>;
+    }
+}</code></pre>
+        </div>
+
+        <h2>2️⃣ Todo List Completa</h2>
+        <div class="example-card">
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span>, <span class="function">onMounted</span>, <span class="function">useRef</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">TodoList</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"examples.todo_list_template"</span>;
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            todos: [],
+            nextId: <span class="property">1</span>,
+            filter: <span class="string">'all'</span>,
+            newTodoText: <span class="string">''</span>,
+        });
+
+        <span class="property">this</span>.inputRef = <span class="function">useRef</span>(<span class="string">'todoInput'</span>);
+
+        <span class="function">onMounted</span>(() => {
+            <span class="keyword">this</span>.loadFromStorage();
+            <span class="keyword">if</span> (<span class="property">this</span>.inputRef.el) {
+                <span class="property">this</span>.inputRef.el.focus();
+            }
+        });
+    }
+
+    <span class="keyword">get</span> filteredTodos() {
+        <span class="keyword">if</span> (<span class="property">this</span>.state.filter === <span class="string">'active'</span>) {
+            <span class="keyword">return</span> <span class="property">this</span>.state.todos.filter(t => !t.isCompleted);
+        } <span class="keyword">else if</span> (<span class="property">this</span>.state.filter === <span class="string">'completed'</span>) {
+            <span class="keyword">return</span> <span class="property">this</span>.state.todos.filter(t => t.isCompleted);
+        }
+        <span class="keyword">return</span> <span class="property">this</span>.state.todos;
+    }
+
+    <span class="keyword">get</span> activeCount() {
+        <span class="keyword">return</span> <span class="property">this</span>.state.todos.filter(t => !t.isCompleted).length;
+    }
+
+    <span class="function">addTodo</span>(ev) {
+        <span class="keyword">if</span> (ev.keyCode === <span class="property">13</span> && <span class="property">this</span>.state.newTodoText.trim()) {
+            <span class="property">this</span>.state.todos.push({
+                id: <span class="property">this</span>.state.nextId++,
+                description: <span class="property">this</span>.state.newTodoText.trim(),
+                isCompleted: <span class="keyword">false</span>,
+            });
+            <span class="property">this</span>.state.newTodoText = <span class="string">''</span>;
+            <span class="property">this</span>.saveToStorage();
+        }
+    }
+
+    <span class="function">toggleTodo</span>(id) {
+        <span class="keyword">const</span> todo = <span class="property">this</span>.state.todos.find(t => t.id === id);
+        <span class="keyword">if</span> (todo) {
+            todo.isCompleted = !todo.isCompleted;
+            <span class="property">this</span>.saveToStorage();
+        }
+    }
+
+    <span class="function">removeTodo</span>(id) {
+        <span class="keyword">const</span> index = <span class="property">this</span>.state.todos.findIndex(t => t.id === id);
+        <span class="keyword">if</span> (index >= <span class="property">0</span>) {
+            <span class="property">this</span>.state.todos.splice(index, <span class="property">1</span>);
+            <span class="property">this</span>.saveToStorage();
+        }
+    }
+
+    <span class="function">setFilter</span>(filter) {
+        <span class="property">this</span>.state.filter = filter;
+    }
+
+    <span class="function">saveToStorage</span>() {
+        <span class="function">localStorage</span>.setItem(<span class="string">'owl_todos'</span>, <span class="function">JSON</span>.stringify(<span class="property">this</span>.state.todos));
+    }
+
+    <span class="function">loadFromStorage</span>() {
+        <span class="keyword">const</span> saved = <span class="function">localStorage</span>.getItem(<span class="string">'owl_todos'</span>);
+        <span class="keyword">if</span> (saved) {
+            <span class="property">this</span>.state.todos = <span class="function">JSON</span>.parse(saved);
+            <span class="property">this</span>.state.nextId = <span class="function">Math</span>.max(...<span class="property">this</span>.state.todos.map(t => t.id), <span class="property">0</span>) + <span class="property">1</span>;
+        }
+    }
+}</code></pre>
+        </div>
+
+        <h2>3️⃣ Card Reutilizable con Props</h2>
+        <div class="example-card">
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">Card</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"examples.card_template"</span>;
+
+    <span class="keyword">static</span> props = {
+        title: <span class="class">String</span>,
+        subtitle: { type: <span class="class">String</span>, optional: <span class="keyword">true</span> },
+        icon: { type: <span class="class">String</span>, optional: <span class="keyword">true</span> },
+        color: { type: <span class="class">String</span>, optional: <span class="keyword">true</span> },
+        onAction: { type: <span class="class">Function</span>, optional: <span class="keyword">true</span> },
+    };
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.isOpen = <span class="function">useState</span>({ value: <span class="keyword">true</span> });
+    }
+
+    <span class="function">toggleContent</span>() {
+        <span class="property">this</span>.isOpen.value = !<span class="property">this</span>.isOpen.value;
+    }
+
+    <span class="function">handleAction</span>() {
+        <span class="keyword">if</span> (<span class="property">this</span>.props.onAction) {
+            <span class="property">this</span>.props.onAction();
+        }
+    }
+}</code></pre>
+        </div>
+
+        <h2>4️⃣ Search con Filtrado y Ordenamiento</h2>
+        <div class="example-card">
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">SearchList</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"examples.search_list_template"</span>;
+
+    <span class="keyword">static</span> props = {
+        items: <span class="class">Array</span>,
+        searchableFields: <span class="class">Array</span>,
+    };
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            searchTerm: <span class="string">''</span>,
+            sortBy: <span class="string">'name'</span>,
+            sortOrder: <span class="string">'asc'</span>,
+        });
+    }
+
+    <span class="keyword">get</span> filteredItems() {
+        <span class="keyword">let</span> result = [...<span class="property">this</span>.props.items];
+
+        <span class="comment">// Filtrar por búsqueda</span>
+        <span class="keyword">if</span> (<span class="property">this</span>.state.searchTerm) {
+            <span class="keyword">const</span> term = <span class="property">this</span>.state.searchTerm.toLowerCase();
+            result = result.filter(item =>
+                <span class="property">this</span>.props.searchableFields.some(field =>
+                    String(item[field]).toLowerCase().includes(term)
+                )
+            );
+        }
+
+        <span class="comment">// Ordenar</span>
+        result.sort((a, b) => {
+            <span class="keyword">let</span> valA = a[<span class="property">this</span>.state.sortBy];
+            <span class="keyword">let</span> valB = b[<span class="property">this</span>.state.sortBy];
+
+            <span class="keyword">if</span> (<span class="property">this</span>.state.sortOrder === <span class="string">'asc'</span>) {
+                <span class="keyword">return</span> valA > valB ? <span class="property">1</span> : valA < valB ? -<span class="property">1</span> : <span class="property">0</span>;
+            } <span class="keyword">else</span> {
+                <span class="keyword">return</span> valA < valB ? <span class="property">1</span> : valA > valB ? -<span class="property">1</span> : <span class="property">0</span>;
+            }
+        });
+
+        <span class="keyword">return</span> result;
+    }
+
+    <span class="function">handleSearch</span>(ev) {
+        <span class="property">this</span>.state.searchTerm = ev.target.value;
+    }
+
+    <span class="function">handleSort</span>(field) {
+        <span class="keyword">if</span> (<span class="property">this</span>.state.sortBy === field) {
+            <span class="property">this</span>.state.sortOrder = <span class="property">this</span>.state.sortOrder === <span class="string">'asc'</span> ? <span class="string">'desc'</span> : <span class="string">'asc'</span>;
+        } <span class="keyword">else</span> {
+            <span class="property">this</span>.state.sortBy = field;
+            <span class="property">this</span>.state.sortOrder = <span class="string">'asc'</span>;
+        }
+    }
+}</code></pre>
+        </div>
+
+        <h2>5️⃣ Lista con Paginación</h2>
+        <div class="example-card">
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">PaginatedList</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"examples.paginated_list_template"</span>;
+
+    <span class="keyword">static</span> props = {
+        items: <span class="class">Array</span>,
+        itemsPerPage: { type: <span class="class">Number</span>, optional: <span class="keyword">true</span> },
+    };
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            currentPage: <span class="property">1</span>,
+        });
+    }
+
+    <span class="keyword">get</span> totalPages() {
+        <span class="keyword">const</span> perPage = <span class="property">this</span>.props.itemsPerPage || <span class="property">10</span>;
+        <span class="keyword">return</span> <span class="function">Math</span>.ceil(<span class="property">this</span>.props.items.length / perPage);
+    }
+
+    <span class="keyword">get</span> paginatedItems() {
+        <span class="keyword">const</span> perPage = <span class="property">this</span>.props.itemsPerPage || <span class="property">10</span>;
+        <span class="keyword">const</span> start = (<span class="property">this</span>.state.currentPage - <span class="property">1</span>) * perPage;
+        <span class="keyword">const</span> end = start + perPage;
+        <span class="keyword">return</span> <span class="property">this</span>.props.items.slice(start, end);
+    }
+
+    <span class="function">goToPage</span>(page) {
+        <span class="keyword">if</span> (page >= <span class="property">1</span> && page <= <span class="property">this</span>.totalPages) {
+            <span class="property">this</span>.state.currentPage = page;
+        }
+    }
+
+    <span class="function">nextPage</span>() {
+        <span class="keyword">if</span> (<span class="property">this</span>.state.currentPage < <span class="property">this</span>.totalPages) {
+            <span class="property">this</span>.state.currentPage++;
+        }
+    }
+
+    <span class="function">prevPage</span>() {
+        <span class="keyword">if</span> (<span class="property">this</span>.state.currentPage > <span class="property">1</span>) {
+            <span class="property">this</span>.state.currentPage--;
+        }
+    }
+}</code></pre>
+        </div>
+
+        <h2>6️⃣ Modal/Dialog Component</h2>
+        <div class="example-card">
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">ModalDialog</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"examples.modal_template"</span>;
+
+    <span class="keyword">static</span> props = {
+        title: <span class="class">String</span>,
+        size: { type: <span class="class">String</span>, optional: <span class="keyword">true</span> },
+        isOpen: <span class="class">Boolean</span>,
+        onClose: { type: <span class="class">Function</span> },
+        onConfirm: { type: <span class="class">Function</span>, optional: <span class="keyword">true</span> },
+        confirmText: { type: <span class="class">String</span>, optional: <span class="keyword">true</span> },
+        cancelText: { type: <span class="class">String</span>, optional: <span class="keyword">true</span> },
+    };
+
+    <span class="function">handleClose</span>() {
+        <span class="property">this</span>.props.onClose();
+    }
+
+    <span class="function">handleConfirm</span>() {
+        <span class="keyword">if</span> (<span class="property">this</span>.props.onConfirm) {
+            <span class="property">this</span>.props.onConfirm();
+        }
+        <span class="property">this</span>.props.onClose();
+    }
+
+    <span class="keyword">get</span> modalSize() {
+        <span class="keyword">return</span> <span class="property">this</span>.props.size || <span class="string">'modal-md'</span>;
+    }
+}</code></pre>
+        </div>
+
+        <h2>7️⃣ Formulario con Validación</h2>
+        <div class="example-card">
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">ValidatedForm</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"examples.validated_form_template"</span>;
+
+    <span class="keyword">static</span> props = {
+        onSubmit: { type: <span class="class">Function</span> },
+        fields: <span class="class">Array</span>,
+    };
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            formData: {},
+            errors: {},
+            touched: {},
+            submitting: <span class="keyword">false</span>,
+        });
+    }
+
+    <span class="function">validateField</span>(fieldName, value) {
+        <span class="keyword">const</span> fieldConfig = <span class="property">this</span>.props.fields.find(f => f.name === fieldName);
+        <span class="keyword">if</span> (!fieldConfig) <span class="keyword">return</span> <span class="keyword">null</span>;
+
+        <span class="keyword">const</span> errors = [];
+
+        <span class="keyword">if</span> (fieldConfig.required && !value) {
+            errors.push(<span class="string">'Este campo es requerido'</span>);
+        }
+
+        <span class="keyword">if</span> (fieldConfig.type === <span class="string">'email'</span> && value) {
+            <span class="keyword">const</span> emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+            <span class="keyword">if</span> (!emailRegex.test(value)) {
+                errors.push(<span class="string">'Email inválido'</span>);
+            }
+        }
+
+        <span class="keyword">if</span> (fieldConfig.minLength && value && value.length < fieldConfig.minLength) {
+            errors.push(<span class="string">`Mínimo ${fieldConfig.minLength} caracteres`</span>);
+        }
+
+        <span class="keyword">if</span> (fieldConfig.pattern && value && !fieldConfig.pattern.test(value)) {
+            errors.push(<span class="string">'Formato inválido'</span>);
+        }
+
+        <span class="keyword">return</span> errors.length > <span class="property">0</span> ? errors.join(<span class="string">', '</span>) : <span class="keyword">null</span>;
+    }
+
+    <span class="function">handleFieldChange</span>(fieldName, value) {
+        <span class="property">this</span>.state.formData[fieldName] = value;
+
+        <span class="comment">// Validar al cambiar si el campo ya fue tocado</span>
+        <span class="keyword">if</span> (<span class="property">this</span>.state.touched[fieldName]) {
+            <span class="property">this</span>.state.errors[fieldName] = <span class="property">this</span>.validateField(fieldName, value);
+        }
+    }
+
+    <span class="function">handleFieldBlur</span>(fieldName) {
+        <span class="property">this</span>.state.touched[fieldName] = <span class="keyword">true</span>;
+        <span class="property">this</span>.state.errors[fieldName] = <span class="property">this</span>.validateField(fieldName, <span class="property">this</span>.state.formData[fieldName]);
+    }
+
+    <span class="keyword">async</span> <span class="function">handleSubmit</span>(ev) {
+        ev.preventDefault();
+
+        <span class="comment">// Validar todos los campos</span>
+        <span class="keyword">let</span> isValid = <span class="keyword">true</span>;
+        <span class="keyword">for</span> (<span class="keyword">const</span> field <span class="keyword">of</span> <span class="property">this</span>.props.fields) {
+            <span class="keyword">const</span> error = <span class="property">this</span>.validateField(field.name, <span class="property">this</span>.state.formData[field.name]);
+            <span class="keyword">if</span> (error) {
+                <span class="property">this</span>.state.errors[field.name] = error;
+                isValid = <span class="keyword">false</span>;
+            }
+        }
+
+        <span class="keyword">if</span> (!isValid) <span class="keyword">return</span>;
+
+        <span class="property">this</span>.state.submitting = <span class="keyword">true</span>;
+
+        <span class="keyword">try</span> {
+            <span class="keyword">await</span> <span class="property">this</span>.props.onSubmit(<span class="property">this</span>.state.formData);
+        } <span class="keyword">finally</span> {
+            <span class="property">this</span>.state.submitting = <span class="keyword">false</span>;
+        }
+    }
+}</code></pre>
+        </div>
+
+        <div style="margin-top: 40px; padding: 30px; background-color: #E1F5FE; border-radius: 8px;">
+            <h3 style="color: #1565C0; margin-top: 0;">💡 Tips para Usar Estos Ejemplos</h3>
+            <ul>
+                <li><strong>Copia y pega:</strong> Los ejemplos son funcionales, solo necesitas adaptarlos</li>
+                <li><strong>Combina componentes:</strong> Usa el Card para envolver el TodoList, etc.</li>
+                <li><strong>Personaliza:</strong> Cambia estilos, textos y lógica según tus necesidades</li>
+                <li><strong>Testea:</strong> Verifica que todos los casos de uso funcionen</li>
+            </ul>
+        </div>
+
+        <footer style="margin-top: 50px; text-align: center; color: #888; padding-top: 20px; border-top: 1px solid #ddd;">
+            <a href="index.html" style="color: #714B67;">← Volver al Índice</a>
+        </footer>
+    </div>
+</body>
+</html>

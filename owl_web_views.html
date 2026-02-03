@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vistas Web Personalizadas en OWL</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #714B67;
+            border-bottom: 3px solid #714B67;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #5D4037;
+            margin-top: 40px;
+            border-left: 4px solid #5D4037;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #455A64;
+            margin-top: 25px;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: inherit;
+        }
+        .component-box {
+            background-color: #E8F5E9;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 5px solid #4CAF50;
+        }
+        .warning-box {
+            background-color: #FFF3E0;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 5px solid #FF9800;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #714B67;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .keyword { color: #ff79c6; }
+        .string { color: #f1fa8c; }
+        .comment { color: #6272a4; font-style: italic; }
+        .function { color: #50fa7b; }
+        .class { color: #8be9fd; }
+        .property { color: #ffb86c; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Volver al Índice</a>
+
+    <div class="container">
+        <h1>🌐 Vistas Web Personalizadas (Frontend)</h1>
+        <p style="font-size: 1.1em; color: #666;">
+            Guía para crear componentes web, widgets y páginas personalizadas usando OWL en el frontend de Odoo.
+        </p>
+
+        <div class="component-box">
+            <h3 style="margin-top: 0; color: #2E7D32;">📌 Tipos de Vistas Web</h3>
+            <ul>
+                <li><strong>Website Widgets:</strong> Componentes para mostrar en páginas del website</li>
+                <li><strong>Web Actions:</strong> Acciones personalizadas en el frontend administrativo</li>
+                <li><strong>Frontend Widgets:</strong> Widgets para el web client (dashboards, etc.)</li>
+                <li><strong>Website Pages:</strong> Páginas completas personalizadas</li>
+            </ul>
+        </div>
+
+        <h2>🎨 Widget de Dashboard Personalizado</h2>
+
+        <p>Un widget de dashboard muestra información resumida y permite acciones rápidas.</p>
+
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span>, <span class="function">onMounted</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+<span class="keyword">import</span> { <span class="function">registry</span> } <span class="keyword">from</span> <span class="string">"@web/core/registry"</span>;
+<span class="keyword">import</span> { <span class="function">useService</span> } <span class="keyword">from</span> <span class="string">"@web/core/utils/hooks"</span>;
+
+<span class="keyword">export class</span> <span class="class">DashboardStatsWidget</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"my_dashboard.stats_template"</span>;
+
+    <span class="keyword">static</span> props = {
+        title: { type: <span class="class">String</span>, optional: <span class="keyword">true</span> },
+        model: { type: <span class="class">String</span>, required: <span class="keyword">true</span> },
+        domain: { type: <span class="class">Array</span>, optional: <span class="keyword">true</span> },
+        aggregateField: { type: <span class="class">String</span>, required: <span class="keyword">true</span> },
+    };
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.orm = <span class="function">useService</span>(<span class="string">"orm"</span>);
+        <span class="property">this</span>.action = <span class="function">useService</span>(<span class="string">"action"</span>);
+
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            data: [],
+            loading: <span class="keyword">true</span>,
+            error: <span class="keyword">null</span>,
+        });
+
+        <span class="function">onMounted</span>(() => <span class="property">this</span>.loadData());
+    }
+
+    <span class="keyword">async</span> <span class="function">loadData</span>() {
+        <span class="property">this</span>.state.loading = <span class="keyword">true</span>;
+        <span class="property">this</span>.state.error = <span class="keyword">null</span>;
+
+        <span class="keyword">try</span> {
+            <span class="keyword">const</span> result = <span class="keyword">await</span> <span class="property">this</span>.orm.searchRead(
+                <span class="property">this</span>.props.model,
+                <span class="property">this</span>.props.domain || [],
+                [<span class="property">this</span>.props.aggregateField],
+                { groupby: [<span class="property">this</span>.props.aggregateField] }
+            );
+
+            <span class="property">this</span>.state.data = result;
+        } <span class="keyword">catch</span> (error) {
+            <span class="property">this</span>.state.error = error.message;
+        } <span class="keyword">finally</span> {
+            <span class="property">this</span>.state.loading = <span class="keyword">false</span>;
+        }
+    }
+
+    <span class="keyword">get</span> chartData() {
+        <span class="keyword">return</span> <span class="property">this</span>.state.data.map(record => ({
+            label: record[<span class="property">this</span>.props.aggregateField]?.[<span class="property">1</span>] || <span class="string">'Sin nombre'</span>,
+            value: record[<span class="property">this</span>.props.aggregateField + <span class="string">'_count'</span>] || <span class="property">0</span>,
+        }));
+    }
+
+    <span class="function">openRecords</span>() {
+        <span class="property">this</span>.action.doAction({
+            type: <span class="string">'ir.actions.act_window'</span>,
+            name: <span class="property">this</span>.props.title || <span class="string">'Registros'</span>,
+            res_model: <span class="property">this</span>.props.model,
+            domain: <span class="property">this</span>.props.domain || [],
+            views: [[<span class="keyword">false</span>, <span class="string">'list'</span>], [<span class="keyword">false</span>, <span class="string">'form'</span>]],
+        });
+    }
+}
+
+<span class="class">DashboardStatsWidget</span>.template = <span class="string">"my_dashboard.stats_template"</span>;
+<span class="function">registry</span>.category(<span class="string">"web.widgets"</span>).add(<span class="string">"DashboardStatsWidget"</span>, <span class="class">DashboardStatsWidget</span>);</code></pre>
+        </div>
+
+        <div class="warning-box">
+            <h3 style="margin-top: 0; color: #FF9800;">⚠️ Puntos Clave</h3>
+            <ul>
+                <li><strong>@odoo-module:</strong> Requerido al inicio de archivos OWL en Odoo</li>
+                <li><strong>registry:</strong> Registra el componente para usarlo en templates</li>
+                <li><strong>useService("orm"):</strong> Servicio principal para comunicación con backend</li>
+                <li><strong>searchRead:</strong> Método optimizado para agrupar datos</li>
+            </ul>
+        </div>
+
+        <h2>📝 Formulario Web Personalizado</h2>
+
+        <p>Formularios interactivos para el website con validación y envío asíncrono.</p>
+
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+<span class="keyword">import</span> { <span class="function">registry</span> } <span class="keyword">from</span> <span class="string">"@web/core/registry"</span>;
+<span class="keyword">import</span> { <span class="function">useService</span> } <span class="keyword">from</span> <span class="string">"@web/core/utils/hooks"</span>;
+
+<span class="keyword">export class</span> <span class="class">WebsiteContactForm</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"my_website.contact_form_template"</span>;
+
+    <span class="keyword">static</span> props = {
+        formName: { type: <span class="class">String</span>, optional: <span class="keyword">true</span> },
+        onSuccessAction: { type: <span class="class">Function</span>, optional: <span class="keyword">true</span> },
+    };
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.orm = <span class="function">useService</span>(<span class="string">"orm"</span>);
+        <span class="property">this</span>.http = <span class="function">useService</span>(<span class="string">"http"</span>);
+        <span class="property">this</span>.notification = <span class="function">useService</span>(<span class="string">"notification"</span>);
+
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            formData: {
+                name: <span class="string">''</span>,
+                email: <span class="string">''</span>,
+                phone: <span class="string">''</span>,
+                message: <span class="string">''</span>,
+            },
+            submitting: <span class="keyword">false</span>,
+            errors: {},
+        });
+    }
+
+    <span class="function">validateForm</span>() {
+        <span class="keyword">const</span> errors = {};
+        <span class="keyword">const</span> { formData } = <span class="property">this</span>.state;
+
+        <span class="keyword">if</span> (!formData.name) errors.name = <span class="string">'El nombre es requerido'</span>;
+        <span class="keyword">if</span> (!formData.email) errors.email = <span class="string">'El email es requerido'</span>;
+        <span class="keyword">else if</span> (!<span class="property">this</span>.isValidEmail(formData.email)) {
+            errors.email = <span class="string">'Email inválido'</span>;
+        }
+        <span class="keyword">if</span> (!formData.message) errors.message = <span class="string">'El mensaje es requerido'</span>;
+
+        <span class="property">this</span>.state.errors = errors;
+        <span class="keyword">return</span> <span class="function">Object</span>.keys(errors).length === <span class="property">0</span>;
+    }
+
+    <span class="function">isValidEmail</span>(email) {
+        <span class="keyword">return</span> /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);
+    }
+
+    <span class="keyword">async</span> <span class="function">handleSubmit</span>(ev) {
+        ev.preventDefault();
+
+        <span class="keyword">if</span> (!<span class="property">this</span>.validateForm()) <span class="keyword">return</span>;
+
+        <span class="property">this</span>.state.submitting = <span class="keyword">true</span>;
+
+        <span class="keyword">try</span> {
+            <span class="comment">// Crear lead en CRM</span>
+            <span class="keyword">const</span> leadId = <span class="keyword">await</span> <span class="property">this</span>.orm.create(<span class="string">'crm.lead'</span>, {
+                name: <span class="property">this</span>.state.formData.name,
+                email_from: <span class="property">this</span>.state.formData.email,
+                phone: <span class="property">this</span>.state.formData.phone,
+                description: <span class="property">this</span>.state.formData.message,
+                type: <span class="string">'lead'</span>,
+            });
+
+            <span class="property">this</span>.notification.add(<span class="string">'Formulario enviado correctamente'</span>, {
+                type: <span class="string">'success'</span>,
+                sticky: <span class="keyword">false</span>,
+            });
+
+            <span class="comment">// Limpiar formulario</span>
+            <span class="property">this</span>.state.formData = {
+                name: <span class="string">''</span>,
+                email: <span class="string">''</span>,
+                phone: <span class="string">''</span>,
+                message: <span class="string">''</span>,
+            };
+
+            <span class="comment">// Ejecutar callback si existe</span>
+            <span class="keyword">if</span> (<span class="property">this</span>.props.onSuccessAction) {
+                <span class="property">this</span>.props.onSuccessAction(leadId);
+            }
+        } <span class="keyword">catch</span> (error) {
+            <span class="property">this</span>.notification.add(<span class="string">'Error al enviar el formulario'</span>, {
+                type: <span class="string">'danger'</span>,
+                sticky: <span class="keyword">true</span>,
+            });
+        } <span class="keyword">finally</span> {
+            <span class="property">this</span>.state.submitting = <span class="keyword">false</span>;
+        }
+    }
+
+    <span class="function">handleFieldChange</span>(field, value) {
+        <span class="property">this</span>.state.formData[field] = value;
+        <span class="keyword">if</span> (<span class="property">this</span>.state.errors[field]) {
+            <span class="property">this</span>.state.errors[field] = <span class="keyword">null</span>;
+        }
+    }
+}
+
+<span class="class">WebsiteContactForm</span>.template = <span class="string">"my_website.contact_form_template"</span>;
+<span class="function">registry</span>.category(<span class="string">"website_widgets"</span>).add(<span class="string">"WebsiteContactForm"</span>, <span class="class">WebsiteContactForm</span>);</code></pre>
+        </div>
+
+        <h2>🔗 Uso en Templates de Website</h2>
+
+        <p>Una vez registrado el componente, puedes usarlo en templates de website:</p>
+
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <pre><code><span class="comment">&lt;!-- En un template de website --&gt;</span>
+<span class="tag">&lt;t t-call="website.layout"&gt;</span>
+    <span class="tag">&lt;div id="wrap" class="oe_structure"&gt;</span>
+        <span class="tag">&lt;section class="container"&gt;</span>
+            <span class="tag">&lt;h1&gt;Dashboard Personalizado&lt;/h1&gt;</span>
+
+            <span class="tag">&lt;DashboardStatsWidget</span>
+                title=<span class="string">"Ventas por Mes"</span>
+                model=<span class="string">"sale.order"</span>
+                :domain="[['state', 'in', ['sale', 'done']]"
+                aggregateField=<span class="string">"date_order"</span>
+            <span class="tag">/&lt;/DashboardStatsWidget&gt;</span>
+
+            <span class="tag">&lt;WebsiteContactForm</span>
+                formName=<span class="string">"Contacto"</span>
+                :on-success-action="handleLeadCreado"
+            <span class="tag">/&lt;/WebsiteContactForm&gt;</span>
+        <span class="tag">&lt;/section&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/t&gt;</span></code></pre>
+        </div>
+
+        <h2>📦 Estructura de Archivos</h2>
+
+        <pre><code><span class="comment">/</span>mi_modulo/
+├── <span class="keyword">static</span>/
+│   └── <span class="keyword">src</span>/
+│       ├── <span class="keyword">js</span>/
+│       │   └── <span class="function">dashboard_widget</span>.js
+│       └── <span class="keyword">xml</span>/
+│           └── <span class="function">dashboard_widget</span>.xml
+├── <span class="keyword">views</span>/
+│   ├── <span class="function">assets</span>.xml
+│   └── <span class="function">website_templates</span>.xml
+└── <span class="function">__manifest__</span>.py</code></pre>
+
+        <h2>⚙️ Configuración en __manifest__.py</h2>
+
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <pre><code>{
+    <span class="string">'name'</span>: <span class="string">'Mis Componentes Web'</span>,
+    <span class="string">'version'</span>: <span class="string">'1.0.0'</span>,
+    <span class="string">'depends'</span>: [<span class="string">'web'</span>, <span class="string">'website'</span>],
+    <span class="string">'assets'</span>: {
+        <span class="string">'web.assets_frontend'</span>: [
+            <span class="string">'mi_modulo/static/src/js/dashboard_widget.js'</span>,
+            <span class="string">'mi_modulo/static/src/xml/dashboard_widget.xml'</span>,
+        ],
+    },
+}</code></pre>
+        </div>
+
+        <div class="component-box">
+            <h3 style="margin-top: 0; color: #2E7D32;">✅ Checklist para Vistas Web</h3>
+            <ul>
+                <li>Componente decorado con <code>@odoo-module</code></li>
+                <li>Template definido con <code>static template</code></li>
+                <li>Props validadas en <code>static props</code></li>
+                <li>Componente registrado en <code>registry</code></li>
+                <li>Assets incluidos en <code>__manifest__.py</code></li>
+                <li>Servicios de Odoo obtenidos con <code>useService</code></li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 40px; padding: 30px; background-color: #E1F5FE; border-radius: 8px;">
+            <h3 style="color: #1565C0; margin-top: 0;">🚀 Próximos Pasos</h3>
+            <ul>
+                <li><a href="owl_backend_views.html" style="color: #1565C0;">Aprender a crear vistas backend personalizadas</a></li>
+                <li><a href="owl_examples.html" style="color: #1565C0;">Ver más ejemplos de código</a></li>
+                <li><a href="owl_patterns.html" style="color: #1565C0;">Estudiar patrones comunes de OWL</a></li>
+            </ul>
+        </div>
+
+        <footer style="margin-top: 50px; text-align: center; color: #888; padding-top: 20px; border-top: 1px solid #ddd;">
+            <a href="index.html" style="color: #714B67;">← Volver al Índice</a>
+        </footer>
+    </div>
+</body>
+</html>

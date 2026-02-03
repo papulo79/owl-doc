@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hooks de OWL</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #714B67;
+            border-bottom: 3px solid #714B67;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #5D4037;
+            margin-top: 40px;
+            border-left: 4px solid #5D4037;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #455A64;
+            margin-top: 25px;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: inherit;
+        }
+        .hook-card {
+            background-color: #E8EAF6;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 5px solid #3F51B5;
+        }
+        .info-box {
+            background-color: #E8F5E9;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 5px solid #4CAF50;
+        }
+        .warning-box {
+            background-color: #FFF3E0;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 5px solid #FF9800;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #714B67;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #714B67;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .keyword { color: #ff79c6; }
+        .string { color: #f1fa8c; }
+        .comment { color: #6272a4; font-style: italic; }
+        .function { color: #50fa7b; }
+        .class { color: #8be9fd; }
+        .property { color: #ffb86c; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Volver al Índice</a>
+
+    <div class="container">
+        <h1>🔧 Hooks de OWL</h1>
+        <p style="font-size: 1.1em; color: #666;">
+            Guía completa de todos los hooks disponibles en OWL para gestionar estado, ciclo de vida, DOM y servicios.
+        </p>
+
+        <div class="info-box">
+            <h3 style="margin-top: 0; color: #2E7D32;">📌 Regla de Oro</h3>
+            <p><strong>TODOS los hooks deben llamarse DENTRO del método <code>setup()</code>.</strong></p>
+            <pre><code><span class="function">setup</span>() {
+    <span class="comment">// ✅ CORRECTO: Hooks aquí</span>
+    <span class="property">this</span>.state = <span class="function">useState</span>({ valor: <span class="property">0</span> });
+    <span class="function">onMounted</span>(() => <span class="function">console</span>.log(<span class="string">'montado'</span>));
+}
+
+<span class="function">miMetodo</span>() {
+    <span class="comment">// ❌ INCORRECTO: No llamar hooks aquí</span>
+    <span class="comment">// this.state = useState({ ... }); // ERROR</span>
+}</code></pre>
+        </div>
+
+        <h2>📊 Hooks de Estado</h2>
+
+        <div class="hook-card">
+            <h3 style="margin-top: 0; color: #3F51B5;">useState</h3>
+            <p>Crea un estado reactivo. Cuando cambia el estado, el componente se re-renderiza automáticamente.</p>
+            <pre><code><span class="keyword">import</span> { <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="function">setup</span>() {
+    <span class="comment">// Estado simple</span>
+    <span class="property">this</span>.contador = <span class="function">useState</span>(<span class="property">0</span>);
+
+    <span class="comment">// Estado con objeto</span>
+    <span class="property">this</span>.state = <span class="function">useState</span>({
+        nombre: <span class="string">''</span>,
+        edad: <span class="property">0</span>,
+        activo: <span class="keyword">true</span>,
+    });
+
+    <span class="comment">// Estado con array</span>
+    <span class="property">this</span>.tareas = <span class="function">useState</span>([]);
+}</code></pre>
+            <h4>Uso:</h4>
+            <pre><code><span class="comment">// Leer estado</span>
+<span class="keyword">const</span> valor = <span class="property">this</span>.contador;
+
+<span class="comment">// Modificar estado (reactivo)</span>
+<span class="property">this</span>.contador++;  <span class="comment">// ✅ Dispara re-renderizado</span>
+<span class="property">this</span>.state.nombre = <span class="string">'Nuevo nombre'</span>;  <span class="comment">// ✅ Dispara re-renderizado</span>
+<span class="property">this</span>.tareas.push({ id: <span class="property">1</span>, texto: <span class="string">'Tarea'</span> });  <span class="comment">// ✅ Dispara re-renderizado</span></code></pre>
+        </div>
+
+        <h2>🖼️ Hooks de DOM</h2>
+
+        <div class="hook-card">
+            <h3 style="margin-top: 0; color: #3F51B5;">useRef</h3>
+            <p>Crea una referencia a un elemento DOM. Útil para manipular elementos directamente.</p>
+            <pre><code><span class="keyword">import</span> { <span class="function">useRef</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="function">setup</span>() {
+    <span class="property">this</span>.inputRef = <span class="function">useRef</span>(<span class="string">'miInput'</span>);
+}
+
+<span class="function">focusInput</span>() {
+    <span class="keyword">const</span> elemento = <span class="property">this</span>.inputRef.el;
+    <span class="keyword">if</span> (elemento) {
+        elemento.focus();
+        elemento.select();
+    }
+}</code></pre>
+            <p><strong>En el template:</strong></p>
+            <pre><code><span class="tag">&lt;input t-ref="miInput" type="text" /&gt;</span></code></pre>
+        </div>
+
+        <h2>🔄 Hooks de Ciclo de Vida</h2>
+
+        <div class="hook-card">
+            <h3 style="margin-top: 0; color: #3F51B5;">onMounted</h3>
+            <p>Ejecuta código cuando el componente se ha montado en el DOM.</p>
+            <pre><code><span class="keyword">import</span> { <span class="function">onMounted</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="function">setup</span>() {
+    <span class="function">onMounted</span>(() => {
+        <span class="function">console</span>.log(<span class="string">'Componente montado en DOM'</span>);
+        <span class="comment">// Cargar datos iniciales</span>
+        <span class="comment">// Iniciar intervalos</span>
+        <span class="comment">// Hacer foco en elementos</span>
+        <span class="keyword">this</span>.loadData();
+    });
+}</code></pre>
+        </div>
+
+        <div class="hook-card">
+            <h3 style="margin-top: 0; color: #3F51B5;">onRendered</h3>
+            <p>Ejecuta código después de CADA renderizado (incluyendo el inicial).</p>
+            <pre><code><span class="keyword">import</span> { <span class="function">onRendered</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="function">setup</span>() {
+    <span class="function">onRendered</span>(() => {
+        <span class="comment">// Se ejecuta después de cada actualización</span>
+        <span class="comment">// Cuidado: puede causar loops infinitos</span>
+    });
+}</code></pre>
+            <div class="warning-box">
+                <p><strong>⚠️ Advertencia:</strong> onRendered se ejecuta muchas veces. Úsalo con cuidado para evitar bucles infinitos.</p>
+            </div>
+        </div>
+
+        <div class="hook-card">
+            <h3 style="margin-top: 0; color: #3F51B5;">onWillUnmount</h3>
+            <p>Ejecuta código antes de que el componente se destruya. Ideal para limpieza.</p>
+            <pre><code><span class="keyword">import</span> { <span class="function">onWillUnmount</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="function">setup</span>() {
+    <span class="keyword">let</span> intervalo;
+
+    <span class="function">onMounted</span>(() => {
+        intervalo = <span class="function">setInterval</span>(() => {
+            <span class="comment">// Actualizar datos cada 5 segundos</span>
+        }, <span class="property">5000</span>);
+    });
+
+    <span class="function">onWillUnmount</span>(() => {
+        <span class="comment">// LIMPIEZA: Detener intervalos</span>
+        <span class="function">clearInterval</span>(intervalo);
+        <span class="comment">// Remover event listeners</span>
+        <span class="comment">// Guardar estado en localStorage</span>
+        <span class="function">localStorage</span>.setItem(<span class="string">'datos'</span>, <span class="function">JSON</span>.stringify(<span class="property">this</span>.state));
+    });
+}</code></pre>
+        </div>
+
+        <div class="hook-card">
+            <h3 style="margin-top: 0; color: #3F51B5;">onWillUpdateProps</h3>
+            <p>Ejecuta código antes de que se actualicen las props.</p>
+            <pre><code><span class="keyword">import</span> { <span class="function">onWillUpdateProps</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="function">setup</span>() {
+    <span class="function">onWillUpdateProps</span>((nextProps) => {
+        <span class="function">console</span>.log(<span class="string">'Props nuevas:'</span>, nextProps);
+        <span class="comment">// Validar props</span>
+        <span class="comment">// Cancelar operaciones pendientes</span>
+    });
+}</code></pre>
+        </div>
+
+        <h2>🔗 Hooks de Servicios (Odoo)</h2>
+
+        <div class="hook-card">
+            <h3 style="margin-top: 0; color: #3F51B5;">useService</h3>
+            <p>Obtiene un servicio de Odoo. Los servicios proporcionan funcionalidades globales.</p>
+
+            <table>
+                <tr>
+                    <th>Servicio</th>
+                    <th>Propósito</th>
+                </tr>
+                <tr>
+                    <td><code>"orm"</code></td>
+                    <td>Comunicación con modelos de datos</td>
+                </tr>
+                <tr>
+                    <td><code>"action"</code></td>
+                    <td>Ejecutar acciones de Odoo</td>
+                </tr>
+                <tr>
+                    <td><code>"dialog"</code></td>
+                    <td>Mostrar diálogos/modales</td>
+                </tr>
+                <tr>
+                    <td><code>"notification"</code></td>
+                    <td>Mostrar notificaciones</td>
+                </tr>
+                <tr>
+                    <td><code>"router"</code></td>
+                    <td>Navegación/routing</td>
+                </tr>
+                <tr>
+                    <td><code>"http"</code></td>
+                    <td>Peticiones HTTP</td>
+                </tr>
+            </table>
+
+            <h4>Ejemplo completo:</h4>
+            <pre><code><span class="keyword">import</span> { <span class="function">useService</span> } <span class="keyword">from</span> <span class="string">"@web/core/utils/hooks"</span>;
+
+<span class="function">setup</span>() {
+    <span class="comment">// Obtener múltiples servicios</span>
+    <span class="property">this</span>.orm = <span class="function">useService</span>(<span class="string">"orm"</span>);
+    <span class="property">this</span>.action = <span class="function">useService</span>(<span class="string">"action"</span>);
+    <span class="property">this</span>.dialog = <span class="function">useService</span>(<span class="string">"dialog"</span>);
+    <span class="property">this</span>.notification = <span class="function">useService</span>(<span class="string">"notification"</span>);
+    <span class="property">this</span>.router = <span class="function">useService</span>(<span class="string">"router"</span>);
+}
+
+<span class="comment">// Usar ORM para cargar datos</span>
+<span class="keyword">async</span> <span class="function">loadUsers</span>() {
+    <span class="keyword">const</span> users = <span class="keyword">await</span> <span class="property">this</span>.orm.search(<span class="string">'res.users'</span>, [], [<span class="string">'id'</span>, <span class="string">'name'</span>]);
+    <span class="property">this</span>.state.users = users;
+}
+
+<span class="comment">// Mostrar notificación</span>
+<span class="function">showSuccess</span>(mensaje) {
+    <span class="property">this</span>.notification.add(mensaje, {
+        type: <span class="string">'success'</span>,
+        sticky: <span class="keyword">false</span>,
+    });
+}
+
+<span class="comment">// Abrir un formulario</span>
+<span class="function">openForm</span>() {
+    <span class="property">this</span>.action.doAction({
+        type: <span class="string">'ir.actions.act_window'</span>,
+        res_model: <span class="string">'res.partner'</span>,
+        views: [[<span class="keyword">false</span>, <span class="string">'form'</span>]],
+    });
+}
+
+<span class="comment">// Mostrar diálogo de confirmación</span>
+<span class="keyword">async</span> <span class="function">confirmDelete</span>(record) {
+    <span class="keyword">const</span> confirmed = <span class="keyword">await</span> <span class="keyword">new</span> <span class="class">Promise</span>((resolve) => {
+        <span class="property">this</span>.dialog.add(ConfirmationDialog, {
+            title: <span class="string">'¿Eliminar?'</span>,
+            body: <span class="string">'¿Estás seguro de eliminar este registro?'</span>,
+            confirm: () => resolve(<span class="keyword">true</span>),
+            cancel: () => resolve(<span class="keyword">false</span>),
+        });
+    });
+
+    <span class="keyword">if</span> (confirmed) {
+        <span class="keyword">await</span> <span class="property">this</span>.orm.unlink(<span class="string">'mi.modelo'</span>, [record.id]);
+    }
+}</code></pre>
+        </div>
+
+        <div class="hook-card">
+            <h3 style="margin-top: 0; color: #3F51B5;">useBus</h3>
+            <p>Escucha eventos del bus de Odoo. Se limpia automáticamente al desmontar.</p>
+            <pre><code><span class="keyword">import</span> { <span class="function">useBus</span> } <span class="keyword">from</span> <span class="string">"@web/core/utils/hooks"</span>;
+
+<span class="function">setup</span>() {
+    <span class="function">useBus</span>(<span class="property">this</span>.env.bus, <span class="string">'actualizar-datos'</span>, (evento) => {
+        <span class="function">console</span>.log(<span class="string">'Evento recibido:'</span>, evento);
+        <span class="comment">// Recargar datos</span>
+        <span class="property">this</span>.loadData();
+    });
+}
+
+<span class="comment">// Emitir evento (desde otro componente)</span>
+<span class="function">emitirActualizacion</span>(datos) {
+    <span class="property">this</span>.env.bus.trigger(<span class="string">'actualizar-datos'</span>, datos);
+}</code></pre>
+        </div>
+
+        <div class="hook-card">
+            <h3 style="margin-top: 0; color: #3F51B5;">useAutofocus</h3>
+            <p>Hace autofocus automático en elementos con <code>t-ref="autofocus"</code>.</p>
+            <pre><code><span class="keyword">import</span> { <span class="function">useAutofocus</span> } <span class="keyword">from</span> <span class="string">"@web/core/utils/hooks"</span>;
+
+<span class="function">setup</span>() {
+    <span class="property">this</span>.inputRef = <span class="function">useAutofocus</span>();
+}</code></pre>
+            <p><strong>En el template:</strong></p>
+            <pre><code><span class="tag">&lt;input t-ref="autofocus" type="text" placeholder="Recibirá autofocus automático" /&gt;</span></code></pre>
+        </div>
+
+        <div class="hook-card">
+            <h3 style="margin-top: 0; color: #3F51B5;">usePager</h3>
+            <p>Añade paginación a una vista. Ideal para listas largas.</p>
+            <pre><code><span class="keyword">import</span> { <span class="function">usePager</span> } <span class="keyword">from</span> <span class="string">"@web/search/pager_hook"</span>;
+
+<span class="function">setup</span>() {
+    <span class="property">this</span>.state = <span class="function">useState</span>({
+        offset: <span class="property">0</span>,
+        limit: <span class="property">80</span>,
+        total: <span class="property">0</span>,
+    });
+
+    <span class="function">usePager</span>(() => {
+        <span class="keyword">return</span> {
+            offset: <span class="property">this</span>.state.offset,
+            limit: <span class="property">this</span>.state.limit,
+            total: <span class="property">this</span>.state.total,
+            onUpdate: (newState) => {
+                <span class="function">Object</span>.assign(<span class="property">this</span>.state, newState);
+            },
+        };
+    });
+}</code></pre>
+        </div>
+
+        <div class="hook-card">
+            <h3 style="margin-top: 0; color: #3F51B5;">usePosition</h3>
+            <p>Posiciona elementos (tooltips, popovers, dropdowns) relativamente a otros.</p>
+            <pre><code><span class="keyword">import</span> { <span class="function">usePosition</span> } <span class="keyword">from</span> <span class="string">"@web/core/position_hook"</span>;
+
+<span class="function">setup</span>() {
+    <span class="function">usePosition</span>(<span class="property">this</span>.props.targetElement);
+}</code></pre>
+        </div>
+
+        <div class="hook-card">
+            <h3 style="margin-top: 0; color: #3F51B5;">useSpellCheck</h3>
+            <p>Habilita/deshabilita corrección ortográfica en inputs.</p>
+            <pre><code><span class="keyword">import</span> { <span class="function">useSpellCheck</span> } <span class="keyword">from</span> <span class="string">"@web/core/utils/hooks"</span>;
+
+<span class="function">setup</span>() {
+    <span class="comment">// Deshabilitar spellcheck</span>
+    <span class="property">this</span>.noSpellRef = <span class="function">useSpellCheck</span>({ refName: <span class="string">'nospell'</span> });
+}</code></pre>
+        </div>
+
+        <div class="hook-card">
+            <h3 style="margin-top: 0; color: #3F51B5;">useAssets</h3>
+            <p>Carga assets (CSS, JS) dinámicamente cuando se necesita.</p>
+            <pre><code><span class="keyword">import</span> { <span class="function">useAssets</span> } <span class="keyword">from</span> <span class="string">"@web/core/assets"</span>;
+
+<span class="function">setup</span>() {
+    <span class="function">useAssets</span>({
+        js: [<span class="string">'/modulo/static/src/js/extra.js'</span>],
+        css: [<span class="string">'/modulo/static/src/css/extra.css'</span>],
+    });
+}</code></pre>
+        </div>
+
+        <h2>📋 Resumen de Hooks</h2>
+
+        <table>
+            <tr>
+                <th>Hook</th>
+                <th>Categoría</th>
+                <th>Propósito</th>
+                <th>Uso</th>
+            </tr>
+            <tr>
+                <td><code>useState</code></td>
+                <td>Estado</td>
+                <td>Estado reactivo</td>
+                <td>Frecuente</td>
+            </tr>
+            <tr>
+                <td><code>useRef</code></td>
+                <td>DOM</td>
+                <td>Referencias a elementos</td>
+                <td>Frecuente</td>
+            </tr>
+            <tr>
+                <td><code>onMounted</code></td>
+                <td>Ciclo de vida</td>
+                <td>Al montar componente</td>
+                <td>Frecuente</td>
+            </tr>
+            <tr>
+                <td><code>onWillUnmount</code></td>
+                <td>Ciclo de vida</td>
+                <td>Antes de destruir</td>
+                <td>Frecuente</td>
+            </tr>
+            <tr>
+                <td><code>useService</code></td>
+                <td>Odoo</td>
+                <td>Obtener servicio</td>
+                <td>Muy frecuente</td>
+            </tr>
+            <tr>
+                <td><code>useBus</code></td>
+                <td>Eventos</td>
+                <td>Escuchar eventos</td>
+                <td>Frecuente</td>
+            </tr>
+            <tr>
+                <td><code>useAutofocus</code></td>
+                <td>DOM</td>
+                <td>Autofocus input</td>
+                <td>Ocasional</td>
+            </tr>
+            <tr>
+                <td><code>usePager</code></td>
+                <td>UI</td>
+                <td>Paginación</td>
+                <td>Vistas list</td>
+            </tr>
+            <tr>
+                <td><code>usePosition</code></td>
+                <td>UI</td>
+                <td>Posicionamiento</td>
+                <td>Dropdowns/Tooltips</td>
+            </tr>
+            <tr>
+                <td><code>onRendered</code></td>
+                <td>Ciclo de vida</td>
+                <td>Tras renderizado</td>
+                <td>Raro</td>
+            </tr>
+            <tr>
+                <td><code>onWillUpdateProps</code></td>
+                <td>Ciclo de vida</td>
+                <td>Antes de actualizar props</td>
+                <td>Ocasional</td>
+            </tr>
+        </table>
+
+        <div class="info-box">
+            <h3 style="margin-top: 0; color: #2E7D32;">✅ Mejores Prácticas con Hooks</h3>
+            <ul>
+                <li><strong>Un solo setup():</strong> Define todos los hooks en setup(), no en otros métodos</li>
+                <li><strong>Limpieza en onWillUnmount:</strong> Siempre limpia intervalos, event listeners y recursos</li>
+                <li><strong>Usa useService para comunicación:</strong> ORM, action, notification, dialog</li>
+                <li><strong>useBus para comunicación global:</strong> Ideal cuando componentes no son padre-hijo</li>
+                <li><strong>Evita onRendered:</strong> Usalo solo cuando realmente es necesario</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 40px; padding: 30px; background-color: #E1F5FE; border-radius: 8px;">
+            <h3 style="color: #1565C0; margin-top: 0;">🚀 Próximos Pasos</h3>
+            <ul>
+                <li><a href="owl_web_views.html" style="color: #1565C0;">Crear vistas web personalizadas</a></li>
+                <li><a href="owl_backend_views.html" style="color: #1565C0;">Crear vistas backend personalizadas</a></li>
+                <li><a href="owl_examples.html" style="color: #1565C0;">Ver ejemplos completos de código</a></li>
+            </ul>
+        </div>
+
+        <footer style="margin-top: 50px; text-align: center; color: #888; padding-top: 20px; border-top: 1px solid #ddd;">
+            <a href="index.html" style="color: #714B67;">← Volver al Índice</a>
+        </footer>
+    </div>
+</body>
+</html>

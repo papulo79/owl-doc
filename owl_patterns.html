@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patrones Comunes de OWL</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #714B67;
+            border-bottom: 3px solid #714B67;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #5D4037;
+            margin-top: 40px;
+            border-left: 4px solid #5D4037;
+            padding-left: 15px;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: inherit;
+        }
+        .pattern-box {
+            background-color: #E3F2FD;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 5px solid #1976D2;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #714B67;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .keyword { color: #ff79c6; }
+        .string { color: #f1fa8c; }
+        .comment { color: #6272a4; font-style: italic; }
+        .function { color: #50fa7b; }
+        .class { color: #8be9fd; }
+        .property { color: #ffb86c; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Volver al Índice</a>
+
+    <div class="container">
+        <h1>🎨 Patrones Comunes de OWL</h1>
+        <p style="font-size: 1.1em; color: #666;">
+            Patrones reutilizables para resolver problemas comunes en desarrollo de componentes OWL.
+        </p>
+
+        <h2>📤 Patrón 1: Props con Callbacks</h2>
+        <p>Comunicación hijo → padre usando funciones pasadas como props.</p>
+
+        <div class="pattern-box">
+            <pre><code><span class="comment">// Componente Hijo</span>
+<span class="keyword">export class</span> <span class="class">ButtonWithAction</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> props = {
+        label: <span class="class">String</span>,
+        onClick: { type: <span class="class">Function</span>, optional: <span class="keyword">true</span> },
+        variant: { type: <span class="class">String</span>, optional: <span class="keyword">true</span> },
+    };
+
+    <span class="function">handleClick</span>() {
+        <span class="comment">// Ejecutar callback si existe</span>
+        <span class="keyword">if</span> (<span class="property">this</span>.props.onClick) {
+            <span class="property">this</span>.props.onClick();
+        }
+    }
+}
+
+<span class="comment">// Componente Padre</span>
+<span class="keyword">export class</span> <span class="class">ParentComponent</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"parent_template"</span>;
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.count = <span class="function">useState</span>(<span class="property">0</span>);
+    }
+
+    <span class="function">onButtonClick</span>() {
+        <span class="property">this</span>.count++;
+    }
+}</code></pre>
+        </div>
+
+        <h2>🔄 Patrón 2: Computed Getters</h2>
+        <p>Derivar datos del estado sin duplicar lógica.</p>
+
+        <div class="pattern-box">
+            <pre><code><span class="keyword">export class</span> <span class="class">ExpensiveComponent</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> props = {
+        items: <span class="class">Array</span>,
+    };
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.filters = <span class="function">useState</span>({ active: <span class="keyword">true</span>, category: <span class="string">'all'</span> });
+    }
+
+    <span class="comment">// Getters computados - se recalculan automáticamente</span>
+    <span class="keyword">get</span> activeItems() {
+        <span class="keyword">return</span> <span class="property">this</span>.props.items.filter(item => item.active);
+    }
+
+    <span class="keyword">get</span> filteredItems() {
+        <span class="keyword">let</span> result = <span class="property">this</span>.activeItems;
+
+        <span class="keyword">if</span> (<span class="property">this</span>.filters.category !== <span class="string">'all'</span>) {
+            result = result.filter(item => item.category === <span class="property">this</span>.filters.category);
+        }
+
+        <span class="keyword">return</span> result;
+    }
+
+    <span class="keyword">get</span> totalCount() {
+        <span class="keyword">return</span> <span class="property">this</span>.props.items.length;
+    }
+
+    <span class="keyword">get</span> activeCount() {
+        <span class="keyword">return</span> <span class="property">this</span>.activeItems.length;
+    }
+}</code></pre>
+        </div>
+
+        <h2>🗂️ Patrón 3: Memoización con onWillUpdateProps</h2>
+        <p>Evitar cálculos costosos cuando las props no cambian significativamente.</p>
+
+        <div class="pattern-box">
+            <pre><code><span class="keyword">import</span> { <span class="function">onWillUpdateProps</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">ExpensiveList</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            cachedResult: <span class="keyword">null</span>,
+            cachedItems: <span class="keyword">null</span>,
+        });
+
+        <span class="function">onWillUpdateProps</span>((nextProps) => {
+            <span class="comment">// Solo recalcular si items realmente cambiaron</span>
+            <span class="keyword">if</span> (JSON.stringify(nextProps.items) !== JSON.stringify(<span class="property">this</span>.props.items)) {
+                <span class="property">this</span>.state.cachedResult = <span class="property">this</span>.expensiveCalculation(nextProps.items);
+                <span class="property">this</span>.state.cachedItems = nextProps.items;
+            }
+        });
+    }
+
+    <span class="function">expensiveCalculation</span>(items) {
+        <span class="comment">// Cálculo costoso simulado</span>
+        <span class="function">console</span>.log(<span class="string">'Calculando...'</span>);
+        <span class="keyword">return</span> items.map(item => ({
+            ...item,
+            processed: <span class="keyword">true</span>,
+        }));
+    }
+}</code></pre>
+        </div>
+
+        <h2>📦 Patrón 4: Componente Contenedor</h2>
+        <p>Separar lógica de estado de presentación usando el patrón container/presenter.</p>
+
+        <div class="pattern-box">
+            <pre><code><span class="comment">// Container: Maneja estado y lógica</span>
+<span class="keyword">export class</span> <span class="class">TodoContainer</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"patterns.todo_container"</span>;
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.orm = <span class="function">useService</span>(<span class="string">"orm"</span>);
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            todos: [],
+            loading: <span class="keyword">true</span>,
+            error: <span class="keyword">null</span>,
+        });
+    }
+
+    <span class="keyword">async</span> <span class="function">loadTodos</span>() {
+        <span class="keyword">try</span> {
+            <span class="keyword">const</span> todos = <span class="keyword">await</span> <span class="property">this</span>.orm.search(<span class="string">'todo.task'</span>);
+            <span class="property">this</span>.state.todos = todos;
+        } <span class="keyword">catch</span> (error) {
+            <span class="property">this</span>.state.error = error;
+        } <span class="keyword">finally</span> {
+            <span class="property">this</span>.state.loading = <span class="keyword">false</span>;
+        }
+    }
+
+    <span class="function">addTodo</span>(text) {
+        <span class="property">this</span>.state.todos.push({ text, completed: <span class="keyword">false</span> });
+    }
+
+    <span class="function">toggleTodo</span>(id) {
+        <span class="keyword">const</span> todo = <span class="property">this</span>.state.todos.find(t => t.id === id);
+        <span class="keyword">if</span> (todo) todo.completed = !todo.completed;
+    }
+}
+
+<span class="comment">// Presenter: Solo muestra datos</span>
+<span class="keyword">export class</span> <span class="class">TodoPresenter</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"patterns.todo_presenter"</span>;
+
+    <span class="keyword">static</span> props = {
+        todos: <span class="class">Array</span>,
+        loading: <span class="class">Boolean</span>,
+        error: <span class="class">Object</span>,
+        onAdd: { type: <span class="class">Function</span> },
+        onToggle: { type: <span class="class">Function</span> },
+    };
+
+    <span class="keyword">get</span> completedCount() {
+        <span class="keyword">return</span> <span class="property">this</span>.props.todos.filter(t => t.completed).length;
+    }
+}
+
+<span class="comment">// Uso:</span>
+<span class="tag">&lt;TodoContainer /&gt;</span></code></pre>
+        </div>
+
+        <h2>🔌 Patrón 5: Render Condicional con Slots</h2>
+        <p>Componentes flexibles que aceptan contenido personalizado vía slots.</p>
+
+        <div class="pattern-box">
+            <pre><code><span class="keyword">export class</span> <span class="class">FlexibleCard</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"patterns.flexible_card"</span>;
+
+    <span class="keyword">static</span> props = {
+        title: <span class="class">String</span>,
+        showHeader: { type: <span class="class">Boolean</span>, optional: <span class="keyword">true</span> },
+        showFooter: { type: <span class="class">Boolean</span>, optional: <span class="keyword">true</span> },
+    };
+}
+
+<span class="comment">// Template del componente</span>
+<span class="tag">&lt;div class="card"&gt;</span>
+    <span class="tag">&lt;div t-if="props.showHeader" class="card-header"&gt;</span>
+        <span class="tag">&lt;h3&gt;&lt;t t-esc="props.title"/&gt;&lt;/h3&gt;</span>
+        <span class="tag">&lt;t t-slot="header"/&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+
+    <span class="tag">&lt;div class="card-body"&gt;</span>
+        <span class="tag">&lt;t t-slot="default"/&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+
+    <span class="tag">&lt;div t-if="props.showFooter" class="card-footer"&gt;</span>
+        <span class="tag">&lt;t t-slot="footer"/&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="comment">// Uso con slots personalizados</span>
+<span class="tag">&lt;FlexibleCard title="Mi Tarjeta"&gt;</span>
+    <span class="tag">&lt;t t-set-slot="header"&gt;</span>
+        <span class="tag">&lt;h4&gt;Header Personalizado&lt;/h4&gt;</span>
+        <span class="tag">&lt;button&gt;Action&lt;/button&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+
+    <span class="tag">&lt;t t-set-slot="default"&gt;</span>
+        <span class="tag">&lt;p&gt;Contenido personalizado&lt;/p&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+
+    <span class="tag">&lt;t t-set-slot="footer"&gt;</span>
+        <span class="tag">&lt;button&gt;Botón Footer&lt;/button&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+<span class="tag">&lt;/FlexibleCard&gt;</span></code></pre>
+        </div>
+
+        <h2>🌐 Patrón 6: Eventos Globales con useBus</h2>
+        <p>Comunicación entre componentes no relacionados mediante el event bus.</p>
+
+        <div class="pattern-box">
+            <pre><code><span class="comment">// Emisor del evento</span>
+<span class="keyword">export class</span> <span class="class">NotificationEmitter</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="function">setup</span>() {
+        <span class="comment">// this.env.bus está disponible en todos los componentes OWL</span>
+    }
+
+    <span class="function">emitirNotificacion</span>(mensaje, tipo) {
+        <span class="property">this</span>.env.bus.trigger(<span class="string">'notificacion-nueva'</span>, {
+            mensaje,
+            tipo,
+            timestamp: <span class="keyword">new</span> <span class="class">Date</span>(),
+        });
+    }
+}
+
+<span class="comment">// Receptor del evento</span>
+<span class="keyword">export class</span> <span class="class">NotificationReceiver</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"patterns.notification_receiver"</span>;
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            notificaciones: [],
+        });
+
+        <span class="comment">// Escuchar evento global</span>
+        <span class="property">this</span>.env.bus.addEventListener(<span class="string">'notificacion-nueva'</span>, (evento) => {
+            <span class="property">this</span>.state.notificaciones.push(evento.detail);
+        });
+    }
+}</code></pre>
+        </div>
+
+        <h2>🔄 Patrón 7: Estado Compartido con Servicio</h2>
+        <p>Crear un servicio personalizado para compartir estado entre componentes.</p>
+
+        <div class="pattern-box">
+            <pre><code><span class="comment">// En un archivo de servicios (ej: services/estado.js)</span>
+<span class="keyword">export class</span> <span class="class">EstadoCompartidoService</span> {
+    <span class="function">constructor</span>(env) {
+        <span class="property">this</span>.listeners = <span class="keyword">new</span> <span class="class">Set</span>();
+        <span class="property">this</span>.state = {
+            usuarioActual: <span class="keyword">null</span>,
+            notificaciones: [],
+        };
+    }
+
+    <span class="function">getUsuario</span>() {
+        <span class="keyword">return</span> <span class="property">this</span>.state.usuarioActual;
+    }
+
+    <span class="function">setUsuario</span>(usuario) {
+        <span class="property">this</span>.state.usuarioActual = usuario;
+        <span class="property">this</span>.notify(<span class="string">'usuario-cambiado'</span>, usuario);
+    }
+
+    <span class="function">addListener</span>(evento, callback) {
+        <span class="property">this</span>.listeners.add({ evento, callback });
+    }
+
+    <span class="function">removeListener</span>(evento, callback) {
+        <span class="property">this</span>.listeners.forEach(listener => {
+            <span class="keyword">if</span> (listener.evento === evento && listener.callback === callback) {
+                <span class="property">this</span>.listeners.delete(listener);
+            }
+        });
+    }
+
+    <span class="function">notify</span>(evento, data) {
+        <span class="property">this</span>.listeners.forEach(listener => {
+            <span class="keyword">if</span> (listener.evento === evento) {
+                listener.callback(data);
+            }
+        });
+    }
+}
+
+<span class="comment">// En el componente:</span>
+<span class="keyword">export class</span> <span class="class">MiComponente</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.estadoService = <span class="function">useService</span>(<span class="string">'estado_compartido'</span>);
+
+        <span class="comment">// Escuchar cambios</span>
+        <span class="function">onWillUnmount</span>(() => {
+            <span class="property">this</span>.estadoService.removeListener(<span class="string">'usuario-cambiado'</span>, <span class="property">this</span>.handleUsuarioCambiado);
+        });
+
+        <span class="property">this</span>.estadoService.addListener(<span class="string">'usuario-cambiado'</span>, <span class="property">this</span>.handleUsuarioCambiado);
+    }
+
+    <span class="function">handleUsuarioCambiado</span>(usuario) {
+        <span class="comment">// Reactuar al cambio de usuario</span>
+    }
+}</code></pre>
+        </div>
+
+        <h2>📋 Patrón 8: Validación Reactiva</h2>
+        <p>Sistema de validación que se actualiza mientras el usuario escribe.</p>
+
+        <div class="pattern-box">
+            <pre><code><span class="keyword">export class</span> <span class="class">FormularioReactivamente</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> props = {
+        onSubmit: { type: <span class="class">Function</span> },
+    };
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            datos: {
+                email: <span class="string">''</span>,
+                password: <span class="string">''</span>,
+                confirmPassword: <span class="string">''</span>,
+            },
+            errores: {},
+            tocados: {},
+        });
+    }
+
+    <span class="keyword">get</span> validaciones() {
+        <span class="keyword">return</span> {
+            email: [
+                { required: <span class="keyword">true</span>, message: <span class="string">'Email requerido'</span> },
+                { pattern: /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/, message: <span class="string">'Email inválido'</span> },
+            ],
+            password: [
+                { required: <span class="keyword">true</span>, minLength: <span class="property">8</span>, message: <span class="string">'Mínimo 8 caracteres'</span> },
+            ],
+            confirmPassword: [
+                { required: <span class="keyword">true</span>, message: <span class="string">'Confirmar contraseña'</span> },
+            ],
+        };
+    }
+
+    <span class="function">validarCampo</span>(campo) {
+        <span class="keyword">const</span> valor = <span class="property">this</span>.state.datos[campo];
+        <span class="keyword">const</span> reglas = <span class="property">this</span>.validaciones[campo] || [];
+        <span class="keyword">const</span> errores = [];
+
+        <span class="keyword">for</span> (<span class="keyword">const</span> regla <span class="keyword">of</span> reglas) {
+            <span class="keyword">if</span> (regla.required && !valor) {
+                errores.push(regla.message);
+                <span class="keyword">continue</span>;
+            }
+
+            <span class="keyword">if</span> (regla.minLength && valor && valor.length < regla.minLength) {
+                errores.push(regla.message);
+            }
+
+            <span class="keyword">if</span> (regla.pattern && valor && !regla.pattern.test(valor)) {
+                errores.push(regla.message);
+            }
+
+            <span class="keyword">if</span> (campo === <span class="string">'confirmPassword'</span>) {
+                <span class="keyword">if</span> (valor !== <span class="property">this</span>.state.datos.password) {
+                    errores.push(<span class="string">'Las contraseñas no coinciden'</span>);
+                }
+            }
+        }
+
+        <span class="property">this</span>.state.errores[campo] = errores.length > <span class="property">0</span> ? errores : <span class="keyword">null</span>;
+    }
+
+    <span class="function">handleChange</span>(campo, valor) {
+        <span class="property">this</span>.state.datos[campo] = valor;
+        <span class="comment">// Validar inmediatamente si el campo ya fue tocado</span>
+        <span class="keyword">if</span> (<span class="property">this</span>.state.tocados[campo]) {
+            <span class="property">this</span>.validarCampo(campo);
+        }
+    }
+
+    <span class="function">handleBlur</span>(campo) {
+        <span class="property">this</span>.state.tocados[campo] = <span class="keyword">true</span>;
+        <span class="property">this</span>.validarCampo(campo);
+    }
+
+    <span class="keyword">get</span> isValid() {
+        <span class="keyword">return</span> <span class="function">Object</span>.values(<span class="property">this</span>.state.errores).every(errores => errores === <span class="keyword">null</span>);
+    }
+}</code></pre>
+        </div>
+
+        <h2>⚡ Patrón 9: Lazy Loading con Async Componentes</h2>
+        <p>Cargar componentes solo cuando se necesitan para optimizar el inicial render.</p>
+
+        <div class="pattern-box">
+            <pre><code><span class="keyword">import</span> { <span class="function">useAsyncComponent</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">DashboardPage</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"patterns.dashboard_page"</span>;
+
+    <span class="function">setup</span>() {
+        <span class="comment">// Cargar ChartComponent solo cuando se muestra</span>
+        <span class="property">this</span>.ChartComponent = <span class="function">useAsyncComponent</span>(() =>
+            <span class="function">import</span>(<span class="string">'./ChartComponent'</span>)
+        );
+    }
+}
+
+<span class="comment">// Template</span>
+<span class="tag">&lt;div class="dashboard"&gt;</span>
+    <span class="tag">&lt;t t-if="state.mostrarGraficas"&gt;</span>
+        <span class="tag">&lt;ChartComponent /&gt;</span>
+    <span class="tag">&lt;/t&gt;</span>
+    <span class="tag">&lt;!-- Otro contenido --&gt;</span>
+<span class="tag">&lt;/div&gt;</span></code></pre>
+        </div>
+
+        <h2>🗄️ Patrón 10: Persistencia Local</h2>
+        <p>Guardar estado en localStorage con sincronización automática.</p>
+
+        <div class="pattern-box">
+            <pre><code><span class="keyword">import</span> { <span class="function">useState</span>, <span class="function">onMounted</span>, <span class="function">onWillUnmount</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+
+<span class="keyword">export class</span> <span class="class">LocalStorageComponent</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> props = {
+        storageKey: <span class="class">String</span>,
+        defaultValue: { type: <span class="class">Object</span> },
+    };
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.state = <span class="function">useState</span>(<span class="property">this</span>.props.defaultValue);
+
+        <span class="function">onMounted</span>(() => <span class="property">this</span>.loadFromStorage());
+        <span class="function">onWillUnmount</span>(() => <span class="property">this</span>.saveToStorage());
+    }
+
+    <span class="function">loadFromStorage</span>() {
+        <span class="keyword">const</span> saved = <span class="function">localStorage</span>.getItem(<span class="property">this</span>.props.storageKey);
+        <span class="keyword">if</span> (saved) {
+            <span class="keyword">try</span> {
+                <span class="keyword">const</span> parsed = <span class="function">JSON</span>.parse(saved);
+                <span class="function">Object</span>.assign(<span class="property">this</span>.state, parsed);
+            } <span class="keyword">catch</span> (e) {
+                <span class="function">console</span>.warn(<span class="string">'Error al cargar de localStorage'</span>, e);
+            }
+        }
+    }
+
+    <span class="function">saveToStorage</span>() {
+        <span class="function">localStorage</span>.setItem(<span class="property">this</span>.props.storageKey, <span class="function">JSON</span>.stringify(<span class="property">this</span>.state));
+    }
+}</code></pre>
+        </div>
+
+        <footer style="margin-top: 50px; text-align: center; color: #888; padding-top: 20px; border-top: 1px solid #ddd;">
+            <a href="index.html" style="color: #714B67;">← Volver al Índice</a>
+        </footer>
+    </div>
+</body>
+</html>

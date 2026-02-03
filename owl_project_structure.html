@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estructura de Proyecto OWL en Odoo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #714B67;
+            border-bottom: 3px solid #714B67;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #5D4037;
+            margin-top: 40px;
+            border-left: 4px solid #5D4037;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #455A64;
+            margin-top: 25px;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: inherit;
+        }
+        .folder-structure {
+            background-color: #E3F2FD;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 5px solid #1976D2;
+            font-family: 'Courier New', monospace;
+        }
+        .info-box {
+            background-color: #E8F5E9;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 5px solid #4CAF50;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #714B67;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .keyword { color: #ff79c6; }
+        .string { color: #f1fa8c; }
+        .comment { color: #6272a4; font-style: italic; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Volver al Índice</a>
+
+    <div class="container">
+        <h1>📦 Estructura de Proyecto OWL en Odoo</h1>
+        <p style="font-size: 1.1em; color: #666;">
+            Estructura recomendada de archivos para un módulo Odoo con componentes OWL.
+        </p>
+
+        <h2>🌲 Estructura Completa del Módulo</h2>
+
+        <div class="folder-structure">
+            <pre><code>mi_modulo/
+│
+├── <span class="comment">__init__.py</span>
+│
+├── <span class="comment">__manifest__.py</span>
+│
+├── <span class="comment">security/</span>
+│   ├── <span class="string">ir.model.access.csv</span>
+│   └── <span class="string">ir.rule.csv</span>
+│
+├── <span class="comment">models/</span>
+│   ├── <span class="string">__init__.py</span>
+│   └── <span class="string">mi_modelo.py</span>
+│
+├── <span class="comment">views/</span>
+│   ├── <span class="string">mi_modulo_views.xml</span>
+│   ├── <span class="string">mi_modulo_menu.xml</span>
+│   └── <span class="string">assets.xml</span>
+│
+├── <span class="comment">static/</span>
+│   └── <span class="string">src/</span>
+│       │
+│       ├── <span class="comment">js/</span>
+│       │   ├── <span class="string">owl_app.js</span>
+│       │   ├── <span class="comment">components/</span>
+│       │   │   ├── <span class="string">dashboard_widget.js</span>
+│       │   │   ├── <span class="string">todo_list.js</span>
+│       │   │   └── <span class="string">card.js</span>
+│       │   ├── <span class="comment">views/</span>
+│       │   │   ├── <span class="string">collapsible_list_view.js</span>
+│       │   │   └── <span class="string">custom_form_view.js</span>
+│       │   ├── <span class="comment">widgets/</span>
+│       │   │   ├── <span class="string">color_picker_field.js</span>
+│       │   │   └── <span class="string">search_field.js</span>
+│       │   └── <span class="comment">utils/</span>
+│       │       └── <span class="string">helpers.js</span>
+│       │
+│       ├── <span class="comment">xml/</span>
+│       │   ├── <span class="comment">components/</span>
+│       │   │   ├── <span class="string">dashboard_widget.xml</span>
+│       │   │   ├── <span class="string">todo_list.xml</span>
+│       │   │   └── <span class="string">card.xml</span>
+│       │   ├── <span class="comment">views/</span>
+│       │   │   ├── <span class="string">collapsible_list_view.xml</span>
+│       │   │   └── <span class="string">custom_form_view.xml</span>
+│       │   └── <span class="comment">widgets/</span>
+│       │       ├── <span class="string">color_picker_field.xml</span>
+│       │       └── <span class="string">search_field.xml</span>
+│       │
+│       ├── <span class="comment">scss/</span>
+│       │   ├── <span class="string">variables.scss</span>
+│       │   └── <span class="string">components.scss</span>
+│       │
+│       └── <span class="comment">img/</span>
+│           └── <span class="string">logo.png</span>
+│
+├── <span class="comment">controllers/</span>
+│   ├── <span class="string">main.py</span>
+│   └── <span class="string">api_controller.py</span>
+│
+├── <span class="comment">services/</span>
+│   └── <span class="string">estado_compartido.py</span>
+│
+└── <span class="comment">demo/</span>
+    └── <span class="string">mi_modulo_demo.xml</span></code></pre>
+        </div>
+
+        <h2>⚙️ __manifest__.py Completo</h2>
+
+        <pre><code>{
+    <span class="string">'name'</span>: <span class="string">'Mi Módulo OWL'</span>,
+    <span class="string">'version'</span>: <span class="string">'1.0.0'</span>,
+    <span class="string">'category'</span>: <span class="string">'Tools'</span>,
+    <span class="string">'summary'</span>: <span class="string">'Módulo con componentes OWL para frontend y backend'</span>,
+    <span class="string">'description'</span>: <span class="string">"""
+        Módulo que implementa:
+        - Componentes OWL reutilizables
+        - Vistas personalizadas de backend
+        - Widgets para el website
+        - Field widgets personalizados
+    """</span>,
+    <span class="string">'author'</span>: <span class="string">'Tu Nombre'</span>,
+    <span class="string">'website'</span>: <span class="string">'https://tudominio.com'</span>,
+    <span class="string">'license'</span>: <span class="string">'LGPL-3'</span>,
+
+    <span class="comment"># Dependencias del módulo</span>
+    <span class="string">'depends'</span>: [
+        <span class="string">'base'</span>,
+        <span class="string">'web'</span>,
+        <span class="string">'website'</span>,
+    ],
+
+    <span class="comment"># Archivos de datos (XML)</span>
+    <span class="string">'data'</span>: [
+        <span class="string">'views/mi_modulo_views.xml'</span>,
+        <span class="string">'views/mi_modulo_menu.xml'</span>,
+        <span class="string">'security/ir.model.access.csv'</span>,
+        <span class="string">'security/ir.rule.csv'</span>,
+        <span class="string">'demo/mi_modulo_demo.xml'</span>,
+    ],
+
+    <span class="comment"># Assets de backend (admin)</span>
+    <span class="string">'assets'</span>: {
+        <span class="string">'web.assets_backend'</span>: [
+            <span class="comment"># JS principal</span>
+            <span class="string">'mi_modulo/static/src/js/owl_app.js'</span>,
+
+            <span class="comment"># Componentes</span>
+            <span class="string">'mi_modulo/static/src/js/components/dashboard_widget.js'</span>,
+            <span class="string">'mi_modulo/static/src/js/components/todo_list.js'</span>,
+            <span class="string">'mi_modulo/static/src/js/components/card.js'</span>,
+
+            <span class="comment"># Vistas personalizadas</span>
+            <span class="string">'mi_modulo/static/src/js/views/collapsible_list_view.js'</span>,
+            <span class="string">'mi_modulo/static/src/js/views/custom_form_view.js'</span>,
+
+            <span class="comment"># Field widgets</span>
+            <span class="string">'mi_modulo/static/src/js/widgets/color_picker_field.js'</span>,
+            <span class="string">'mi_modulo/static/src/js/widgets/search_field.js'</span>,
+
+            <span class="comment"># Templates XML</span>
+            <span class="string">'mi_modulo/static/src/xml/components/dashboard_widget.xml'</span>,
+            <span class="string">'mi_modulo/static/src/xml/components/todo_list.xml'</span>,
+            <span class="string">'mi_modulo/static/src/xml/components/card.xml'</span>,
+            <span class="string">'mi_modulo/static/src/xml/views/collapsible_list_view.xml'</span>,
+            <span class="string">'mi_modulo/static/src/xml/views/custom_form_view.xml'</span>,
+            <span class="string">'mi_modulo/static/src/xml/widgets/color_picker_field.xml'</span>,
+            <span class="string">'mi_modulo/static/src/xml/widgets/search_field.xml'</span>,
+
+            <span class="comment"># Estilos SCSS</span>
+            <span class="string">'mi_modulo/static/src/scss/variables.scss'</span>,
+            <span class="string">'mi_modulo/static/src/scss/components.scss'</span>,
+        ],
+
+        <span class="comment"># Assets de frontend (website)</span>
+        <span class="string">'web.assets_frontend'</span>: [
+            <span class="string">'mi_modulo/static/src/js/components/card.js'</span>,
+            <span class="string">'mi_modulo/static/src/js/components/todo_list.js'</span>,
+            <span class="string">'mi_modulo/static/src/xml/components/card.xml'</span>,
+            <span class="string">'mi_modulo/static/src/xml/components/todo_list.xml'</span>,
+            <span class="string">'mi_modulo/static/src/scss/components.scss'</span>,
+        ],
+    },
+
+    <span class="comment"># Controladores HTTP</span>
+    <span class="string">'http'</span>: [
+        <span class="comment"># Route para dashboard público</span>
+        {
+            <span class="string">'route'</span>: <span class="string">'/mi-dashboard'</span>,
+            <span class="string">'auth'</span>: <span class="string">'public'</span>,
+            <span class="string">'type'</span>: <span class="string">'http'</span>,
+            <span class="string">'website'</span>: <span class="keyword">True</span>,
+            <span class="string">'csrf'</span>: <span class="keyword">False</span>,
+            <span class="string">'methods'</span>: [<span class="string">'GET'</span>],
+            <span class="string">'controller'</span>: <span class="string">'mi_modulo.controllers.main:dashboard_public'</span>,
+        },
+
+        <span class="comment"># API endpoint para datos</span>
+        {
+            <span class="string">'route'</span>: <span class="string">'/api/datos/<string:model>></string>,
+            <span class="string">'auth'</span>: <span class="string">'user'</span>,
+            <span class="string">'type'</span>: <span class="string">'json'</span>,
+            <span class="string">'methods'</span>: [<span class="string">'GET'</span>, <span class="string">'POST'</span>],
+            <span class="string">'controller'</span>: <span class="string">'mi_modulo.controllers.api_controller:get_api_data'</span>,
+        },
+
+        <span class="comment"># Endpoint para formularios</span>
+        {
+            <span class="string">'route'</span>: <span class="string">'/mi-modulo/submit'</span>,
+            <span class="string">'auth'</span>: <span class="string">'public'</span>,
+            <span class="string">'type'</span>: <span class="string">'json'</span>,
+            <span class="string">'methods'</span>: [<span class="string">'POST'</span>],
+            <span class="string">'controller'</span>: <span class="string">'mi_modulo.controllers.api_controller:submit_form'</span>,
+            <span class="string">'csrf'</span>: <span class="keyword">False</span>,
+        },
+    ],
+}</code></pre>
+
+        <h2>📝 Ejemplo de Archivo JS Principal</h2>
+
+        <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="function">registry</span> } <span class="keyword">from</span> <span class="string">"@web/core/registry"</span>;
+
+<span class="comment">// Importar componentes</span>
+<span class="keyword">import</span> { <span class="class">DashboardWidget</span> } <span class="keyword">from</span> <span class="string">'./components/dashboard_widget'</span>;
+<span class="keyword">import</span> { <span class="class">TodoList</span> } <span class="keyword">from</span> <span class="string">'./components/todo_list'</span>;
+<span class="keyword">import</span> { <span class="class">CollapsibleListView</span> } <span class="keyword">from</span> <span class="string">'./views/collapsible_list_view'</span>;
+<span class="keyword">import</span> { <span class="class">ColorPickerField</span> } <span class="keyword">from</span> <span class="string">'./widgets/color_picker_field'</span>;
+
+<span class="comment">// Registrar componentes en el registry</span>
+<span class="function">registry</span>.category(<span class="string">"web.widgets"</span>).add(<span class="string">"DashboardWidget"</span>, <span class="class">DashboardWidget</span>);
+<span class="function">registry</span>.category(<span class="string">"website_widgets"</span>).add(<span class="string">"TodoList"</span>, <span class="class">TodoList</span>);
+<span class="function">registry</span>.category(<span class="string">"views"</span>).add(<span class="string">"collapsible_list"</span>, {
+    type: <span class="string">"collapsible_list"</span>,
+    display_name: <span class="string">"Lista Colapsable"</span>,
+    Component: <span class="class">CollapsibleListView</span>,
+});
+<span class="function">registry</span>.category(<span class="string">"fields"</span>).add(<span class="string">"color_picker"</span>, <span class="class">ColorPickerField</span>);
+
+<span class="comment">// Exportar para uso externo si es necesario</span>
+<span class="keyword">export</span> {
+    <span class="class">DashboardWidget</span>,
+    <span class="class">TodoList</span>,
+    <span class="class">CollapsibleListView</span>,
+    <span class="class">ColorPickerField</span>,
+};</code></pre>
+
+        <h2>📄 Ejemplo de assets.xml</h2>
+
+        <pre><code><span class="comment">&lt;!-- views/assets.xml --&gt;</span>
+<span class="tag">&lt;odoo&gt;</span>
+    <span class="tag">&lt;template id="assets_backend" inherit_id="web.assets_backend"&gt;</span>
+        <span class="tag">&lt;xpath expr="." position="inside"&gt;</span>
+            <span class="comment">&lt;!-- JavaScript --&gt;</span>
+            <span class="tag">&lt;script type="text/javascript" src="/mi_modulo/static/src/js/owl_app.js"/&gt;</span>
+
+            <span class="comment">&lt;!-- Componentes --&gt;</span>
+            <span class="tag">&lt;script type="text/javascript" src="/mi_modulo/static/src/js/components/dashboard_widget.js"/&gt;</span>
+            <span class="tag">&lt;script type="text/javascript" src="/mi_modulo/static/src/js/components/todo_list.js"/&gt;</span>
+
+            <span class="comment">&lt;!-- Vistas --&gt;</span>
+            <span class="tag">&lt;script type="text/javascript" src="/mi_modulo/static/src/js/views/collapsible_list_view.js"/&gt;</span>
+
+            <span class="comment">&lt;!-- Widgets --&gt;</span>
+            <span class="tag">&lt;script type="text/javascript" src="/mi_modulo/static/src/js/widgets/color_picker_field.js"/&gt;</span>
+
+            <span class="comment">&lt;!-- Templates --&gt;</span>
+            <span class="tag">&lt;script type="text/xml" src="/mi_modulo/static/src/xml/components/dashboard_widget.xml"/&gt;</span>
+            <span class="tag">&lt;script type="text/xml" src="/mi_modulo/static/src/xml/views/collapsible_list_view.xml"/&gt;</span>
+            <span class="tag">&lt;script type="text/xml" src="/mi_modulo/static/src/xml/widgets/color_picker_field.xml"/&gt;</span>
+
+            <span class="comment">&lt;!-- Estilos --&gt;</span>
+            <span class="tag">&lt;link rel="stylesheet" href="/mi_modulo/static/src/scss/components.css"/&gt;</span>
+        <span class="tag">&lt;/xpath&gt;</span>
+    <span class="tag">&lt;/template&gt;</span>
+<span class="tag">&lt;/odoo&gt;</span></code></pre>
+
+        <div class="info-box">
+            <h3 style="margin-top: 0; color: #2E7D32;">✅ Buenas Prácticas de Estructura</h3>
+            <ul>
+                <li><strong>Convención de nombres:</strong> camelCase para componentes, snake_case para archivos</li>
+                <li><strong>Separación de concerns:</strong> Agrupa componentes lógicos juntos</li>
+                <li><strong>Jerarquía de carpetas:</strong> components/, views/, widgets/ para JS y XML</li>
+                <li><strong>Assets organizados:</strong> Backend en web.assets_backend, Frontend en web.assets_frontend</li>
+                <li><strong>@odoo-module:</strong> Requerido al inicio de todos los archivos JS OWL</li>
+                <li><strong>Registry:</strong> Registra componentes en el archivo principal</li>
+            </ul>
+        </div>
+
+        <footer style="margin-top: 50px; text-align: center; color: #888; padding-top: 20px; border-top: 1px solid #ddd;">
+            <a href="index.html" style="color: #714B67;">← Volver al Índice</a>
+        </footer>
+    </div>
+</body>
+</html>

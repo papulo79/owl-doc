@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vistas Backend Personalizadas en OWL</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #714B67;
+            border-bottom: 3px solid #714B67;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #5D4037;
+            margin-top: 40px;
+            border-left: 4px solid #5D4037;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #455A64;
+            margin-top: 25px;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: inherit;
+        }
+        .view-box {
+            background-color: #E3F2FD;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 5px solid #1976D2;
+        }
+        .warning-box {
+            background-color: #FFF3E0;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 5px solid #FF9800;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #714B67;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .keyword { color: #ff79c6; }
+        .string { color: #f1fa8c; }
+        .comment { color: #6272a4; font-style: italic; }
+        .function { color: #50fa7b; }
+        .class { color: #8be9fd; }
+        .property { color: #ffb86c; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Volver al Índice</a>
+
+    <div class="container">
+        <h1>🖥️ Vistas Backend Personalizadas (Admin)</h1>
+        <p style="font-size: 1.1em; color: #666;">
+            Guía completa para crear custom views, field widgets y extender vistas existentes en el backend de Odoo usando OWL.
+        </p>
+
+        <div class="view-box">
+            <h3 style="margin-top: 0; color: #1976D2;">📌 Tipos de Vistas Backend</h3>
+            <ul>
+                <li><strong>Custom Views:</strong> Nuevos tipos de vistas completamente personalizados</li>
+                <li><strong>Field Widgets:</strong> Widgets personalizados para campos específicos</li>
+                <li><strong>View Extensions:</strong> Extender vistas existentes (form, list, kanban)</li>
+                <li><strong>Controller Extensions:</strong> Extender controladores para añadir lógica</li>
+            </ul>
+        </div>
+
+        <h2>🏗️ Vista Personalizada Completa</h2>
+
+        <p>Crear un nuevo tipo de vista con su propio renderer y controller.</p>
+
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+<span class="keyword">import</span> { <span class="function">useService</span> } <span class="keyword">from</span> <span class="string">"@web/core/utils/hooks"</span>;
+<span class="keyword">import</span> { <span class="function">registry</span> } <span class="keyword">from</span> <span class="string">"@web/core/registry"</span>;
+
+<span class="keyword">export class</span> <span class="class">CollapsibleListView</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"custom_view.collapsible_list_template"</span>;
+
+    <span class="keyword">static</span> props = {
+        ArchInfo: <span class="class">Object</span>,
+        Model: <span class="class">Object</span>,
+        record: { type: <span class="class">Object</span>, optional: <span class="keyword">true</span> },
+    };
+
+    <span class="function">setup</span>() {
+        <span class="property">this</span>.orm = <span class="function">useService</span>(<span class="string">"orm"</span>);
+        <span class="property">this</span>.dialog = <span class="function">useService</span>(<span class="string">"dialog"</span>);
+
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            expandedGroups: <span class="keyword">new</span> <span class="class">Set</span>(),
+            expandedRecords: <span class="keyword">new</span> <span class="class">Set</span>(),
+            selectedRecords: <span class="keyword">new</span> <span class="class">Set</span>(),
+        });
+    }
+
+    <span class="keyword">get</span> groups() {
+        <span class="keyword">return</span> <span class="property">this</span>.props.Model.data.groups;
+    }
+
+    <span class="function">toggleGroup</span>(group) {
+        <span class="keyword">const</span> groupId = group.id || group.toString();
+        <span class="keyword">if</span> (<span class="property">this</span>.state.expandedGroups.has(groupId)) {
+            <span class="property">this</span>.state.expandedGroups.delete(groupId);
+        } <span class="keyword">else</span> {
+            <span class="property">this</span>.state.expandedGroups.add(groupId);
+        }
+    }
+
+    <span class="function">isGroupExpanded</span>(group) {
+        <span class="keyword">const</span> groupId = group.id || group.toString();
+        <span class="keyword">return</span> <span class="property">this</span>.state.expandedGroups.has(groupId);
+    }
+
+    <span class="function">toggleRecord</span>(record) {
+        <span class="keyword">const</span> recordId = record.id;
+        <span class="keyword">if</span> (<span class="property">this</span>.state.expandedRecords.has(recordId)) {
+            <span class="property">this</span>.state.expandedRecords.delete(recordId);
+        } <span class="keyword">else</span> {
+            <span class="property">this</span>.state.expandedRecords.add(recordId);
+        }
+    }
+
+    <span class="function">openRecord</span>(record) {
+        <span class="property">this</span>.props.Model.openRecord(record.id);
+    }
+}
+
+<span class="comment">// Registrar la vista en el registry</span>
+<span class="function">registry</span>.category(<span class="string">"views"</span>).add(<span class="string">"collapsible_list"</span>, {
+    type: <span class="string">"collapsible_list"</span>,
+    display_name: <span class="string">"Lista Colapsable"</span>,
+    icon: <span class="string">"fa-list"</span>,
+    isMobileFriendly: <span class="keyword">true</span>,
+    Component: <span class="class">CollapsibleListView</span>,
+    Renderer: <span class="class">CollapsibleListView</span>,
+    Controller: <span class="class">CollapsibleListView</span>,
+    props: (genericProps, view, config) => {
+        <span class="keyword">return</span> {
+            ...genericProps,
+            ArchInfo: view.archInfo,
+            Model: view.model,
+        };
+    },
+});</code></pre>
+        </div>
+
+        <h2>🎨 Field Widget Personalizado</h2>
+
+        <p>Crear un widget para un campo específico de Odoo (ej: selector de color, mapa, etc.)</p>
+
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">Component</span>, <span class="function">useState</span> } <span class="keyword">from</span> <span class="string">"@odoo/owl"</span>;
+<span class="keyword">import</span> { <span class="function">registry</span> } <span class="keyword">from</span> <span class="string">"@web/core/registry"</span>;
+<span class="keyword">import</span> { <span class="function">standardFieldProps</span> } <span class="keyword">from</span> <span class="string">"@web/views/fields/standard_field_props"</span>;
+
+<span class="keyword">export class</span> <span class="class">ColorPickerField</span> <span class="keyword">extends</span> <span class="class">Component</span> {
+    <span class="keyword">static</span> template = <span class="string">"custom_field.color_picker_template"</span>;
+
+    <span class="keyword">static</span> props = {
+        ...<span class="function">standardFieldProps</span>,
+        colors: { type: <span class="class">Array</span>, optional: <span class="keyword">true</span> },
+    };
+
+    <span class="function">setup</span>() {
+        <span class="keyword">const</span> defaultColors = [
+            <span class="string">'#FF0000'</span>, <span class="string">'#00FF00'</span>, <span class="string">'#0000FF'</span>, <span class="string">'#FFFF00'</span>,
+            <span class="string">'#FF00FF'</span>, <span class="string">'#00FFFF'</span>, <span class="string">'#FFA500'</span>, <span class="string">'#800080'</span>
+        ];
+
+        <span class="property">this</span>.state = <span class="function">useState</span>({
+            selectedColor: <span class="property">this</span>.props.value || defaultColors[<span class="property">0</span>],
+            showPicker: <span class="keyword">false</span>,
+        });
+    }
+
+    <span class="keyword">get</span> availableColors() {
+        <span class="keyword">return</span> <span class="property">this</span>.props.colors || [
+            <span class="string">'#FF0000'</span>, <span class="string">'#00FF00'</span>, <span class="string">'#0000FF'</span>, <span class="string">'#FFFF00'</span>,
+            <span class="string">'#FF00FF'</span>, <span class="string">'#00FFFF'</span>, <span class="string">'#FFA500'</span>, <span class="string">'#800080'</span>,
+            <span class="string">'#FFC0CB'</span>, <span class="string">'#A52A2A'</span>, <span class="string">'#808080'</span>, <span class="string">'#FFFFFF'</span>
+        ];
+    }
+
+    <span class="function">selectColor</span>(color) {
+        <span class="property">this</span>.state.selectedColor = color;
+        <span class="property">this</span>.update(color);
+        <span class="property">this</span>.state.showPicker = <span class="keyword">false</span>;
+    }
+
+    <span class="function">togglePicker</span>() {
+        <span class="property">this</span>.state.showPicker = !<span class="property">this</span>.state.showPicker;
+    }
+
+    <span class="function">update</span>(value) {
+        <span class="property">this</span>.props.update(value);
+    }
+}
+
+<span class="class">ColorPickerField</span>.template = <span class="string">"custom_field.color_picker_template"</span>;
+<span class="class">ColorPickerField</span>.displayName = <span class="string">"Color Picker"</span>;
+<span class="class">ColorPickerField</span>.supportedTypes = [<span class="string">"char"</span>, <span class="string">"text"</span>];
+<span class="class">ColorPickerField</span>.extractProps = ({ attrs, field }) => {
+    <span class="keyword">return</span> {
+        colors: attrs.colors || <span class="keyword">null</span>,
+    };
+};
+
+<span class="function">registry</span>.category(<span class="string">"fields"</span>).add(<span class="string">"color_picker"</span>, <span class="class">ColorPickerField</span>);</code></pre>
+        </div>
+
+        <h2>📋 Definir Vista en XML</h2>
+
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <pre><code><span class="comment">&lt;!-- views/custom_views.xml --&gt;</span>
+<span class="tag">&lt;odoo&gt;</span>
+    <span class="comment">&lt;!-- Vista con el widget de color picker --&gt;</span>
+    <span class="tag">&lt;record id="view_mi_modelo_form" model="ir.ui.view"&gt;</span>
+        <span class="tag">&lt;field name="name"&gt;mi.modelo.form&lt;/field&gt;</span>
+        <span class="tag">&lt;field name="model"&gt;mi.modelo&lt;/field&gt;</span>
+        <span class="tag">&lt;field name="type"&gt;form&lt;/field&gt;</span>
+        <span class="tag">&lt;field name="arch" type="xml"&gt;</span>
+            <span class="tag">&lt;form&gt;</span>
+                <span class="tag">&lt;sheet&gt;</span>
+                    <span class="tag">&lt;group&gt;</span>
+                        <span class="tag">&lt;field name="name"/&gt;</span>
+                        <span class="tag">&lt;field name="color" widget="color_picker"
+                                colors="['#FF0000', '#00FF00', '#0000FF']"/&gt;</span>
+                        <span class="tag">&lt;field name="descripcion"/&gt;</span>
+                    <span class="tag">&lt;/group&gt;</span>
+                <span class="tag">&lt;/sheet&gt;</span>
+            <span class="tag">&lt;/form&gt;</span>
+        <span class="tag">&lt;/field&gt;</span>
+    <span class="tag">&lt;/record&gt;</span>
+
+    <span class="comment">&lt;!-- Vista con tipo personalizado --&gt;</span>
+    <span class="tag">&lt;record id="action_mi_modelo" model="ir.actions.act_window"&gt;</span>
+        <span class="tag">&lt;field name="name"&gt;Mi Modelo (Lista Colapsable)&lt;/field&gt;</span>
+        <span class="tag">&lt;field name="res_model"&gt;mi.modelo&lt;/field&gt;</span>
+        <span class="tag">&lt;field name="view_mode"&gt;collapsible_list,form&lt;/field&gt;</span>
+        <span class="tag">&lt;field name="domain"&gt;[]&lt;/field&gt;</span>
+        <span class="tag">&lt;field name="context"&gt;{}&lt;/field&gt;</span>
+    <span class="tag">&lt;/record&gt;</span>
+<span class="tag">&lt;/odoo&gt;</span></code></pre>
+        </div>
+
+        <h2>🔧 Extender Vista de Form Existente</h2>
+
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <pre><code><span class="comment">/** @odoo-module **/</span>
+<span class="keyword">import</span> { <span class="class">FormController</span> } <span class="keyword">from</span> <span class="string">"@web/views/form/form_controller"</span>;
+<span class="keyword">import</span> { <span class="function">registry</span> } <span class="keyword">from</span> <span class="string">"@web/core/registry"</span>;
+
+<span class="keyword">export class</span> <span class="class">CustomFormController</span> <span class="keyword">extends</span> <span class="class">FormController</span> {
+    <span class="function">setup</span>() {
+        <span class="keyword">super</span>.setup();
+        <span class="property">this</span>.notification = <span class="function">useService</span>(<span class="string">"notification"</span>);
+        <span class="property">this</span>.dialog = <span class="function">useService</span>(<span class="string">"dialog"</span>);
+    }
+
+    <span class="keyword">async</span> <span class="function">saveButtonClicked</span>(params) {
+        <span class="keyword">const</span> result = <span class="keyword">await</span> <span class="keyword">super</span>.saveButtonClicked(params);
+
+        <span class="keyword">if</span> (result) {
+            <span class="property">this</span>.showSuccessNotification();
+        }
+
+        <span class="keyword">return</span> result;
+    }
+
+    <span class="function">showSuccessNotification</span>() {
+        <span class="property">this</span>.notification.add(<span class="string">'Registro guardado correctamente'</span>, {
+            type: <span class="string">'success'</span>,
+            title: <span class="string">'Éxito'</span>,
+        });
+    }
+}
+
+<span class="comment">// Reemplazar la vista de form estándar</span>
+<span class="function">registry</span>.category(<span class="string">"views"</span>).add(<span class="string">"custom_form"</span>, {
+    ...<span class="class">FormView</span>,
+    display_name: <span class="string">"Formulario Personalizado"</span>,
+    Controller: <span class="class">CustomFormController</span>,
+});</code></pre>
+        </div>
+
+        <div class="warning-box">
+            <h3 style="margin-top: 0; color: #FF9800;">⚠️ Puntos Clave para Backend</h3>
+            <ul>
+                <li><strong>Registry category:</strong> "views" para custom views, "fields" para widgets</li>
+                <li><strong>Props del componente:</strong> ArchInfo y Model son proporcionados por el sistema</li>
+                <li><strong>standardFieldProps:</strong> Incluye value, update, readonly, required</li>
+                <li><strong>ArchParser:</strong> Opcional, para parsear la definición XML de la vista</li>
+                <li><strong>Controller vs Renderer:</strong> Controller maneja acciones, Renderer muestra UI</li>
+            </ul>
+        </div>
+
+        <h2>📦 Estructura de Archivos Backend</h2>
+
+        <pre><code><span class="comment">/</span>mi_modulo/
+├── <span class="keyword">static</span>/
+│   └── <span class="keyword">src</span>/
+│       ├── <span class="keyword">views</span>/
+│       │   ├── <span class="function">custom_view</span>.js
+│       │   ├── <span class="function">custom_view</span>.xml
+│       │   └── <span class="function">custom_view_arch_parser</span>.js
+│       └── <span class="keyword">widgets</span>/
+│           ├── <span class="function">color_picker_field</span>.js
+│           └── <span class="function">color_picker_field</span>.xml
+├── <span class="keyword">views</span>/
+│   └── <span class="function">custom_views</span>.xml
+└── <span class="function">__manifest__</span>.py</code></pre>
+
+        <h2>⚙️ __manifest__.py Backend</h2>
+
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <pre><code>{
+    <span class="string">'name'</span>: <span class="string">'Vistas Backend Personalizadas'</span>,
+    <span class="string">'version'</span>: <span class="string">'1.0.0'</span>,
+    <span class="string">'depends'</span>: [<span class="string">'web'</span>, <span class="string">'base'</span>],
+    <span class="string">'data'</span>: [
+        <span class="string">'views/custom_views.xml'</span>,
+    ],
+    <span class="string">'assets'</span>: {
+        <span class="string">'web.assets_backend'</span>: [
+            <span class="string">'mi_modulo/static/src/views/custom_view.js'</span>,
+            <span class="string">'mi_modulo/static/src/views/custom_view.xml'</span>,
+            <span class="string">'mi_modulo/static/src/widgets/color_picker_field.js'</span>,
+            <span class="string">'mi_modulo/static/src/widgets/color_picker_field.xml'</span>,
+        ],
+    },
+}</code></pre>
+        </div>
+
+        <div class="view-box">
+            <h3 style="margin-top: 0; color: #1976D2;">✅ Checklist para Vistas Backend</h3>
+            <ul>
+                <li>Componente decorado con <code>@odoo-module</code></li>
+                <li>Template XML definido</li>
+                <li>Registro en <code>registry.category("views")</code> o <code>registry.category("fields")</code></li>
+                <li>Definición de vista XML creada en <code>views/</code></li>
+                <li>Action de ventana creada para la vista</li>
+                <li>Assets en <code>web.assets_backend</code></li>
+                <li><code>ArchParser</code> implementado si es custom view</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 40px; padding: 30px; background-color: #E1F5FE; border-radius: 8px;">
+            <h3 style="color: #1565C0; margin-top: 0;">🚀 Próximos Pasos</h3>
+            <ul>
+                <li><a href="owl_examples.html" style="color: #1565C0;">Ver ejemplos completos de código</a></li>
+                <li><a href="owl_patterns.html" style="color: #1565C0;">Estudiar patrones comunes</a></li>
+                <li><a href="owl_project_structure.html" style="color: #1565C0;">Ver estructura de proyecto</a></li>
+            </ul>
+        </div>
+
+        <footer style="margin-top: 50px; text-align: center; color: #888; padding-top: 20px; border-top: 1px solid #ddd;">
+            <a href="index.html" style="color: #714B67;">← Volver al Índice</a>
+        </footer>
+    </div>
+</body>
+</html>

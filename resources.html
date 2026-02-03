@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursos y Referencias de OWL</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #714B67;
+            border-bottom: 3px solid #714B67;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #5D4037;
+            margin-top: 40px;
+            border-left: 4px solid #5D4037;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #455A64;
+            margin-top: 25px;
+        }
+        .resource-card {
+            background-color: #E8F5E9;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #4CAF50;
+        }
+        .link-list {
+            list-style: none;
+            padding: 0;
+        }
+        .link-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .link-list li:last-child {
+            border-bottom: none;
+        }
+        .link-list a {
+            color: #1565C0;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+        .link-list a:hover {
+            text-decoration: underline;
+            color: #0D47A1;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #714B67;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #714B67;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Volver al Índice</a>
+
+    <div class="container">
+        <h1>🔗 Recursos y Referencias de OWL</h1>
+        <p style="font-size: 1.1em; color: #666;">
+            Documentación oficial, herramientas, tutoriales y comunidad de OWL (Odoo Web Library).
+        </p>
+
+        <h2>📚 Documentación Oficial</h2>
+
+        <div class="resource-card">
+            <h3 style="margin-top: 0; color: #2E7D32;">Repositorio Oficial</h3>
+            <p>Documentación completa y código fuente de OWL.</p>
+            <table>
+                <tr>
+                    <th>Recurso</th>
+                    <th>Descripción</th>
+                    <th>URL</th>
+                </tr>
+                <tr>
+                    <td>GitHub OWL</td>
+                    <td>Repositorio oficial, documentación, ejemplos</td>
+                    <td><a href="https://github.com/odoo/owl" target="_blank">github.com/odoo/owl</a></td>
+                </tr>
+                <tr>
+                    <td>Odoo Documentation</td>
+                    <td>Tutorial oficial de OWL en Odoo 18</td>
+                    <td><a href="https://www.odoo.com/documentation/18.0/developer/tutorials/discover_js_framework/" target="_blank">Odoo Docs</a></td>
+                </tr>
+                <tr>
+                    <td>Owl Playground</td>
+                    <td>Entorno online para experimentar con OWL</td>
+                    <td><a href="https://odoo.github.io/owl/playground/" target="_blank">Owl Playground</a></td>
+                </tr>
+            </table>
+        </div>
+
+        <h2>🎯 Tutorial Oficial de Odoo</h2>
+
+        <div class="resource-card">
+            <h3 style="margin-top: 0; color: #2E7D32;">Capítulos del Tutorial</h3>
+            <ul>
+                <li><strong>Capítulo 1:</strong> Owl Components - Introducción a componentes</li>
+                <li><strong>Capítulo 2:</strong> Reactivity and Input Binding - Estado y formularios</li>
+                <li><strong>Capítulo 3:</strong> Service Integration - Servicios de Odoo</li>
+                <li><strong>Capítulo 4:</strong> Component Communication - Comunicación entre componentes</li>
+                <li><strong>Capítulo 5:</strong> Dynamic Sub Components - Componentes dinámicos</li>
+            </ul>
+            <p><strong>Ejercicios del Capítulo 1 (14 ejercicios):</strong></p>
+            <ol>
+                <li>Displaying a counter - Contador básico</li>
+                <li>Extract Counter in a sub-component - Extraer a subcomponente</li>
+                <li>Simple Card component - Card simple</li>
+                <li>Using markup to display html - HTML seguro</li>
+                <li>Props validation - Validación de props</li>
+                <li>Sum of two Counter - Comunicación hijo-padre</li>
+                <li>A todo list - Lista de tareas</li>
+                <li>Use dynamic attributes - Atributos dinámicos</li>
+                <li>Adding a todo - Agregar tarea</li>
+                <li>Focusing the input - DOM refs</li>
+                <li>Toggling todos - Toggle de tareas</li>
+                <li>Deleting todos - Eliminar tareas</li>
+                <li>Generic Card with slots - Slots</li>
+                <li>Minimizing card content - Renderizado condicional</li>
+            </ol>
+        </div>
+
+        <h2>🛠️ Herramientas de Desarrollo</h2>
+
+        <div class="resource-card">
+            <h3 style="margin-top: 0; color: #2E7D32;">Extensiones del Navegador</h3>
+            <table>
+                <tr>
+                    <th>Herramienta</th>
+                    <th>Propósito</th>
+                    <th>Cómo Instalar</th>
+                </tr>
+                <tr>
+                    <td>Owl Devtools</td>
+                    <td>Inspeccionar componentes OWL, perfilar, debug</td>
+                    <td>Chrome/Firefox Extension Store</td>
+                </tr>
+                <tr>
+                    <td>React DevTools</td>
+                    <td>Similar para entender conceptos de hooks</td>
+                    <td>Chrome Extension Store</td>
+                </tr>
+            </table>
+        </div>
+
+        <h2>📖 Tutoriales y Guías Comunitarias</h2>
+
+        <ul class="link-list">
+            <li>
+                <a href="https://medium.com/@dcpandey0/building-a-todo-list-app-with-odoo-owl-js-a-step-by-step-tutorial-02553a7236d5" target="_blank">
+                    Building a Todo List App with Odoo Owl.js (Medium)
+                </a>
+                <p>Tutorial paso a paso de una app de tareas completa</p>
+            </li>
+            <li>
+                <a href="https://www.icodebees.com/odoo-frontend-development-with-owl-building-dynamic-reactive-uis-for-custom-modules/" target="_blank">
+                    Odoo Frontend Development with OWL (iCodeBees)
+                </a>
+                <p>Guía para desarrollo frontend con OWL en Odoo</p>
+            </li>
+            <li>
+                <a href="https://www.technaureus.com/blog-detail/owl-hooks-in-odoo-18" target="_blank">
+                    Owl Hooks in Odoo 18 (Technaureus)
+                </a>
+                <p>Guía completa de hooks OWL en Odoo 18</p>
+            </li>
+            <li>
+                <a href="https://www.surekhatech.com/b/owl-js-hooks-for-odoo-development" target="_blank">
+                    Ultimate Guide to OWL JS Hooks (SurekhaTech)
+                </a>
+                <p>Guía exhaustiva de todos los hooks de OWL</p>
+            </li>
+            <li>
+                <a href="https://www.udemy.com/course/the-complete-guide-to-owl/" target="_blank">
+                    OWL 2.x - The Complete Guide to Odoo OWL (Udemy)
+                </a>
+                <p>Curso completo de pago con videos y ejercicios</p>
+            </li>
+        </ul>
+
+        <h2>🎓 Videos Educativos</h2>
+
+        <ul class="link-list">
+            <li>
+                <a href="https://www.youtube.com/watch?v=l4zH2c7b34g" target="_blank">
+                    Using Odoo Web Framework - Part 1: The Basics
+                </a>
+                <p>Introducción al web framework de Odoo</p>
+            </li>
+            <li>
+                <a href="https://www.youtube.com/watch?v=3veS34mM70c" target="_blank">
+                    Using Odoo Web Framework - Part 2: Reactivity And Input Binding
+                </a>
+                <p>Reactividad y binding de inputs</p>
+            </li>
+        <li>
+                <a href="https://www.youtube.com/playlist?list=PL..." target="_blank">
+                    Odoo Development Tutorials (Playlist)
+                </a>
+                <p>Lista de reproducción completa de tutoriales</p>
+            </li>
+        </ul>
+
+        <h2>🌐 Comunidades y Foros</h2>
+
+        <div class="resource-card">
+            <table>
+                <tr>
+                    <th>Comunidad</th>
+                    <th>Descripción</th>
+                    <th>URL</th>
+                </tr>
+                <tr>
+                    <td>Odoo Forum</td>
+                    <td>Foro oficial de desarrollo</td>
+                    <td><a href="https://www.odoo.com/forum/" target="_blank">odoo.com/forum</a></td>
+                </tr>
+                <tr>
+                    <td>GitHub Discussions</td>
+                    <td>Discusiones sobre OWL</td>
+                    <td><a href="https://github.com/odoo/owl/discussions" target="_blank">github.com/odoo/owl/discussions</a></td>
+                </tr>
+                <tr>
+                    <td>Stack Overflow</td>
+                    <td>Preguntas y respuestas OWL</td>
+                    <td><a href="https://stackoverflow.com/questions/tagged/odoo-owl" target="_blank">stackoverflow.com</a></td>
+                </tr>
+                <tr>
+                    <td>Reddit</td>
+                    <td>r/odoo - Comunidad Reddit</td>
+                    <td><a href="https://www.reddit.com/r/odoo/" target="_blank">reddit.com/r/odoo</a></td>
+                </tr>
+            </table>
+        </div>
+
+        <h2>📦 Ejemplos de Código</h2>
+
+        <div class="resource-card">
+            <h3 style="margin-top: 0; color: #2E7D32;">Repositorios con Ejemplos</h3>
+            <ul>
+                <li><strong>Odoo Tutorials:</strong> <a href="https://github.com/odoo/tutorials" target="_blank">github.com/odoo/tutorials</a> - Soluciones oficiales</li>
+                <li><strong>Community Modules:</strong> Buscar "owl" en Odoo Apps Store</li>
+                <li><strong>Gist Examples:</strong> <a href="https://gist.github.com/search?q=odoo+owl" target="_blank">github.com/gist</a> - Gists de la comunidad</li>
+            </ul>
+        </div>
+
+        <h2>⌨️ Comandos y Debug</h2>
+
+        <div class="resource-card">
+            <h3 style="margin-top: 0; color: #2E7D32;">Modos de Debug</h3>
+            <table>
+                <tr>
+                    <th>Modo</th>
+                    <th>URL</th>
+                    <th>Uso</th>
+                </tr>
+                <tr>
+                    <td>Debug Assets</td>
+                    <td><code>?debug=assets</code></td>
+                    <td>Ver código sin minificar</td>
+                </tr>
+                <tr>
+                    <td>Debug Mode</td>
+                    <td><code>?debug=1</code></td>
+                    <td>Ver menú de debug</td>
+                </tr>
+                <tr>
+                    <td>Debug with Assets</td>
+                    <td><code>?debug=assets</code></td>
+                    <td>Debug + código no minificado</td>
+                </tr>
+            </table>
+
+            <h4>Comandos de Desarrollo:</h4>
+            <pre><code><span class="comment"># Iniciar Odoo con debug activo</span>
+python -m odoo -d mydb --dev=assets
+
+<span class="comment"># Actualizar módulos</span>
+python -m odoo -d mydb -u all -i mi_modulo
+
+<span class="comment"># Ver logs en tiempo real</span>
+python -m odoo --log-level=debug --log-handler=stderr:DEBUG</code></pre>
+        </div>
+
+        <h2>📖 Librerías Relacionadas</h2>
+
+        <div class="resource-card">
+            <table>
+                <tr>
+                    <th>Librería</th>
+                    <th>Para Qué Útil</th>
+                </tr>
+                <tr>
+                    <td>React</td>
+                    <td>Conceptos similares (hooks, components)</td>
+                </tr>
+                <tr>
+                    <td>Vue.js</td>
+                    <td>Reactividad similar a OWL</td>
+                </tr>
+                <tr>
+                    <td>Alpine.js</td>
+                    <td>Ligero, para componentes simples</td>
+                </tr>
+                <tr>
+                    <td>QWeb</td>
+                    <td>Template language de Odoo</td>
+                </tr>
+            </table>
+        </div>
+
+        <h2>✅ Checklist para Empezar</h2>
+
+        <div class="resource-card">
+            <h3 style="margin-top: 0; color: #2E7D32;">Antes de Desarrollar</h3>
+            <ul>
+                <li>☐ Servidor Odoo en ejecución</li>
+                <li>☐ Módulo de prueba creado</li>
+                <li>☐ Debug mode activo (?debug=assets)</li>
+                <li>☐ Owl Devtools instalado</li>
+                <li>☐ Editor de código configurado (VS Code)</li>
+                <li>☐ Extensiones: ESLint, Prettier</li>
+            </ul>
+
+            <h3 style="margin-top: 20px; color: #2E7D32;">Durante Desarrollo</h3>
+            <ul>
+                <li>☐ Usar @odoo-module en archivos JS</li>
+                <li>☐ Llamar hooks solo en setup()</li>
+                <li>☐ Validar props con static props</li>
+                <li>☐ Usar t-key en t-foreach</li>
+                <li>☐ Registrar componentes en registry</li>
+                <li>☐ Probar en múltiples navegadores</li>
+                <li>☐ Revisar consola del navegador</li>
+            </ul>
+
+            <h3 style="margin-top: 20px; color: #2E7D32;">Antes de Commit</h3>
+            <ul>
+                <li>☐ Código linting sin errores</li>
+                <li>☐ Componentes funcionales</li>
+                <li>☐ Assets correctamente definidos</li>
+                <li>☐ Traducciones si es necesario</li>
+                <li>☐ Documentación README si aplica</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 40px; padding: 30px; background-color: #E1F5FE; border-radius: 8px;">
+            <h3 style="color: #1565C0; margin-top: 0;">🚀 Ruta de Aprendizaje Recomendada</h3>
+            <ol style="line-height: 2;">
+                <li><a href="owl_basics.html" style="color: #1565C0;">Leer Conceptos Fundamentales</a></li>
+                <li><a href="owl_hooks.html" style="color: #1565C0;">Estudiar Hooks de OWL</a></li>
+                <li><a href="owl_examples.html" style="color: #1565C0;">Practicar con Ejemplos</a></li>
+                <li><a href="owl_web_views.html" style="color: #1565C0;">Crear Vistas Web</a></li>
+                <li><a href="owl_backend_views.html" style="color: #1565C0;">Crear Vistas Backend</a></li>
+                <li><a href="owl_patterns.html" style="color: #1565C0;">Aplicar Patrones Comunes</a></li>
+                <li><a href="owl_project_structure.html" style="color: #1565C0;">Organizar Proyecto</a></li>
+            </ol>
+        </div>
+
+        <footer style="margin-top: 50px; text-align: center; color: #888; padding-top: 20px; border-top: 1px solid #ddd;">
+            <a href="index.html" style="color: #714B67;">← Volver al Índice</a>
+        </footer>
+    </div>
+</body>
+</html>
